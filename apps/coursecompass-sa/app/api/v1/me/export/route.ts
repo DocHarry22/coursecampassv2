@@ -1,0 +1,49 @@
+import { ensureDatabaseSchema, getD1, parseJson } from "@/db/runtime";
+import { apiError } from "@/lib/api-response";
+import { getApiUser } from "@/lib/server-auth";
+
+export const runtime = "edge";
+
+export async function GET(): Promise<Response> {
+  const user = await getApiUser();
+  if (!user) return apiError(401, "AUTHENTICATION_REQUIRED", "Sign in to export your data.");
+  await ensureDatabaseSchema();
+  const database = getD1();
+  const [profiles, favourites, applications, corrections] = await Promise.all([
+    database.prepare("SELECT * FROM academic_profiles WHERE user_email = ?").bind(user.email).all<Record<string, string>>(),
+    database.prepare("SELECT * FROM favourites WHERE user_email = ?").bind(user.email).all<Record<string, string>>(),
+    database.prepare("SELECT * FROM application_records WHERE user_email = ?").bind(user.email).all<Record<string, string>>(),
+    database.prepare(
+      `SELECT id, record_type AS recordType, record_id AS recordId, message,
+        source_url AS sourceUrl, status, created_at AS createdAt, updated_at AS updatedAt
+       FROM correction_requests WHERE requester_email = ? ORDER BY created_at DESC`,
+    ).bind(user.email).all<Record<string, string>>(),
+  ]);
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    account: { email: user.email, displayName: user.displayName, role: user.role, createdAt: user.createdAt },
+    academicProfiles: profiles.results.map((row) => ({
+      id: row.id,
+      label: row.label,
+      grade: row.grade,
+      examStage: row.exam_stage,
+      subjects: parseJson(row.subjects_json, []),
+      interests: parseJson(row.interests_json, []),
+      preferences: parseJson(row.preferences_json, {}),
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    })),
+    favourites: favourites.results,
+    applications: applications.results.map((row) => ({ ...row, checklist_json: parseJson(row.checklist_json, []) })),
+    correctionRequests: corrections.results,
+    exportNote: "Operational security logs are not included in this self-service export.",
+  };
+  return new Response(JSON.stringify(payload, null, 2), {
+    headers: {
+      "Content-Disposition": 'attachment; filename="coursecompass-data-export.json"',
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}

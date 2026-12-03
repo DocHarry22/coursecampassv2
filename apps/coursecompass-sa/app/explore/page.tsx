@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import { MarketingPage } from "@/app/components/public/MarketingPage";
+export const metadata: Metadata = { title: "Explore study options", description: "Explore South African courses, institutions, funding, careers and application deadlines." };
+export default function ExplorePage() { return <MarketingPage eyebrow="EXPLORE" title="See your study landscape in one connected view." description="Move between courses, providers, funding and careers without losing sight of what still needs official verification." features={[
+  { title: "Courses", text: "Degrees, diplomas, certificates and alternative routes.", href: "/courses" }, { title: "Institutions", text: "Universities, universities of technology, colleges and TVETs.", href: "/institutions" }, { title: "Bursaries & scholarships", text: "Funding categories, documents and official-source checks.", href: "/scholarships" }, { title: "Career paths", text: "Qualifications, subjects, skills and work environments.", href: "/careers" }, { title: "Application deadlines", text: "Source-linked application and funding dates.", href: "/deadlines" }, { title: "Student guides", text: "Plain-language help for planning and applying.", href: "/guides" },
+]} />; }

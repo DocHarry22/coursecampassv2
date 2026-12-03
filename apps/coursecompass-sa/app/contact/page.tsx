@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Clock, HelpCircle, Mail } from "lucide-react";
+import { ContactForm } from "./ContactForm";
+export const metadata: Metadata = { title: "Contact Course Compass", description: "Contact Course Compass for student support, partnerships, technical support, media and general enquiries." };
+export default function ContactPage(){return <div className="contact-page"><section className="content-listing-hero section-shell"><span>CONTACT</span><h1>Tell us how we can help.</h1><p>Send an enquiry to the Course Compass support queue. Do not include passwords or identity documents.</p></section><section className="section-shell contact-layout"><ContactForm/><aside><div><Mail size={20}/><span><strong>Support email</strong><small>Formal public support address pending product-owner approval.</small></span></div><div><Clock size={20}/><span><strong>Business hours</strong><small>Published hours and response targets are pending operational confirmation.</small></span></div><div><HelpCircle size={20}/><span><strong>Quick answers</strong><small><Link href="/faq">Visit frequently asked questions</Link> before sending a general enquiry.</small></span></div></aside></section></div>}

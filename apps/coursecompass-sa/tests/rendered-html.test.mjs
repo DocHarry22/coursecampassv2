@@ -1,0 +1,268 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+let workerPromise;
+
+async function loadWorker() {
+  if (workerPromise) return workerPromise;
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${Math.random()}`);
+  workerPromise = import(workerUrl.href).then(({ default: worker }) => worker);
+  return workerPromise;
+}
+
+async function request(path = "/", init) {
+  const worker = await loadWorker();
+  return worker.fetch(
+    new Request(`http://localhost${path}`, {
+      headers: { accept: "text/html", ...init?.headers },
+      ...init,
+    }),
+    {
+      ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
+    },
+    { waitUntil() {}, passThroughOnException() {} },
+  );
+}
+
+test("server-renders the CourseCompass product home", async () => {
+  const response = await request();
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+  const html = await response.text();
+
+  assert.match(html, /Course Compass/i);
+  assert.match(html, /Find the Right Path/i);
+  assert.match(html, /Build.*Your Future/i);
+  assert.match(html, /South African students discover courses/i);
+  assert.match(html, /Guidance only.*verify current requirements/i);
+  assert.doesNotMatch(html, /Admin Dashboard/i);
+  assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
+  assert.match(html, /action="\/courses" method="get"/i);
+  assert.match(html, /href="\/product\/how-it-works"/i);
+  assert.match(html, /href="\/scholarships"/i);
+  assert.match(html, /href="\/signup"/i);
+});
+
+test("resolves public detail links and legacy institution ids", async () => {
+  const paths = [
+    "/careers/software-developer",
+    "/careers/millwright",
+    "/courses/uct-bsc-computer-science",
+    "/courses/uct-bachelor-computer-science",
+    "/institutions/uct",
+    "/about",
+    "/product",
+    "/product/how-it-works",
+    "/product/course-matching",
+    "/product/aps-calculator",
+    "/product/application-tracker",
+    "/product/career-guidance",
+    "/explore",
+    "/pricing",
+    "/resources",
+    "/guides",
+    "/blog",
+    "/faq",
+    "/partners",
+    "/contact",
+    "/signup",
+    "/forgot-password",
+    "/cookies",
+    "/accessibility",
+    "/privacy",
+    "/terms",
+    "/disclaimer",
+  ];
+  for (const path of paths) {
+    const response = await request(path);
+    assert.notEqual(response.status, 404, `${path} must resolve to a page or canonical redirect`);
+  }
+});
+
+test("redirects signed-out visitors away from the protected admin portal", async () => {
+  const response = await request("/admin");
+  if ([302, 303, 307, 308].includes(response.status)) assert.match(response.headers.get("location") ?? "", /signin-with-chatgpt/i);
+  else {
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /NEXT_REDIRECT/i);
+    assert.match(html, /signin-with-chatgpt/i);
+    assert.doesNotMatch(html, /Administrator access is required/i);
+  }
+});
+
+test("exposes a safe versioned health endpoint", async () => {
+  const response = await request("/api/v1/health", { headers: { accept: "application/json" } });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.data?.status, "ok");
+  assert.equal(body.meta?.apiVersion, "v1");
+  assert.doesNotMatch(JSON.stringify(body), /secret|password|token/i);
+});
+
+const academicProfile = {
+  subjects: [
+    { subjectId: "home-language", mark: 68 },
+    { subjectId: "first-additional-language", mark: 64 },
+    { subjectId: "mathematics", mark: 66 },
+    { subjectId: "life-orientation", mark: 78 },
+    { subjectId: "physical-sciences", mark: 63 },
+    { subjectId: "geography", mark: 61 },
+    { subjectId: "information-technology", mark: 72 },
+  ],
+};
+
+async function postJson(path, value) {
+  return request(path, {
+    method: "POST",
+    headers: { accept: "application/json", "content-type": "application/json" },
+    body: JSON.stringify(value),
+  });
+}
+
+test("calculates APS through the versioned API", async () => {
+  const response = await postJson("/api/v1/aps/calculate", academicProfile);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.ok, true);
+  assert.equal(typeof body.data?.score, "number");
+  assert.equal(body.data?.includedSubjects?.length, 6);
+  assert.match(body.data?.dataLabel ?? "", /demonstration/i);
+});
+
+test("returns explained programme and career matches through the API", async () => {
+  const matchingInput = {
+    ...academicProfile,
+    interestAnswers: [
+      { questionId: "mathematics", score: 5 },
+      { questionId: "laboratory", score: 5 },
+      { questionId: "water", score: 3 },
+      { questionId: "hands-on", score: 3 },
+    ],
+    preferences: { studyRoutes: ["university", "tvet"] },
+  };
+
+  const [programmeResponse, careerResponse] = await Promise.all([
+    postJson("/api/v1/matches/programmes", matchingInput),
+    postJson("/api/v1/matches/careers", matchingInput),
+  ]);
+  assert.equal(programmeResponse.status, 200);
+  assert.equal(careerResponse.status, 200);
+
+  const programmeBody = await programmeResponse.json();
+  const careerBody = await careerResponse.json();
+  assert.equal(programmeBody.ok, true);
+  assert.equal(careerBody.ok, true);
+  assert.ok(programmeBody.data.length > 0);
+  assert.ok(careerBody.data.length > 0);
+  assert.ok(programmeBody.data[0].explanations.length > 0);
+  assert.ok(careerBody.data[0].reasons.length > 0);
+});
+
+test("rejects an invalid APS request without exposing internals", async () => {
+  const response = await postJson("/api/v1/aps/calculate", {
+    subjects: [{ subjectId: "mathematics", mark: 140 }],
+  });
+  assert.equal(response.status, 422);
+  const body = await response.json();
+  assert.equal(body.ok, false);
+  assert.equal(body.error?.code, "VALIDATION_ERROR");
+  assert.doesNotMatch(JSON.stringify(body), /stack|node_modules|at POST/i);
+});
+
+test("publishes source-linked admission rules and calculates one selected method", async () => {
+  const catalogueResponse = await request("/api/v1/admission-rules", {
+    headers: { accept: "application/json" },
+  });
+  assert.equal(catalogueResponse.status, 200);
+  assert.equal(catalogueResponse.headers.get("cache-control"), "no-store, max-age=0");
+  const catalogue = await catalogueResponse.json();
+  assert.equal(catalogue.ok, true);
+  assert.ok(catalogue.data.rules.length >= 15);
+  assert.ok(catalogue.data.rules.every((rule) => /^https:\/\//.test(rule.source.url)));
+  assert.ok(catalogue.data.programmeRequirements.length > 0);
+
+  const calculationResponse = await postJson("/api/v1/admission-rules", {
+    ...academicProfile,
+    ruleId: "up-aps-2027",
+  });
+  assert.equal(calculationResponse.status, 200);
+  const calculation = await calculationResponse.json();
+  assert.equal(calculation.ok, true);
+  assert.equal(calculation.data.scores.length, 1);
+  assert.equal(calculation.data.scores[0].rule.id, "up-aps-2027");
+  assert.equal(typeof calculation.data.scores[0].score, "number");
+  assert.ok(calculation.data.programmeAssessments.length > 0);
+});
+
+test("rejects unknown admission rules without exposing internals", async () => {
+  const response = await postJson("/api/v1/admission-rules", {
+    ...academicProfile,
+    ruleId: "invented-university-method",
+  });
+  assert.equal(response.status, 404);
+  const body = await response.json();
+  assert.equal(body.ok, false);
+  assert.equal(body.error?.code, "RULE_NOT_FOUND");
+  assert.doesNotMatch(JSON.stringify(body), /stack|node_modules|token/i);
+});
+
+test("denies dashboard and admin APIs before any database access when signed out", async () => {
+  const [dashboardResponse, adminResponse] = await Promise.all([
+    request("/api/v1/me", { headers: { accept: "application/json" } }),
+    request("/api/v1/admin", { headers: { accept: "application/json" } }),
+  ]);
+
+  assert.equal(dashboardResponse.status, 401);
+  assert.equal(adminResponse.status, 403);
+  const dashboardBody = await dashboardResponse.json();
+  const adminBody = await adminResponse.json();
+  assert.equal(dashboardBody.error?.code, "AUTHENTICATION_REQUIRED");
+  assert.equal(adminBody.error?.code, "ADMIN_REQUIRED");
+  assert.doesNotMatch(JSON.stringify([dashboardBody, adminBody]), /stack|D1_ERROR|secret|token/i);
+});
+
+test("protects every new administrator API surface before database access", async () => {
+  const paths = [
+    "/api/admin/dashboard/summary",
+    "/api/admin/dashboard/alerts",
+    "/api/admin/institutions",
+    "/api/admin/courses",
+    "/api/admin/users",
+    "/api/admin/imports",
+    "/api/admin/moderation-reports",
+    "/api/admin/audit-logs",
+  ];
+  const responses = await Promise.all(paths.map((path) => request(path, { headers: { accept: "application/json" } })));
+  assert.ok(responses.every((response) => response.status === 401));
+  for (const response of responses) {
+    const body = await response.json();
+    assert.equal(body.error?.code, "AUTHENTICATION_REQUIRED");
+    assert.doesNotMatch(JSON.stringify(body), /stack|D1_ERROR|secret|token/i);
+  }
+});
+
+
+test("readiness fails closed when storage is unavailable while liveness stays healthy", async () => {
+  const response = await request("/api/v1/readiness");
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
+  const body = await response.json();
+  assert.equal(body.ok, false);
+  assert.equal(body.data.storage, "unavailable");
+  assert.doesNotMatch(JSON.stringify(body), /stack|binding|D1_ERROR|password|token/i);
+});
+
+test("institution aliases use the same admission rules as the official calculator", async () => {
+  for (const [alias, ruleId] of [["wits", "wits-aps-2027"], ["up", "up-aps-2027"], ["uj", "uj-aps-2027"]]) {
+    const api = await postJson("/api/v1/aps/calculate", { ...academicProfile, institutionId: alias });
+    const official = await postJson("/api/v1/admission-rules", { ...academicProfile, ruleId });
+    assert.equal(api.status, 200);
+    const a = await api.json(); const b = await official.json();
+    assert.equal(a.data.method.id, ruleId);
+    assert.equal(a.data.total, b.data.scores[0].score);
+    assert.deepEqual(a.data.breakdown, b.data.scores[0].breakdown);
+  }
+});
