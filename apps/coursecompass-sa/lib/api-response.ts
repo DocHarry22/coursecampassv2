@@ -58,3 +58,8 @@ export async function readJsonObject(request: Request): Promise<
 export function cleanText(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
+
+
+export function isUniqueConflict(error: unknown): boolean {
+  return /UNIQUE constraint failed|SQLITE_CONSTRAINT_UNIQUE/i.test(error instanceof Error ? error.message : String(error));
+}

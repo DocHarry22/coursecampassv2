@@ -4399,3 +4399,14 @@ body { background: var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   .button, .discovery-card, .public-nav-shell { transition: none; }
 }
+
+/* Published catalogue and private, device-local marks comparison. */
+.catalogue-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0;}
+.catalogue-form-grid label {display:flex;flex-direction:column;gap:.4rem;font-size:1rem;text-transform:none;}
+.catalogue-form-grid input,.catalogue-form-grid select {width:100%;min-height:44px;padding:.7rem;border:1px solid var(--border,#cbd5e1);border-radius:.5rem;background:var(--surface,#fff);color:var(--text,#172b4d);font-size:1rem;}
+.catalogue-local-check {margin:2rem 0;padding:1.25rem;border:1px solid var(--border,#cbd5e1);border-radius:1rem;}
+.catalogue-actions {display:flex;flex-direction:column;gap:.8rem;}
+.catalogue-assessment {overflow-wrap:anywhere;min-width:0;}
+.course-estimate {font-size:1rem;line-height:1.55;margin:1rem 0;}
+.course-estimate small {font-size:.875rem;}
+@media(max-width:640px){.catalogue-form-grid{grid-template-columns:1fr;}.catalogue-local-check{padding:1rem;}}

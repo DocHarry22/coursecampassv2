@@ -1,3 +1,5 @@
+import { getPublishedOfferings } from "@/lib/catalogue/server";
+import { assessOffering } from "@/lib/catalogue/model";
 import {
   canonicalSubjectId,
   isProgrammeMatchInput,
@@ -461,11 +463,12 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const matches = matchProgrammes(input);
+    const offerings = await getPublishedOfferings();
+    const matches = offerings.filter((item) => (!input.preferences?.institutionIds?.length || input.preferences.institutionIds.includes(item.institutionId)) && (!input.preferences?.studyRoutes?.length || input.preferences.studyRoutes.includes("university")) && (!input.preferences?.provinces?.length || input.preferences.willingToRelocate || input.preferences.provinces.includes(item.province as typeof provinces[number]))).map((item) => assessOffering(item, input.subjects));
     return success(matches, matches.length);
   } catch {
     return failure(
-      500,
+      503,
       "PROGRAMME_MATCHING_FAILED",
       "Programme matches could not be calculated. Please try again.",
     );

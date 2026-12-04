@@ -7,7 +7,7 @@ import type { Course, CourseField, CourseStatistics, Institution } from "@/lib/c
 
 export function CourseStatisticsGrid({ statistics, onTotal, onSaved, onRecommended, onApplications }: { statistics: CourseStatistics; onTotal: () => void; onSaved: () => void; onRecommended: () => void; onApplications: () => void }) {
   const items = [
-    { label: "Planning examples", value: statistics.totalCourses.toLocaleString("en-ZA"), helper: `Across ${statistics.institutionCount} institutions`, icon: GraduationCap, tone: "blue", onClick: onTotal },
+    { label: "Published programmes", value: statistics.totalCourses.toLocaleString("en-ZA"), helper: `Across ${statistics.institutionCount} institutions`, icon: GraduationCap, tone: "blue", onClick: onTotal },
     { label: "Saved Courses", value: statistics.savedCourses.toLocaleString("en-ZA"), helper: "Courses saved", icon: Bookmark, tone: "green", onClick: onSaved },
     { label: "Find your route", value: "Compare", helper: "Use your actual marks", icon: Star, tone: "purple", onClick: onRecommended },
     { label: "Your applications", value: "Open planner", helper: "View your recorded choices", icon: BriefcaseBusiness, tone: "orange", onClick: onApplications },
@@ -22,7 +22,7 @@ export function RecommendedFieldsCard({ fields, onSelect }: { fields: CourseFiel
 }
 
 export function TopCourseInstitutionsCard({ institutions }: { institutions: Institution[] }) {
-  return <section className="course-side-card cc-card"><header><div><h2>Institutions in this catalogue</h2><small>Planning examples, not institutional rankings</small></div><Link href="/institutions">View All</Link></header><div>{institutions.map((institution, index) => <Link key={institution.id} href={`/institutions/${institution.id}`}><span className={`course-institution-logo logo-${index}`}>{institution.shortName}</span><strong>{institution.name}</strong><small>{institution.courseCount} courses</small><ChevronRight size={16} /></Link>)}</div></section>;
+  return <section className="course-side-card cc-card"><header><div><h2>Institutions in this catalogue</h2><small>Published programmes, not institutional rankings</small></div><Link href="/institutions">View All</Link></header><div>{institutions.map((institution, index) => <Link key={institution.id} href={`/institutions/${institution.id}`}><span className={`course-institution-logo logo-${index}`}>{institution.shortName}</span><strong>{institution.name}</strong><small>{institution.courseCount} courses</small><ChevronRight size={16} /></Link>)}</div></section>;
 }
 
 export function RecentlyViewedCoursesCard({ courses, savedIds, onToggle }: { courses: Course[]; savedIds: Set<string>; onToggle: (course: Course) => void }) {

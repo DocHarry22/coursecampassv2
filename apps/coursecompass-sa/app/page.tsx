@@ -1,3 +1,5 @@
+import { getPublishedOfferings } from "@/lib/catalogue/server";
+import { toCourse } from "@/lib/catalogue/client";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -53,10 +55,11 @@ function DashboardPreview() {
   </div>;
 }
 
-export default function Home() {
+export default async function Home() {
   const verifiedRuleCount = admissionScoreRules.filter((rule) => rule.confidence === "verified").length;
   const researchedInstitutionCount = new Set(admissionScoreRules.map((rule) => rule.institutionId)).size;
-  const featuredCourses = mockCourses.slice(0, 6);
+  const published = await getPublishedOfferings().catch(() => []);
+  const featuredCourses = published.map(toCourse).slice(0, 6);
   const featuredInstitutions = courseInstitutions.slice(0, 6);
 
   return <div className="public-home">
@@ -76,7 +79,7 @@ export default function Home() {
 
     <section className="section-shell personalisation-section"><div className="personalisation-copy"><span className="section-kicker">PERSONALISED FOR YOU</span><h2>Recommendations built around your real study profile.</h2><p>Add the information you are comfortable sharing and see how different factors shape your options. Course Compass explains the match; it never guarantees admission.</p><div className="personalisation-tags">{["School subjects", "Marks", "APS score", "Study interests", "Preferred province", "Qualification type", "Financial needs", "Career goals"].map((item) => <span key={item}><Check size={14} />{item}</span>)}</div><Link className="button button-primary" href="/aps-calculator">Calculate My APS <ArrowRight size={17} /></Link></div><div className="match-card"><div className="match-card-top"><Target size={24} /><span><small>Your match profile</small><strong>More context. Clearer options.</strong></span></div>{[["Academic fit","82%"],["Subject alignment","Strong"],["Location preference","Gauteng"],["Funding pathway","Explore"]].map((row) => <div className="match-row" key={row[0]}><span>{row[0]}</span><strong>{row[1]}</strong></div>)}<small>Illustrative preview — not an admission result.</small></div></section>
 
-    <section className="home-content-section section-shell"><div className="home-section-heading"><div><span>EXPLORE PROGRAMMES</span><h2>Featured course planning examples</h2><p>See how course cards bring the essentials into one view.</p></div><Link href="/courses">Browse all courses <ArrowRight size={16} /></Link></div><div className="data-notice">Development examples: {COURSE_DATA_NOTICE}</div><div className="featured-course-grid">{featuredCourses.map((course) => <article className="featured-course-card" key={course.id}><div className="course-image" role="img" aria-label={`${course.institutionName} campus planning image`} style={{ backgroundImage: `linear-gradient(0deg, rgba(4,30,73,.6), transparent 65%), url(${course.campusImage})` }}><span>{course.status}</span></div><div><span className="course-type">{course.qualificationType.replaceAll("-", " ")}</span><h3>{course.title}</h3><p><Building2 size={14} />{course.institutionName}</p><div className="course-meta"><span><MapPin size={14} />{course.province}</span><span><BookOpen size={14} />{course.studyMode}</span><span><Target size={14} />APS example {course.apsRequired}</span></div><Link className="button button-secondary" href={`/courses/${course.id}`}>View Course</Link></div></article>)}</div></section>
+    <section className="home-content-section section-shell"><div className="home-section-heading"><div><span>EXPLORE PROGRAMMES</span><h2>Published programme pilot</h2><p>See how course cards bring the essentials into one view.</p></div><Link href="/courses">Browse all courses <ArrowRight size={16} /></Link></div><div className="data-notice">Pilot scope: {"NWU engineering 2027 pilot. Requirements cite public sources; fees are separately labelled estimates."}</div><div className="featured-course-grid">{featuredCourses.map((course) => <article className="featured-course-card" key={course.id}><div className="course-image" role="img" aria-label={`${course.institutionName} campus planning image`} style={{ backgroundImage: `linear-gradient(0deg, rgba(4,30,73,.6), transparent 65%), url(${course.campusImage})` }}><span>{course.status}</span></div><div><span className="course-type">{course.qualificationType.replaceAll("-", " ")}</span><h3>{course.title}</h3><p><Building2 size={14} />{course.institutionName}</p><div className="course-meta"><span><MapPin size={14} />{course.province}</span><span><BookOpen size={14} />{course.studyMode}</span><span><Target size={14} />Recorded APS minimum {course.apsRequired}</span></div><Link className="button button-secondary" href={`/courses/${course.id}`}>View Course</Link></div></article>)}</div></section>
 
     <section className="home-content-section institution-section"><div className="section-shell"><div className="home-section-heading"><div><span>SOUTH AFRICAN STUDY OPTIONS</span><h2>Explore institutions</h2><p>Compare researched institution profiles without unsupported ranking labels.</p></div><Link href="/institutions">View all institutions <ArrowRight size={16} /></Link></div><div className="institution-grid">{featuredInstitutions.map((institution) => <article key={institution.id}><div className="institution-initials">{institution.shortName}</div><h3>{institution.name}</h3><p><MapPin size={14} />{institution.city}, {institution.province}</p><span>Institution profile</span><Link className="button button-secondary" href={`/institutions/${institution.slug}`}>View Institution</Link></article>)}</div></div></section>
 

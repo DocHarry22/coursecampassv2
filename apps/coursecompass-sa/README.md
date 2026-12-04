@@ -5,6 +5,14 @@ for university, university of technology, TVET, occupational, learnership,
 apprenticeship and artisan pathways. Learners can explore as guests or sign in
 with ChatGPT to save and manage a longer-term plan.
 
+## Published catalogue pilot (4 December 2026)
+
+The main catalogue now uses six source-linked NWU Engineering offerings for the
+2027 intake, backed by the shared D1 publication service. Requirements, historical
+identifiers, fee estimates and application observations retain their own evidence.
+See [catalogue operations](docs/CATALOGUE-OPERATIONS-2026-12-04.md) for the data
+bootstrap, API, protected review workflow, weekly source monitor and rollback.
+
 ## Current release
 
 The current release includes:

@@ -1,5 +1,7 @@
 "use client";
 
+import { feeLabel } from "@/lib/catalogue/model";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Bookmark, ChevronRight, Clock3, GraduationCap, MapPin, RefreshCw, Search, Wifi } from "lucide-react";
@@ -17,9 +19,9 @@ export function CourseResultCard({ course, bookmarked, onBookmark }: { course: C
   const deadline = new Date(`${course.deadline}T12:00:00`).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
   return <article className="course-result-card">
     <div className="course-result-thumb"><Image alt="" fill loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} sizes="83px" src={course.thumbnail} /><span>{course.institutionName.split(" ").map((part) => part[0]).slice(0, 3).join("")}</span></div>
-    <div className="course-result-copy"><div className="course-result-title"><div><h3>{course.title}</h3><Link href={`/institutions/${course.institutionId}`}>{course.institutionName}</Link></div><span className="course-match">Planning example</span></div>
+    <div className="course-result-copy"><div className="course-result-title"><div><h3>{course.title}</h3><Link href={`/institutions/${course.institutionId}`}>{course.institutionName}</Link></div><span className="course-match">{course.catalogue ? "Source checked" : "Planning example"}</span></div>
       <div className="course-result-meta"><span><MapPin size={13} />{course.location}</span><span><Clock3 size={13} />{course.duration}</span><span><Wifi size={13} />{course.studyMode}</span></div>
-      <div className="course-result-stats"><span><small>APS required</small><strong>{course.apsRequired}</strong></span><span><small>Est. annual fees</small><strong>Verify with institution</strong></span><span><small>Apply by</small><strong>Check official dates</strong></span></div>
+      <div className="course-result-stats"><span><small>APS required</small><strong>{course.apsRequired}</strong></span><span><small>Est. annual fees</small><strong>{course.catalogue ? feeLabel(course.catalogue) : "Verify with institution"}</strong></span><span><small>Apply by</small><strong>{course.catalogue ? `Closed when checked ${course.catalogue.application.checkedOn}` : "Check official dates"}</strong></span></div>
     </div>
     <div className="course-result-actions"><BookmarkButton active={bookmarked} label={course.title} onClick={onBookmark} /><Link href={`/courses/${course.id}`}>View Details <ChevronRight size={14} /></Link></div>
   </article>;

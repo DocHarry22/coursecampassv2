@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { QueryClient, QueryClientProvider, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { WifiOff, X } from "lucide-react";
 import { StudentSearchShell } from "@/app/search/components/StudentSearchShell";
-import { mockCourses } from "@/lib/courses/course-data";
+import { fetchCatalogue, toCourse } from "@/lib/catalogue/client";
 import { buildCoursesUrl, courseQueryKeys, defaultCourseSearchParams, getCourseStatistics, getCourseSuggestions, getCourses, getRecommendedCourseFields, getSavedCourseRecords, getTopCourseInstitutions, mapCourseServiceError, parseCourseSearchParams, removeSavedCourse, sanitizeCourseSearch, saveCourse } from "@/lib/courses/course-service";
 import type { Course, CourseSearchParams, CourseView } from "@/lib/courses/course-types";
 import { CourseSearchPanel } from "./components/CourseSearchPanel";
@@ -72,7 +72,7 @@ function CoursesExperience({ signedInUser }: { signedInUser: { displayName: stri
   const statisticsQuery = useQuery({ queryKey: [...courseQueryKeys.statistics, savedQuery.data?.length ?? "loading"], queryFn: ({ signal }) => getCourseStatistics(savedQuery.data?.length ?? 0, signal), enabled: hydrated && savedQuery.data !== undefined, staleTime: 60_000 });
   const fieldsQuery = useQuery({ queryKey: courseQueryKeys.fields, queryFn: ({ signal }) => getRecommendedCourseFields(signal), enabled: hydrated, staleTime: 5 * 60_000 });
   const institutionsQuery = useQuery({ queryKey: courseQueryKeys.institutions, queryFn: ({ signal }) => getTopCourseInstitutions(signal), enabled: hydrated, staleTime: 5 * 60_000 });
-  const recentQuery = useQuery({ queryKey: ["courses", "recently-viewed"], queryFn: async () => { const ids = readStoredIds(storageKeys.recent); const selected = ids.map((id) => mockCourses.find((course) => course.id === id)).filter(Boolean) as Course[]; return selected.slice(0, 3); }, enabled: hydrated, staleTime: Infinity });
+  const recentQuery = useQuery({ queryKey: ["courses", "recently-viewed"], queryFn: async () => { const ids = readStoredIds(storageKeys.recent); const records = (await fetchCatalogue()).map(toCourse); const selected = ids.map((id) => records.find((course) => course.id === id)).filter(Boolean) as Course[]; return selected.slice(0, 3); }, enabled: hydrated, staleTime: Infinity });
 
   const bookmarkMutation = useMutation({
     mutationFn: async ({ course, wasSaved, favouriteId }: { course: Course; wasSaved: boolean; favouriteId?: string }) => {

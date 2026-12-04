@@ -1,3 +1,4 @@
+import { fetchCatalogue, toCourse } from "../catalogue/client";
 import { z } from "zod";
 import { baseCourseStatistics, courseInstitutions, mockCourses, recommendedCourseFields } from "./course-data";
 import type { ApiResponse, Course, CourseSearchParams, CourseSearchResponse, CourseStatistics, CourseSuggestion } from "./course-types";
@@ -23,7 +24,7 @@ const paramsSchema = z.object({
   studyMode: z.string().max(40).catch(""),
   duration: z.string().max(20).catch(""),
   sort: z.enum(allowedSorts).catch("best-match"),
-  page: z.coerce.number().int().min(1).max(104).catch(1),
+  page: z.coerce.number().int().min(1).max(10000).catch(1),
   pageSize: z.union([z.literal(12), z.literal(24), z.literal(48)]).catch(12),
   view: z.enum(allowedViews).catch("grid"),
 });
@@ -66,10 +67,10 @@ function durationMatches(course: Course, value: string): boolean {
   return course.durationYears === Number(value);
 }
 
-export function filterAndSortCourses(params: CourseSearchParams): Course[] {
+export function filterAndSortCourses(params: CourseSearchParams, records: Course[] = mockCourses): Course[] {
   const query = sanitizeCourseSearch(params.query).toLowerCase();
   const aps = Number(params.aps || 0);
-  const filtered = mockCourses.filter((course) => {
+  const filtered = records.filter((course) => {
     const haystack = `${course.title} ${course.institutionName} ${course.studyField} ${course.qualificationType} ${course.tags.join(" ")}`.toLowerCase();
     return (!query || haystack.includes(query)) && (!params.field || course.studyField === params.field) && (!params.qualification || course.qualificationType === params.qualification) && (!aps || course.apsRequired <= aps) && (!params.studyMode || course.studyMode.toLowerCase().replaceAll(" ", "-") === params.studyMode) && durationMatches(course, params.duration);
   });
@@ -91,37 +92,34 @@ function abortableDelay(signal?: AbortSignal, ms = 180): Promise<void> {
 }
 
 export async function getCourses(params: CourseSearchParams, signal?: AbortSignal): Promise<CourseSearchResponse> {
-  await abortableDelay(signal);
   const validated = paramsSchema.parse(params);
-  const matches = filterAndSortCourses(validated);
-  const total = matches.length;
-  const totalPages = Math.max(1, Math.ceil(total / validated.pageSize));
-  const page = Math.min(validated.page, totalPages);
-  const start = (page - 1) * validated.pageSize;
-  const courses = matches.slice(start, start + validated.pageSize);
-  return { courses, total, page, pageSize: validated.pageSize, totalPages, isMockData: true };
+  const query = buildCoursesUrl(validated).split("?")[1] ?? "";
+  const response = await fetch(`/api/v1/catalogue/programmes?${query}${query ? "&" : ""}pageSize=${validated.pageSize}`, { signal, headers: { Accept: "application/json" }, cache: "no-store" });
+  const body = await response.json();
+  if (!response.ok || !body.ok || !Array.isArray(body.data?.offerings)) throw new Error(body.error?.message ?? "The published catalogue could not be loaded.");
+  return { courses: body.data.offerings.map(toCourse), total: body.data.total, page: body.data.page, pageSize: body.data.pageSize, totalPages: body.data.totalPages, isMockData: false };
 }
 
 export async function getCourseSuggestions(query: string, signal?: AbortSignal): Promise<CourseSuggestion[]> {
-  await abortableDelay(signal, 120);
   const clean = sanitizeCourseSearch(query).toLowerCase();
   if (clean.length < 2) return [];
-  const suggestions: CourseSuggestion[] = [
-    ...mockCourses.map((course) => ({ id: `course-${course.id}`, group: "Courses" as const, label: course.title, query: course.title })),
-    ...courseInstitutions.map((institution) => ({ id: `institution-${institution.id}`, group: "Institutions" as const, label: institution.name, query: institution.name })),
-    ...recommendedCourseFields.map((field) => ({ id: `field-${field.id}`, group: "Study fields" as const, label: field.name, query: field.name, field: field.id })),
-    ...["Bachelor’s Degree", "Diploma", "Higher Certificate", "Master’s Degree", "Short Course"].map((label) => ({ id: `qualification-${label}`, group: "Qualifications" as const, label, query: label })),
-  ];
+  const offerings = await fetchCatalogue(signal);
+  const suggestions: CourseSuggestion[] = offerings.map((item) => ({ id: item.id, group: "Courses", label: item.name, query: item.name }));
+  for (const [id, name] of new Map(offerings.map((item) => [item.institutionId, item.institutionName]))) suggestions.push({ id, group: "Institutions", label: name, query: name });
   return suggestions.filter((item) => item.label.toLowerCase().includes(clean)).slice(0, 10);
 }
-
-export async function getCourseStatistics(savedCount?: number, signal?: AbortSignal): Promise<CourseStatistics> {
-  await abortableDelay(signal, 140);
-  return { ...baseCourseStatistics, savedCourses: savedCount ?? 0 };
+export async function getCourseStatistics(savedCount = 0, signal?: AbortSignal): Promise<CourseStatistics> {
+  const offerings = await fetchCatalogue(signal);
+  return { totalCourses: offerings.length, institutionCount: new Set(offerings.map((item) => item.institutionId)).size, savedCourses: savedCount, recommendedCourses: 0, openApplications: offerings.filter((item) => item.application.status === "open").length };
 }
-
-export async function getRecommendedCourseFields(signal?: AbortSignal) { await abortableDelay(signal, 150); return recommendedCourseFields.map((field) => ({ ...field, courseCount: mockCourses.filter((course) => course.studyField === field.id).length })); }
-export async function getTopCourseInstitutions(signal?: AbortSignal) { await abortableDelay(signal, 150); return courseInstitutions.map((institution) => ({ ...institution, courseCount: mockCourses.filter((course) => course.institutionId === institution.id).length })).sort((a, b) => b.courseCount - a.courseCount).slice(0, 5); }
+export async function getRecommendedCourseFields(signal?: AbortSignal) {
+  const offerings = await fetchCatalogue(signal);
+  return [...new Set(offerings.map((item) => item.studyField))].map((id) => ({ id, name: id.replaceAll("-", " ").replace(/^./, (c) => c.toUpperCase()), icon: "GraduationCap", courseCount: offerings.filter((item) => item.studyField === id).length }));
+}
+export async function getTopCourseInstitutions(signal?: AbortSignal) {
+  const offerings = await fetchCatalogue(signal);
+  return [...new Map(offerings.map((item) => [item.institutionId, item])).values()].map((item) => ({ id: item.institutionId, slug: item.institutionId, name: item.institutionName, shortName: item.institutionId.toUpperCase(), city: item.city, province: item.province, logo: "", courseCount: offerings.filter((row) => row.institutionId === item.institutionId).length }));
+}
 
 export function mapCourseServiceError(error: unknown): string {
   if (error instanceof DOMException && error.name === "AbortError") return "Request cancelled";

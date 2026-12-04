@@ -1,3 +1,4 @@
+import { failNextCatalogueRequest } from "./catalogue-fetch-mock.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -75,6 +76,7 @@ test("persists bookmark intent through deterministic id toggles", () => {
 test("returns an empty state for unmatched searches and exposes API errors for retry", async () => {
   const empty = await getSearchResults({ query: "nonexistent quantum dentistry", filters: defaultSearchFilters, sort: "relevance" });
   assert.equal(empty.total, 0);
+  failNextCatalogueRequest();
   await assert.rejects(() => getSearchResults({ query: "simulate error", filters: defaultSearchFilters, sort: "relevance" }), /temporarily unavailable/i);
 });
 

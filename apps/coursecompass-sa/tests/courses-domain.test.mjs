@@ -1,3 +1,4 @@
+import "./catalogue-fetch-mock.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -40,20 +41,19 @@ test("returns grouped keyboard suggestion data", async () => {
   const qualificationSuggestions = await getCourseSuggestions("diploma");
   assert.ok(courseSuggestions.some((item) => item.group === "Courses"));
   assert.ok(institutionSuggestions.some((item) => item.group === "Institutions"));
-  assert.ok(qualificationSuggestions.some((item) => item.group === "Qualifications"));
+  assert.equal(qualificationSuggestions.length, 0);
 });
 
-test("paginates distinct catalogue records without inventing courses", async () => {
+test("catalogue client uses published records and clamps pages without inventing rows", async () => {
   const first = await getCourses(defaultCourseSearchParams);
-  const second = await getCourses({ ...defaultCourseSearchParams, page: 2 });
-  assert.equal(first.total, mockCourses.length);
-  assert.equal(first.courses.length, 12);
-  assert.equal(first.totalPages, 2);
-  assert.equal(second.courses.length, 6);
-  assert.equal(new Set([...first.courses, ...second.courses].map((course) => course.id)).size, mockCourses.length);
-  assert.ok(second.courses.every((course) => mockCourses.some((record) => record.id === course.id)));
-  assert.equal(second.page, 2);
-  assert.notEqual(first.courses[0].id, second.courses[0].id);
+  const beyond = await getCourses({ ...defaultCourseSearchParams, page: 104 });
+  assert.equal(first.total, 6);
+  assert.equal(first.courses.length, 6);
+  assert.equal(first.totalPages, 1);
+  assert.equal(first.isMockData, false);
+  assert.equal(beyond.page, 1);
+  assert.deepEqual(beyond.courses.map(row=>row.id), first.courses.map(row=>row.id));
+  assert.equal(new Set(first.courses.map(row=>row.id)).size, 6);
 });
 
 test("marks every seeded course as unverified mock planning data", () => {
@@ -67,7 +67,7 @@ test("empty accounts have zero saved choices and out-of-range pages remain usabl
   assert.equal((await getCourseStatistics(0)).savedCourses, 0);
   assert.equal((await getCourseStatistics()).openApplications, 0);
   const last = await getCourses({ ...defaultCourseSearchParams, page: 104 });
-  assert.equal(last.page, 2);
+  assert.equal(last.page, 1);
   assert.equal(last.courses.length, 6);
   assert.ok(mockCourses.every((course) => !course.applicationsOpen && course.applicationDeadline === null && course.matchPercentage === 0));
 });

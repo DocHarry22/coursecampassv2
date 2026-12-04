@@ -1,5 +1,6 @@
 import { ensureDatabaseSchema, getD1 } from "@/db/runtime";
-import { apiError, apiSuccess, cleanText, readJsonObject } from "@/lib/api-response";
+import { apiError, apiSuccess, cleanText, readJsonObject, isUniqueConflict } from "@/lib/api-response";
+import { getPublishedOffering } from "@/lib/catalogue/server";
 import { institutions, programmes } from "@/lib/coursecompass";
 import { getApiUser, writeAuditLog } from "@/lib/server-auth";
 
@@ -13,10 +14,14 @@ export async function POST(request: Request): Promise<Response> {
   const body = await readJsonObject(request);
   if (!body.ok) return body.response;
   const institutionId = cleanText(body.value.institutionId, 120);
-  const programmeId = cleanText(body.value.programmeId, 160);
+  let programmeId = cleanText(body.value.programmeId, 160);
   const status = cleanText(body.value.status, 40) || "considering";
-  const programme = programmes.find((item) => item.id === programmeId);
-  if (!institutions.some((item) => item.id === institutionId) || !programme || programme.institutionId !== institutionId || !statuses.includes(status)) {
+  let published: Awaited<ReturnType<typeof getPublishedOffering>> = null;
+  try { published = programmeId.startsWith("cc-") ? await getPublishedOffering(programmeId) : null;
+  } catch { return apiError(503, "CATALOGUE_UNAVAILABLE", "The published catalogue is temporarily unavailable."); }
+  if (published) programmeId = published.id;
+  const programme = published ?? programmes.find((item) => item.id === programmeId);
+  if ((!published && !institutions.some((item) => item.id === institutionId)) || !programme || programme.institutionId !== institutionId || !statuses.includes(status)) {
     return apiError(422, "VALIDATION_ERROR", "Choose a valid institution, programme and application status.");
   }
   const id = crypto.randomUUID();
@@ -28,7 +33,8 @@ export async function POST(request: Request): Promise<Response> {
         (id, user_email, institution_id, programme_id, status, application_number, checklist_json, notes, submitted_at, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, NULL, ?, '', NULL, ?, ?)`,
     ).bind(id, user.email, institutionId, programmeId, status, JSON.stringify(["Academic results", "Identity details", "Institution-specific supporting documents"]), now, now).run();
-  } catch {
+  } catch (error) {
+    if (!isUniqueConflict(error)) return apiError(503, "SAVE_UNAVAILABLE", "Your choice could not be saved. Please try again.");
     return apiError(409, "APPLICATION_EXISTS", "This programme is already in your application tracker.");
   }
   await writeAuditLog(user.email, "application.create", "application", id);

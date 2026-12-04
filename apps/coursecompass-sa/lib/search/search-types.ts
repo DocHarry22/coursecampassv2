@@ -1,3 +1,4 @@
+import type { CatalogueOffering } from "../catalogue/model";
 export type SearchContentType = "courses" | "institutions" | "scholarships" | "careers";
 export type SearchSort = "relevance" | "aps" | "fees" | "deadline" | "institution";
 
@@ -14,6 +15,7 @@ export interface SearchFilters {
 }
 
 export interface Course {
+  catalogue?: CatalogueOffering;
   id: string;
   title: string;
   institutionId: string;

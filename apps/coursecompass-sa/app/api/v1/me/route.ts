@@ -1,3 +1,4 @@
+import { getPublishedOfferings } from "@/lib/catalogue/server";
 import { ensureDatabaseSchema, getD1, parseJson } from "@/db/runtime";
 import { apiError, apiSuccess, readJsonObject } from "@/lib/api-response";
 import { getApiUser } from "@/lib/server-auth";
@@ -43,6 +44,7 @@ export async function GET(): Promise<Response> {
       preferencesJson: undefined,
     })),
     favourites: favourites.results,
+    catalogue: (await getPublishedOfferings()).map((item) => ({ id: item.id, name: item.name, institutionId: item.institutionId, slug: item.id })),
     applications: applications.results.map((row) => ({
       ...row,
       checklist: parseJson(row.checklistJson, []),

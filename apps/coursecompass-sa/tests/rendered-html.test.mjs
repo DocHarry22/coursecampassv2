@@ -1,3 +1,6 @@
+import { catalogueFixture } from "./catalogue-fixture.mjs";
+import { env } from "./cloudflare-workers-mock.mjs";
+env.DB = catalogueFixture().db;
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -246,7 +249,9 @@ test("protects every new administrator API surface before database access", asyn
 
 
 test("readiness fails closed when storage is unavailable while liveness stays healthy", async () => {
+  const db = env.DB; delete env.DB;
   const response = await request("/api/v1/readiness");
+  env.DB = db;
   assert.equal(response.status, 503);
   assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
   const body = await response.json();
@@ -256,7 +261,7 @@ test("readiness fails closed when storage is unavailable while liveness stays he
 });
 
 test("institution aliases use the same admission rules as the official calculator", async () => {
-  for (const [alias, ruleId] of [["wits", "wits-aps-2027"], ["up", "up-aps-2027"], ["uj", "uj-aps-2027"]]) {
+  for (const [alias, ruleId] of [["nwu", "nwu-aps-2027"], ["wits", "wits-aps-2027"], ["up", "up-aps-2027"], ["uj", "uj-aps-2027"]]) {
     const api = await postJson("/api/v1/aps/calculate", { ...academicProfile, institutionId: alias });
     const official = await postJson("/api/v1/admission-rules", { ...academicProfile, ruleId });
     assert.equal(api.status, 200);
@@ -265,4 +270,34 @@ test("institution aliases use the same admission rules as the official calculato
     assert.equal(a.data.total, b.data.scores[0].score);
     assert.deepEqual(a.data.breakdown, b.data.scores[0].breakdown);
   }
+});
+
+
+test("published catalogue routes and detail pages share the seeded records", async () => {
+  const listing = await (await request("/api/v1/catalogue/programmes")).json();
+  assert.equal(listing.data.total, 6);
+  const row = listing.data.offerings[0];
+  const page = await request(`/courses/${row.id}`);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /Fees and budgeting/);
+  assert.match(html, /not an approved 2027 fee/);
+  assert.match(html, /View official application information/);
+  const check = await postJson("/api/v1/eligibility/check", {offeringId:row.id,subjects:academicProfile.subjects,qualificationSystem:"NSC",bachelorsEntry:true});
+  assert.equal(check.status,200);
+  assert.equal((await check.json()).data.admissionGuaranteed,false);
+});
+
+
+test("catalogue API filters and paginates real records with consistent totals", async () => {
+  const first = await (await request("/api/v1/catalogue/programmes?pageSize=2&page=1")).json();
+  const second = await (await request("/api/v1/catalogue/programmes?pageSize=2&page=2")).json();
+  assert.equal(first.data.total, 6);
+  assert.equal(first.data.totalPages, 3);
+  assert.equal(first.data.nextPage, 2);
+  assert.equal(new Set([...first.data.offerings,...second.data.offerings].map(row=>row.id)).size,4);
+  const search = await (await request("/api/v1/catalogue/programmes?q=chemical&institution=nwu&intake=2027")).json();
+  assert.equal(search.data.total,1);
+  const empty = await (await request("/api/v1/catalogue/programmes?institution=uct")).json();
+  assert.equal(empty.data.total,0);
 });

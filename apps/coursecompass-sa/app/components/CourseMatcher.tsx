@@ -1,5 +1,7 @@
 "use client";
 
+import { CatalogueMatches } from "./catalogue/CatalogueEligibility";
+
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -492,6 +494,7 @@ function MatcherResultsView({ results, examStage, onEdit, onStartOver }: { resul
           </div>
         </section>
 
+        <CatalogueMatches subjects={results.subjects} />
         <section className="results-section">
           <div className="results-section-heading"><div><span className="section-number">SOURCE-LINKED PROGRAMME EXAMPLES</span><h2>Compare marks with recorded requirements</h2></div><span className="data-chip">2026–2027 sources</span></div>
           <div className="match-grid">

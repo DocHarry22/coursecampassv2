@@ -1,0 +1,734 @@
+[
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "nwu-engineering-2027-v1",
+    "id": "cc-nwu-potchefstroom-chemical-contact-2027",
+    "programmeId": "cc-nwu-beng-chemical",
+    "name": "Bachelor of Engineering in Chemical Engineering",
+    "institutionId": "nwu",
+    "institutionName": "North-West University",
+    "campus": "Potchefstroom",
+    "province": "North West",
+    "city": "Potchefstroom",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year engineering study route listed in the NWU 2027 prospectus. Compare the published academic minimums and confirm current selection and application details with NWU.",
+    "officialCourseUrl": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [
+      {
+        "year": 2026,
+        "programmeCode": "7CG K04",
+        "curriculumCode": "I431P"
+      }
+    ],
+    "reviewedOn": "2026-12-04",
+    "requirements": {
+      "ruleId": "nwu-aps-2027",
+      "minimumAps": 34,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English",
+        "Afrikaans"
+      ],
+      "requiresBachelorsEntry": true
+    },
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7034499,
+      "scope": "NWU Engineering category estimate; not a quote for this individual programme.",
+      "inclusions": "Study year, applicant category and inclusions are not fully specified in the source table. Living costs are separate.",
+      "quoteUrl": "https://feequote.nwu.ac.za/ShoppersFeeQuotation",
+      "sourceUrl": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7386224,
+        "maxCents": 7737949,
+        "assumption": "CourseCompass scenario: 5–10% uplift on the published 2026 category estimate. This is not an approved 2027 fee or a confidence interval."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://studies.nwu.ac.za/studies/apply",
+      "closingDate": null
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "NWU 2027 Grade 12 prospectus",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering table, printed p28; bachelor entry requirements"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU intake engineering page",
+        "url": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering 2027 admission table"
+      },
+      {
+        "kind": "historical",
+        "title": "NWU engineering undergraduate yearbook",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/yearbooks/2026/17-FENG-UG-2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "2026 yearbook ENG.5, printed p11; codes apply to 2026"
+      },
+      {
+        "kind": "applications",
+        "title": "NWU how to apply",
+        "url": "https://studies.nwu.ac.za/studies/apply",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications closed; current admissions notice"
+      },
+      {
+        "kind": "fees",
+        "title": "NWU popular programme fee estimates",
+        "url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering category estimate; study year and inclusions not fully specified"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU approved Admissions Policy",
+        "url": "https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf",
+        "year": 2025,
+        "checkedOn": "2026-12-04",
+        "section": "Clause 1.2 and Appendix 2: compulsory languages/Mathematics plus next best three; policy takes precedence over other guidelines."
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "nwu-engineering-2027-v1",
+    "id": "cc-nwu-potchefstroom-electrical-electronic-contact-2027",
+    "programmeId": "cc-nwu-beng-electrical-electronic",
+    "name": "Bachelor of Engineering in Electrical and Electronic Engineering",
+    "institutionId": "nwu",
+    "institutionName": "North-West University",
+    "campus": "Potchefstroom",
+    "province": "North West",
+    "city": "Potchefstroom",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year engineering study route listed in the NWU 2027 prospectus. Compare the published academic minimums and confirm current selection and application details with NWU.",
+    "officialCourseUrl": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [
+      {
+        "year": 2026,
+        "programmeCode": "7CN K02",
+        "curriculumCode": "I423P"
+      }
+    ],
+    "reviewedOn": "2026-12-04",
+    "requirements": {
+      "ruleId": "nwu-aps-2027",
+      "minimumAps": 34,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English",
+        "Afrikaans"
+      ],
+      "requiresBachelorsEntry": true
+    },
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7034499,
+      "scope": "NWU Engineering category estimate; not a quote for this individual programme.",
+      "inclusions": "Study year, applicant category and inclusions are not fully specified in the source table. Living costs are separate.",
+      "quoteUrl": "https://feequote.nwu.ac.za/ShoppersFeeQuotation",
+      "sourceUrl": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7386224,
+        "maxCents": 7737949,
+        "assumption": "CourseCompass scenario: 5–10% uplift on the published 2026 category estimate. This is not an approved 2027 fee or a confidence interval."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://studies.nwu.ac.za/studies/apply",
+      "closingDate": null
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "NWU 2027 Grade 12 prospectus",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering table, printed p28; bachelor entry requirements"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU intake engineering page",
+        "url": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering 2027 admission table"
+      },
+      {
+        "kind": "historical",
+        "title": "NWU engineering undergraduate yearbook",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/yearbooks/2026/17-FENG-UG-2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "2026 yearbook ENG.5, printed p11; codes apply to 2026"
+      },
+      {
+        "kind": "applications",
+        "title": "NWU how to apply",
+        "url": "https://studies.nwu.ac.za/studies/apply",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications closed; current admissions notice"
+      },
+      {
+        "kind": "fees",
+        "title": "NWU popular programme fee estimates",
+        "url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering category estimate; study year and inclusions not fully specified"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU approved Admissions Policy",
+        "url": "https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf",
+        "year": 2025,
+        "checkedOn": "2026-12-04",
+        "section": "Clause 1.2 and Appendix 2: compulsory languages/Mathematics plus next best three; policy takes precedence over other guidelines."
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "nwu-engineering-2027-v1",
+    "id": "cc-nwu-potchefstroom-computer-electronic-contact-2027",
+    "programmeId": "cc-nwu-beng-computer-electronic",
+    "name": "Bachelor of Engineering in Computer and Electronic Engineering",
+    "institutionId": "nwu",
+    "institutionName": "North-West University",
+    "campus": "Potchefstroom",
+    "province": "North West",
+    "city": "Potchefstroom",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year engineering study route listed in the NWU 2027 prospectus. Compare the published academic minimums and confirm current selection and application details with NWU.",
+    "officialCourseUrl": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [
+      {
+        "year": 2026,
+        "programmeCode": "7CH K02",
+        "curriculumCode": "I424P"
+      }
+    ],
+    "reviewedOn": "2026-12-04",
+    "requirements": {
+      "ruleId": "nwu-aps-2027",
+      "minimumAps": 34,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English",
+        "Afrikaans"
+      ],
+      "requiresBachelorsEntry": true
+    },
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7034499,
+      "scope": "NWU Engineering category estimate; not a quote for this individual programme.",
+      "inclusions": "Study year, applicant category and inclusions are not fully specified in the source table. Living costs are separate.",
+      "quoteUrl": "https://feequote.nwu.ac.za/ShoppersFeeQuotation",
+      "sourceUrl": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7386224,
+        "maxCents": 7737949,
+        "assumption": "CourseCompass scenario: 5–10% uplift on the published 2026 category estimate. This is not an approved 2027 fee or a confidence interval."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://studies.nwu.ac.za/studies/apply",
+      "closingDate": null
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "NWU 2027 Grade 12 prospectus",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering table, printed p28; bachelor entry requirements"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU intake engineering page",
+        "url": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering 2027 admission table"
+      },
+      {
+        "kind": "historical",
+        "title": "NWU engineering undergraduate yearbook",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/yearbooks/2026/17-FENG-UG-2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "2026 yearbook ENG.5, printed p11; codes apply to 2026"
+      },
+      {
+        "kind": "applications",
+        "title": "NWU how to apply",
+        "url": "https://studies.nwu.ac.za/studies/apply",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications closed; current admissions notice"
+      },
+      {
+        "kind": "fees",
+        "title": "NWU popular programme fee estimates",
+        "url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering category estimate; study year and inclusions not fully specified"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU approved Admissions Policy",
+        "url": "https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf",
+        "year": 2025,
+        "checkedOn": "2026-12-04",
+        "section": "Clause 1.2 and Appendix 2: compulsory languages/Mathematics plus next best three; policy takes precedence over other guidelines."
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "nwu-engineering-2027-v1",
+    "id": "cc-nwu-potchefstroom-mechanical-contact-2027",
+    "programmeId": "cc-nwu-beng-mechanical",
+    "name": "Bachelor of Engineering in Mechanical Engineering",
+    "institutionId": "nwu",
+    "institutionName": "North-West University",
+    "campus": "Potchefstroom",
+    "province": "North West",
+    "city": "Potchefstroom",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year engineering study route listed in the NWU 2027 prospectus. Compare the published academic minimums and confirm current selection and application details with NWU.",
+    "officialCourseUrl": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [
+      {
+        "year": 2026,
+        "programmeCode": "7CJ K01",
+        "curriculumCode": "I426P"
+      }
+    ],
+    "reviewedOn": "2026-12-04",
+    "requirements": {
+      "ruleId": "nwu-aps-2027",
+      "minimumAps": 34,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English",
+        "Afrikaans"
+      ],
+      "requiresBachelorsEntry": true
+    },
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7034499,
+      "scope": "NWU Engineering category estimate; not a quote for this individual programme.",
+      "inclusions": "Study year, applicant category and inclusions are not fully specified in the source table. Living costs are separate.",
+      "quoteUrl": "https://feequote.nwu.ac.za/ShoppersFeeQuotation",
+      "sourceUrl": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7386224,
+        "maxCents": 7737949,
+        "assumption": "CourseCompass scenario: 5–10% uplift on the published 2026 category estimate. This is not an approved 2027 fee or a confidence interval."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://studies.nwu.ac.za/studies/apply",
+      "closingDate": null
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "NWU 2027 Grade 12 prospectus",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering table, printed p28; bachelor entry requirements"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU intake engineering page",
+        "url": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering 2027 admission table"
+      },
+      {
+        "kind": "historical",
+        "title": "NWU engineering undergraduate yearbook",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/yearbooks/2026/17-FENG-UG-2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "2026 yearbook ENG.5, printed p11; codes apply to 2026"
+      },
+      {
+        "kind": "applications",
+        "title": "NWU how to apply",
+        "url": "https://studies.nwu.ac.za/studies/apply",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications closed; current admissions notice"
+      },
+      {
+        "kind": "fees",
+        "title": "NWU popular programme fee estimates",
+        "url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering category estimate; study year and inclusions not fully specified"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU approved Admissions Policy",
+        "url": "https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf",
+        "year": 2025,
+        "checkedOn": "2026-12-04",
+        "section": "Clause 1.2 and Appendix 2: compulsory languages/Mathematics plus next best three; policy takes precedence over other guidelines."
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "nwu-engineering-2027-v1",
+    "id": "cc-nwu-potchefstroom-industrial-contact-2027",
+    "programmeId": "cc-nwu-beng-industrial",
+    "name": "Bachelor of Engineering in Industrial Engineering",
+    "institutionId": "nwu",
+    "institutionName": "North-West University",
+    "campus": "Potchefstroom",
+    "province": "North West",
+    "city": "Potchefstroom",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year engineering study route listed in the NWU 2027 prospectus. Compare the published academic minimums and confirm current selection and application details with NWU.",
+    "officialCourseUrl": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [
+      {
+        "year": 2026,
+        "programmeCode": "7CK K01",
+        "curriculumCode": "I437P"
+      }
+    ],
+    "reviewedOn": "2026-12-04",
+    "requirements": {
+      "ruleId": "nwu-aps-2027",
+      "minimumAps": 34,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English",
+        "Afrikaans"
+      ],
+      "requiresBachelorsEntry": true
+    },
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7034499,
+      "scope": "NWU Engineering category estimate; not a quote for this individual programme.",
+      "inclusions": "Study year, applicant category and inclusions are not fully specified in the source table. Living costs are separate.",
+      "quoteUrl": "https://feequote.nwu.ac.za/ShoppersFeeQuotation",
+      "sourceUrl": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7386224,
+        "maxCents": 7737949,
+        "assumption": "CourseCompass scenario: 5–10% uplift on the published 2026 category estimate. This is not an approved 2027 fee or a confidence interval."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://studies.nwu.ac.za/studies/apply",
+      "closingDate": null
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "NWU 2027 Grade 12 prospectus",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering table, printed p28; bachelor entry requirements"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU intake engineering page",
+        "url": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering 2027 admission table"
+      },
+      {
+        "kind": "historical",
+        "title": "NWU engineering undergraduate yearbook",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/yearbooks/2026/17-FENG-UG-2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "2026 yearbook ENG.5, printed p11; codes apply to 2026"
+      },
+      {
+        "kind": "applications",
+        "title": "NWU how to apply",
+        "url": "https://studies.nwu.ac.za/studies/apply",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications closed; current admissions notice"
+      },
+      {
+        "kind": "fees",
+        "title": "NWU popular programme fee estimates",
+        "url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering category estimate; study year and inclusions not fully specified"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU approved Admissions Policy",
+        "url": "https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf",
+        "year": 2025,
+        "checkedOn": "2026-12-04",
+        "section": "Clause 1.2 and Appendix 2: compulsory languages/Mathematics plus next best three; policy takes precedence over other guidelines."
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "nwu-engineering-2027-v1",
+    "id": "cc-nwu-potchefstroom-mechatronic-contact-2027",
+    "programmeId": "cc-nwu-beng-mechatronic",
+    "name": "Bachelor of Engineering in Mechatronic Engineering",
+    "institutionId": "nwu",
+    "institutionName": "North-West University",
+    "campus": "Potchefstroom",
+    "province": "North West",
+    "city": "Potchefstroom",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year engineering study route listed in the NWU 2027 prospectus. Compare the published academic minimums and confirm current selection and application details with NWU.",
+    "officialCourseUrl": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [
+      {
+        "year": 2026,
+        "programmeCode": "7CR K02",
+        "curriculumCode": "I401P"
+      }
+    ],
+    "reviewedOn": "2026-12-04",
+    "requirements": {
+      "ruleId": "nwu-aps-2027",
+      "minimumAps": 34,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English",
+        "Afrikaans"
+      ],
+      "requiresBachelorsEntry": true
+    },
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7034499,
+      "scope": "NWU Engineering category estimate; not a quote for this individual programme.",
+      "inclusions": "Study year, applicant category and inclusions are not fully specified in the source table. Living costs are separate.",
+      "quoteUrl": "https://feequote.nwu.ac.za/ShoppersFeeQuotation",
+      "sourceUrl": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7386224,
+        "maxCents": 7737949,
+        "assumption": "CourseCompass scenario: 5–10% uplift on the published 2026 category estimate. This is not an approved 2027 fee or a confidence interval."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://studies.nwu.ac.za/studies/apply",
+      "closingDate": null
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "NWU 2027 Grade 12 prospectus",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering table, printed p28; bachelor entry requirements"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU intake engineering page",
+        "url": "https://studies.nwu.ac.za/undergraduate-studies/engineering-2027",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering 2027 admission table"
+      },
+      {
+        "kind": "historical",
+        "title": "NWU engineering undergraduate yearbook",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/yearbooks/2026/17-FENG-UG-2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "2026 yearbook ENG.5, printed p11; codes apply to 2026"
+      },
+      {
+        "kind": "applications",
+        "title": "NWU how to apply",
+        "url": "https://studies.nwu.ac.za/studies/apply",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications closed; current admissions notice"
+      },
+      {
+        "kind": "fees",
+        "title": "NWU popular programme fee estimates",
+        "url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Popular-Programmes-Fee-Estimations.2026.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering category estimate; study year and inclusions not fully specified"
+      },
+      {
+        "kind": "requirements",
+        "title": "NWU approved Admissions Policy",
+        "url": "https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf",
+        "year": 2025,
+        "checkedOn": "2026-12-04",
+        "section": "Clause 1.2 and Appendix 2: compulsory languages/Mathematics plus next best three; policy takes precedence over other guidelines."
+      }
+    ]
+  }
+]

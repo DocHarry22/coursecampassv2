@@ -1,3 +1,4 @@
+import { fetchCatalogue } from "../catalogue/client";
 import { featuredOpportunitiesData, searchCoursesData, suggestionData, topInstitutionsData, trendingSearches } from "./search-data";
 import type { Institution, Opportunity, SearchRequest, SearchResponse, SearchSuggestion } from "./search-types";
 import { filterAndSortCourses, sanitizeSearchTerm } from "./search-utils";
@@ -7,17 +8,17 @@ function pause(milliseconds = 180): Promise<void> {
 }
 
 export async function getSearchResults(request: SearchRequest): Promise<SearchResponse> {
-  await pause();
-  if (sanitizeSearchTerm(request.query).toLowerCase() === "simulate error") throw new Error("Search is temporarily unavailable. Please try again.");
-  const courses = filterAndSortCourses(searchCoursesData, request.query, request.filters, request.sort);
+  const records = (await fetchCatalogue()).map((item) => ({ id: item.id, title: item.name, institutionId: item.institutionId, institutionName: item.institutionName, institutionLogo: "", thumbnail: "/og-public.png", location: `${item.city}, ${item.province}`, province: item.province, duration: `${item.durationYears} years`, studyMode: item.studyMode, qualificationLevel: "Undergraduate" as const, qualificationType: "Bachelor’s Degree", apsRequired: item.requirements.minimumAps, annualFees: item.fees.scenario.maxCents / 100, deadline: item.application.closingDate ?? "", matchPercentage: 0, fields: ["Engineering"], isBookmarked: false, catalogue: item }));
+  const courses = filterAndSortCourses(records, request.query, request.filters, request.sort);
   return { courses, total: courses.length };
 }
 
 export async function getSearchSuggestions(query: string): Promise<SearchSuggestion[]> {
-  await pause(90);
+
   const needle = sanitizeSearchTerm(query).toLowerCase();
   if (needle.length < 2) return [];
-  return suggestionData.filter((suggestion) => suggestion.label.toLowerCase().includes(needle)).slice(0, 10);
+  const suggestions: SearchSuggestion[] = (await fetchCatalogue()).map((item) => ({ id: item.id, group: "Courses", label: item.name, query: item.name }));
+  return suggestions.filter((suggestion) => suggestion.label.toLowerCase().includes(needle)).slice(0, 10);
 }
 
 export async function getTrendingSearches() {
@@ -27,7 +28,8 @@ export async function getTrendingSearches() {
 
 export async function getTopInstitutions(): Promise<Institution[]> {
   await pause(100);
-  return topInstitutionsData;
+  const offerings = await fetchCatalogue();
+  return [...new Map(offerings.map((item) => [item.institutionId, item])).values()].map((item) => ({ id: item.institutionId, name: item.institutionName, logo: "", city: item.city, province: item.province, rankingLabel: "Published catalogue", courseCount: offerings.filter((row) => row.institutionId === item.institutionId).length, isBookmarked: false }));
 }
 
 export async function getFeaturedOpportunities(): Promise<Opportunity[]> {

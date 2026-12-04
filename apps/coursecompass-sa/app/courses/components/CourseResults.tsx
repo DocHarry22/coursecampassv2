@@ -6,15 +6,16 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AlertTriangle, Bookmark, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock3, Grid2X2, Heart, List, MapPin, RefreshCw, SearchX, UsersRound } from "lucide-react";
 import type { Course, CourseSearchResponse, CourseView } from "@/lib/courses/course-types";
+import { feeLabel } from "@/lib/catalogue/model";
 import { COURSE_DATA_NOTICE } from "@/lib/courses/course-data";
 
 const statusClass: Record<Course["status"], string> = {
-  "Planning example": "new", "Top Match": "top", Popular: "popular", New: "new", "Applications Open": "open", "Closing Soon": "closing", Online: "online",
+  "Source checked": "new", "Planning example": "new", "Top Match": "top", Popular: "popular", New: "new", "Applications Open": "open", "Closing Soon": "closing", Online: "online",
 };
 
 function CourseImage({ course, compact = false }: { course: Course; compact?: boolean }) {
   const [src, setSrc] = useState(course.campusImage || "/og-dashboard.png");
-  return <Image alt={`Illustrative campus image for ${course.institutionName} planning example`} height={compact ? 104 : 190} loading="lazy" onError={() => setSrc("/og-dashboard.png")} src={src} unoptimized width={compact ? 156 : 420} />;
+  return <Image alt={`CourseCompass illustration for ${course.institutionName}; not a campus photograph`} height={compact ? 104 : 190} loading="lazy" onError={() => setSrc("/og-dashboard.png")} src={src} unoptimized width={compact ? 156 : 420} />;
 }
 
 export function CourseStatusBadge({ status }: { status: Course["status"] }) {
@@ -36,7 +37,7 @@ export function CourseCard({ course, saved, saving, onToggle }: { course: Course
     <div className="course-card-image"><Link href={detailHref} aria-label={`View ${course.title}`}><CourseImage course={course} /></Link><CourseStatusBadge status={course.status} /><CourseBookmarkButton course={course} onToggle={onToggle} saved={saved} saving={saving} /></div>
     <div className="course-card-body"><Link className="course-title-link" href={detailHref}><h3>{course.title}</h3></Link><Link className="course-institution-link" href={`/institutions/${course.institutionId}`}>{course.institutionName}</Link><p className="course-location"><MapPin size={14} />{course.city}, {course.province}</p>
       <div className="course-facts"><span><Clock3 size={15} />{course.durationYears < 1 ? "Less than 1 year" : `${course.durationYears} ${course.durationYears === 1 ? "Year" : "Years"}`}</span><span><CalendarDays size={15} />{course.studyMode}</span><span><UsersRound size={15} />APS {course.apsRequired}+</span></div>
-      <div className="course-card-footer"><CourseMatchBadge value={course.matchPercentage} /><Link className="course-details-button" href={detailHref}>View Details</Link></div>
+      {course.catalogue ? <p className="course-estimate">{feeLabel(course.catalogue)}<br /><small>Category-based scenario · {course.catalogue.application.status === "closed" ? "Applications closed when checked" : "Check application status"} · {course.catalogue.application.checkedOn}</small></p> : null}<div className="course-card-footer"><CourseMatchBadge value={course.matchPercentage} /><Link className="course-details-button" href={detailHref}>View Details</Link></div>
     </div>
   </article>;
 }
@@ -54,7 +55,7 @@ export function CourseResultsToolbar({ response, loading, view, onViewChange }: 
 }
 
 export function CourseResults({ response, view, savedIds, savingId, onToggle }: { response: CourseSearchResponse; view: CourseView; savedIds: Set<string>; savingId: string; onToggle: (course: Course) => void }) {
-  return <><p className="courses-mock-note"><AlertTriangle size={14} />{COURSE_DATA_NOTICE}</p>{view === "grid" ? <div className="course-grid">{response.courses.map((course) => <CourseCard course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div> : <div className="course-list">{response.courses.map((course) => <CourseListItem course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div>}</>;
+  return <><p className="courses-mock-note"><AlertTriangle size={14} />{response.isMockData ? COURSE_DATA_NOTICE : "Published pilot: NWU engineering 2027. Fee scenarios are estimates; academic minimums do not guarantee admission."}</p>{view === "grid" ? <div className="course-grid">{response.courses.map((course) => <CourseCard course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div> : <div className="course-list">{response.courses.map((course) => <CourseListItem course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div>}</>;
 }
 
 export function CourseCardSkeleton({ count = 6 }: { count?: number }) {

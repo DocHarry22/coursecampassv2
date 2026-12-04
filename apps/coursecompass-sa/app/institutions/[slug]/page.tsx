@@ -1,3 +1,4 @@
+import { getPublishedOfferings } from "@/lib/catalogue/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: InstitutionPageProps): Promis
 
 export default async function InstitutionDetailPage({ params }: InstitutionPageProps) {
   const { slug } = await params;
+  const published = (await getPublishedOfferings()).filter((item) => item.institutionId === slug || item.institutionId === "nwu" && slug === "north-west-university");
   const { researched, catalogue } = findInstitution(slug);
   const courseCatalogue = courseInstitutions.find((item) => item.slug === slug || item.id === slug);
   if (!researched && !catalogue && !courseCatalogue) notFound();
@@ -76,7 +78,7 @@ export default async function InstitutionDetailPage({ params }: InstitutionPageP
             </section>
           )) : <p>No current official score formula is attached yet. This does not mean the institution has no programmes or requirements.</p>}
 
-          <h2>Official programme examples</h2>
+          <h2>Published programme catalogue</h2>{published.length ? <ul>{published.map((item) => <li key={item.id}><Link href={`/courses/${item.id}`}>{item.name}</Link> · {item.intakeYear} · {item.campus}</li>)}</ul> : <p>No intake-specific programme offerings are published for this institution in the pilot yet.</p>}<h2>Official programme examples</h2>
           {officialProgrammes.length ? <div className="resource-grid">{officialProgrammes.map((programme) => <article className="resource-card" key={programme.id}><span className="card-kicker">{programme.academicYear} · {label(programme.thresholdMeaning)}</span><h3>{programme.programmeName}</h3><p>{programme.minimumScore === null ? "No single score threshold." : `${programme.minimumScore} using ${researched?.rules.find((rule) => rule.id === programme.scoreRuleId)?.scoreName ?? programme.scoreRuleId}`}</p><ul>{programme.subjectRequirements.map((requirement) => <li key={requirement.label}>{requirement.label}: {requirement.minimumMark}%</li>)}</ul><a className="text-link" href={programme.source.url} rel="noreferrer" target="_blank">Programme source ↗</a></article>)}</div> : <p>No current official programme example has been structured for this profile yet.</p>}
 
           {listedProgrammes.length ? <><h2>Exploratory pathway records</h2><p>These catalogue examples remain separate from the official programme records above.</p><div className="resource-grid">{listedProgrammes.map((programme) => <Link className="resource-card" href={`/programmes/${programme.slug}`} key={programme.id}><span className="card-kicker">{label(programme.qualificationType)}</span><h3>{programme.name}</h3><span className="data-chip">Demonstration</span></Link>)}</div></> : null}

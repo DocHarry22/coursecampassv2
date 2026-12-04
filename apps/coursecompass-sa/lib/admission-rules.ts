@@ -236,7 +236,7 @@ export const admissionScoreRules: readonly AdmissionScoreRule[] = [
       url: "https://www.nwu.ac.za/sites/www.nwu.ac.za/files/files/i-governance-management/policy/2025/7P_7.1_Admissions-Policy-approved-Council-13-March-2025.pdf",
       pageOrSection: "Appendix 2, pp.8–9",
       academicYear: 2027,
-      lastVerifiedAt: verifiedAt,
+      lastVerifiedAt: "2026-12-04",
     },
   },
   {

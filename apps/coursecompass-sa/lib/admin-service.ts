@@ -130,7 +130,7 @@ export async function createAdminResource(resource: AdminResourceName, input: Re
   const slug = slugify(cleanString(input.slug, 140) || title);
   const issues = validateAdminRecord(resource, { ...payload, name: payload.name ?? title });
   if (!title || !slug || issues.length) throw new AdminServiceError(422, "VALIDATION_ERROR", issues[0]?.message ?? "A title and valid slug are required.");
-  const id = crypto.randomUUID();
+  const id = payload.catalogueVersion === 1 ? String(payload.id) : crypto.randomUUID();
   const now = new Date().toISOString();
   try {
     await getD1().prepare(
@@ -156,6 +156,7 @@ export async function updateAdminResource(resource: AdminResourceName, id: strin
   const existing = await getAdminResource(resource, id, user);
   const previous = existing.payload as Record<string, unknown>;
   const payload = { ...previous, ...allowedPayload(resource, input.payload ?? input) };
+  if (previous.catalogueVersion === 1) { payload.id = id; payload.catalogueVersion = 1; }
   const title = cleanString(input.title ?? payload.name ?? existing.title, 180);
   payload.name = payload.name ?? title;
   const issues = validateAdminRecord(resource, payload);
@@ -417,7 +418,7 @@ export async function executeImportJob(id: string, user: AppUser, requestContext
   const config = adminResourceConfig[job.recordType];
   const rows = parseJson<Array<{ slug: string; name: string; payload: Record<string, unknown>; issues: unknown[] }>>(job.validationJson, []).filter((row) => !row.issues.length);
   const now = new Date().toISOString();
-  const ids = rows.map(() => crypto.randomUUID());
+  const ids = rows.map((row) => row.payload.catalogueVersion === 1 ? String(row.payload.id) : crypto.randomUUID());
   const statements = rows.map((row, index) => getD1().prepare(
     `INSERT INTO content_records (id, record_type, slug, title, payload_json, status, is_active,
       created_by_email, updated_by_email, created_at, updated_at)

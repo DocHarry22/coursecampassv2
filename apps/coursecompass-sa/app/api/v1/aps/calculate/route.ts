@@ -67,6 +67,8 @@ function normalizeMethodId(value: unknown): unknown {
     nsc: "general-demo",
     "general-nsc": "general-demo",
     "general-demo": "general-demo",
+    nwu: "nwu-aps-2027",
+    "north-west-university": "nwu-aps-2027",
     wits: "wits-aps-2027",
     "wits-demo": "wits-demo",
     "university-of-the-witwatersrand": "wits-aps-2027",

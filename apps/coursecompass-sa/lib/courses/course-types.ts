@@ -1,8 +1,10 @@
-export type CourseStatus = "Top Match" | "Popular" | "New" | "Applications Open" | "Closing Soon" | "Online" | "Planning example";
+import type { CatalogueOffering } from "../catalogue/model";
+export type CourseStatus = "Top Match" | "Popular" | "New" | "Applications Open" | "Closing Soon" | "Online" | "Planning example" | "Source checked";
 export type CourseStudyMode = "Full-time" | "Part-time" | "Online" | "Distance Learning" | "Hybrid";
 export type CourseView = "grid" | "list";
 
 export interface Course {
+  catalogue?: CatalogueOffering;
   id: string;
   slug: string;
   title: string;
@@ -77,7 +79,7 @@ export interface CourseSearchResponse {
   page: number;
   pageSize: number;
   totalPages: number;
-  isMockData: true;
+  isMockData: boolean;
 }
 
 export interface CourseSuggestion {

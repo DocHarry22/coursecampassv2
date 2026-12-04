@@ -26,5 +26,8 @@ export async function resolve(specifier, context, nextResolve) {
       url: new URL(`${specifier}.ts`, context.parentURL).href,
     };
   }
+  if ((specifier.startsWith("./") || specifier.startsWith("../")) && !/\.[a-z]+$/i.test(specifier) && context.parentURL?.includes("/lib/")) {
+    return { shortCircuit: true, url: new URL(`${specifier}.ts`, context.parentURL).href };
+  }
   return nextResolve(specifier, context);
 }

@@ -11,7 +11,7 @@ import {
   Moon, PanelLeftClose, Search,
   Settings, Sparkles, Sun, Target, UserRound, UsersRound, X, Zap,
 } from "lucide-react";
-import { programmes, institutions } from "@/lib/coursecompass";
+import { programmes as legacyProgrammes, institutions } from "@/lib/coursecompass";
 import { Badge, Button, Card, Input, Tooltip } from "@/app/components/ui/dashboard-primitives";
 import { DashboardSwitcher } from "@/app/components/DashboardSwitcher";
 
@@ -19,7 +19,8 @@ type View = "overview" | "profiles" | "saved" | "applications" | "opportunities"
 interface FavouriteRecord { id: string; itemType: "programme" | "career"; itemId: string; createdAt: string }
 interface ApplicationRecord { id: string; institutionId: string; programmeId: string; status: string; updatedAt: string }
 interface ProfileRecord { id: string; label: string; grade: string; examStage: string; subjects: Array<{ mark: number }>; updatedAt: string }
-interface DashboardData { user: { displayName: string; email: string; role: string; createdAt: string }; profiles: ProfileRecord[]; favourites: FavouriteRecord[]; applications: ApplicationRecord[] }
+interface DashboardData {
+  catalogue?: { id: string; name: string; institutionId: string; slug: string }[]; user: { displayName: string; email: string; role: string; createdAt: string }; profiles: ProfileRecord[]; favourites: FavouriteRecord[]; applications: ApplicationRecord[] }
 interface ApiEnvelope<T> { ok: boolean; data?: T; error?: { message?: string } }
 
 const courseRows = [
@@ -88,6 +89,7 @@ export function DashboardClient({ signedInUser }: { signedInUser: { displayName:
   const router = useRouter();
   const [view, setView] = useState<View>("overview");
   const [data, setData] = useState<DashboardData | null>(null);
+  const programmes = data?.catalogue ?? [];
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
@@ -100,11 +102,11 @@ export function DashboardClient({ signedInUser }: { signedInUser: { displayName:
   const [opportunityType, setOpportunityType] = useState("All");
   const [checkedTasks, setCheckedTasks] = useState<number[]>([]);
   const [selectedProvince, setSelectedProvince] = useState("Gauteng");
-  const [newFavourite, setNewFavourite] = useState(programmes[0]?.id ?? "");
-  const [newApplication, setNewApplication] = useState(programmes[0]?.id ?? "");
+  const [newFavourite, setNewFavourite] = useState("");
+  const [newApplication, setNewApplication] = useState("");
 
   const loadDashboard = useCallback(async () => {
-    try { setData(await apiRequest<DashboardData>("/api/v1/me")); setError(""); }
+    try { const result = await apiRequest<DashboardData>("/api/v1/me"); setData(result); setNewFavourite((id) => id || result.catalogue?.[0]?.id || ""); setNewApplication((id) => id || result.catalogue?.[0]?.id || ""); setError(""); }
     catch (requestError) { setError(requestError instanceof Error ? requestError.message : "Your private records could not be loaded."); }
     finally { setLoading(false); }
   }, []);
@@ -123,7 +125,7 @@ export function DashboardClient({ signedInUser }: { signedInUser: { displayName:
   }, [loadDashboard]);
   useEffect(() => { if (!toast) return; const timer = window.setTimeout(() => setToast(""), 2600); return () => window.clearTimeout(timer); }, [toast]);
 
-  const filteredCourses = useMemo(() => courseRows.filter((row) => (courseType === "All" || row.type === courseType) && `${row.title} ${row.school}`.toLowerCase().includes(query.toLowerCase())), [courseType, query]);
+  const filteredCourses = useMemo(() => (data?.catalogue ?? []).map((item) => ({ title: item.name, school: "North-West University", tag: "Source checked", type: "Degree", score: "Compare", icon: "NWU", tone: "blue", href: `/courses/${item.id}` })).filter((row) => (courseType === "All" || row.type === courseType) && `${row.title} ${row.school}`.toLowerCase().includes(query.toLowerCase())), [courseType, query, data?.catalogue]);
   const filteredOpportunities = useMemo(() => opportunityRows.filter((row) => (opportunityType === "All" || row.kind === opportunityType) && `${row.title} ${row.org}`.toLowerCase().includes(query.toLowerCase())), [opportunityType, query]);
   const firstName = signedInUser.displayName.split(" ")[0] || "Student";
 
@@ -235,11 +237,13 @@ function ProfilesView({ data }: { data: DashboardData | null }) {
 }
 
 function SavedView({ data, value, setValue, onAdd }: { data: DashboardData | null; value: string; setValue: (value: string) => void; onAdd: () => void }) {
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Discover</span><h2>Saved courses</h2><p>Keep a focused shortlist of programmes and career paths.</p></div></div><Card className="cc-inline-action"><select aria-label="Programme to save" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Save programme</Button></Card><div className="cc-directory-grid">{data?.favourites.length ? data.favourites.map((record) => { const programme = programmes.find((item) => item.id === record.itemId); return <Card key={record.id}><Badge tone="blue">{record.itemType}</Badge><h3>{programme?.name ?? record.itemId}</h3><p>Saved {new Date(record.createdAt).toLocaleDateString("en-ZA")}</p><Link href={programme ? `/programmes/${programme.slug}` : "/programmes"}>Compare requirements <ChevronRight size={15} /></Link></Card>; }) : <Card><EmptyState text="Choose a programme above to begin your shortlist." /></Card>}</div></div>;
+  const programmes = data?.catalogue ?? [];
+  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Discover</span><h2>Saved courses</h2><p>Keep a focused shortlist of programmes and career paths.</p></div></div><Card className="cc-inline-action"><select aria-label="Programme to save" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Save programme</Button></Card><div className="cc-directory-grid">{data?.favourites.length ? data.favourites.map((record) => { const programme = programmes.find((item) => item.id === record.itemId) ?? legacyProgrammes.find((item) => item.id === record.itemId); return <Card key={record.id}><Badge tone="blue">{record.itemType}</Badge><h3>{programme?.name ?? record.itemId}</h3><p>Saved {new Date(record.createdAt).toLocaleDateString("en-ZA")}</p><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/programmes"}>Compare requirements <ChevronRight size={15} /></Link></Card>; }) : <Card><EmptyState text="Choose a programme above to begin your shortlist." /></Card>}</div></div>;
 }
 
 function ApplicationsView({ data, value, setValue, onAdd }: { data: DashboardData | null; value: string; setValue: (value: string) => void; onAdd: () => void }) {
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Plan</span><h2>Application tracker</h2><p>Track every choice from consideration to registration.</p></div></div><Card className="cc-inline-action"><select aria-label="Programme to track" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Track programme</Button></Card><div className="cc-application-list">{data?.applications.length ? data.applications.map((record) => { const programme = programmes.find((item) => item.id === record.programmeId); const institution = institutions.find((item) => item.id === record.institutionId); return <Card key={record.id}><span className="cc-app-school">{institution?.abbreviation ?? "Institution"}</span><div><h3>{programme?.name ?? record.programmeId}</h3><p>Updated {new Date(record.updatedAt).toLocaleDateString("en-ZA")}</p></div><Badge tone="orange">{record.status.replaceAll("_", " ")}</Badge><Link href={programme ? `/programmes/${programme.slug}` : "/application-deadlines"}>{programme ? "View programme" : "Check deadlines"}</Link></Card>; }) : <Card><EmptyState text="Add a programme above to start tracking it." /></Card>}</div></div>;
+  const programmes = data?.catalogue ?? [];
+  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Plan</span><h2>Application tracker</h2><p>Track every choice from consideration to registration.</p></div></div><Card className="cc-inline-action"><select aria-label="Programme to track" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Track programme</Button></Card><div className="cc-application-list">{data?.applications.length ? data.applications.map((record) => { const programme = programmes.find((item) => item.id === record.programmeId) ?? legacyProgrammes.find((item) => item.id === record.programmeId); const institution = institutions.find((item) => item.id === record.institutionId); return <Card key={record.id}><span className="cc-app-school">{institution?.abbreviation ?? "Institution"}</span><div><h3>{programme?.name ?? record.programmeId}</h3><p>Updated {new Date(record.updatedAt).toLocaleDateString("en-ZA")}</p></div><Badge tone="orange">{record.status.replaceAll("_", " ")}</Badge><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/application-deadlines"}>{programme ? "View programme" : "Check deadlines"}</Link></Card>; }) : <Card><EmptyState text="Add a programme above to start tracking it." /></Card>}</div></div>;
 }
 
 function AccountView({ data, signedInUser }: { data: DashboardData | null; signedInUser: { displayName: string; email: string; role: string } }) {
