@@ -65,6 +65,9 @@ export async function DELETE(request: Request): Promise<Response> {
   await ensureDatabaseSchema();
   const database = getD1();
   await database.batch([
+    database.prepare("DELETE FROM companion_grants WHERE owner_id = ?").bind(user.id),
+    database.prepare("DELETE FROM companion_devices WHERE owner_id = ?").bind(user.id),
+    database.prepare("DELETE FROM companion_plans WHERE owner_id = ?").bind(user.id),
     database.prepare("DELETE FROM learner_application_profiles WHERE owner_id = ?").bind(user.id),
     database.prepare("DELETE FROM guided_application_records WHERE owner_id = ?").bind(user.id),
     database.prepare("DELETE FROM academic_profiles WHERE user_email = ?").bind(user.email),

@@ -344,3 +344,14 @@ test("expanded catalogue exposes all three new institutions and their detail evi
   const up=await (await request('/api/v1/catalogue/programmes?institution=up&aps=34')).json();assert.equal(up.data.total,0);
   const canonical=await request('/institutions/university-of-pretoria');assert.equal(canonical.status,200);assert.match(await canonical.text(),/cc-up-chemical-contact-2027/);
 });
+
+
+test("built companion simulates course/funding pages and persists isolated fictional permissions",async()=>{
+ for(const kind of ['course','funding']){const r=await request('/applications/simulation?kind='+kind);assert.equal(r.status,200);const html=await r.text();assert.match(html,/Kalahari Demonstration/);assert.match(html,/FICTIONAL PRACTICE ONLY/);assert.match(html,/Fill selected practice fields/);assert.match(html,/data-cc-simulation/);}
+ const anon=await request('/api/v1/me/application-companion');assert.equal(anon.status,401);
+ const headers={'oai-authenticated-user-email':'companion-render@example.test','Content-Type':'application/json',origin:'http://localhost'};
+ const create=await request('/api/v1/me/application-companion',{method:'POST',headers,body:JSON.stringify({action:'simulation',kind:'funding'})});assert.equal(create.status,200);const id=(await create.json()).data.id;
+ const saved=await request('/api/v1/me/application-companion',{headers});assert.equal(saved.status,200);assert.ok((await saved.json()).data.plans.some(p=>p.id===id));
+ const page=await request('/applications/assistant',{headers});assert.equal(page.status,200);assert.match(await page.text(),/Prepare once/);assert.match(page.headers.get('cache-control'),/private.*no-store/);
+ const wrong=await request('/api/v1/me/application-companion',{method:'POST',headers:{...headers,origin:'https://evil.test'},body:JSON.stringify({action:'simulation',kind:'course'})});assert.equal(wrong.status,403);
+});

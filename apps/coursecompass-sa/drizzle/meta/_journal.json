@@ -43,6 +43,13 @@
       "when": 1796392029877,
       "tag": "0005_brainy_goliath",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796403094029,
+      "tag": "0006_hot_tinkerer",
+      "breakpoints": true
     }
   ]
 }

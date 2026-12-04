@@ -35,6 +35,6 @@ export async function DELETE(request: Request) {
   if (request.headers.get("origin") && request.headers.get("origin") !== new URL(request.url).origin) return apiError(403, "ORIGIN_MISMATCH", "Delete your profile from CourseCompass.");
   const b = await readJsonObject(request); if (!b.ok) return b.response;
   if (b.value.confirm !== "DELETE PROFILE") return apiError(422, "CONFIRMATION_REQUIRED", "Confirm deletion of your private application profile.");
-  try { await getD1().prepare("DELETE FROM learner_application_profiles WHERE owner_id=?").bind(user.id).run(); return apiSuccess({ deleted: true }); }
+  try { await getD1().batch(["companion_grants","companion_devices","companion_plans","learner_application_profiles"].map(table=>getD1().prepare(`DELETE FROM ${table} WHERE owner_id=?`).bind(user.id))); return apiSuccess({ deleted: true }); }
   catch { return apiError(503, "PROFILE_DELETE_UNAVAILABLE", "Your private profile could not be deleted. Please try again."); }
 }

@@ -13,7 +13,7 @@ export function catalogueFixture() {
   for (const match of schema.matchAll(/`(CREATE[\s\S]*?)`/g)) sqlite.exec(match[1]);
   for (const file of fs.readdirSync(path.join(root,'drizzle')).filter(x=>x.endsWith('.sql')).sort()) {
     const sql=fs.readFileSync(path.join(root,'drizzle',file),'utf8');
-    if (/CREATE TABLE [`"]?(funding_|learner_application_profiles|guided_application_records)/.test(sql)) sqlite.exec(sql);
+    if (/CREATE TABLE [`"]?(funding_|companion_|learner_application_profiles|guided_application_records)/.test(sql)) sqlite.exec(sql);
   }
   function statement(sql, values = []) { return {
     bind(...bound) { return statement(sql,bound); },

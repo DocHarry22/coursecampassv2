@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "CourseCompass Application Companion \u2014 test edition",
+  "version": "0.1.0",
+  "description": "Learner-controlled filling on the fictional CourseCompass practice portal. Real portals remain guided.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://coursecompass-sa.thletsholo2.chatgpt.site/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://coursecompass-sa.thletsholo2.chatgpt.site/applications/assistant*"
+      ],
+      "js": [
+        "bridge.js"
+      ]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "companion@coursecompass.docheng.co.za",
+      "strict_min_version": "128.0"
+    }
+  }
+}

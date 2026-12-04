@@ -442,3 +442,13 @@ export const fundingDiscoveries = sqliteTable("funding_discoveries", {
   id: text("id").primaryKey(), sourceId: text("source_id").notNull(), url: text("url").notNull(), title: text("title").notNull(),
   status: text("status").notNull().default("pending"), detectedAt: text("detected_at").notNull(), reviewedBy: text("reviewed_by"), notes: text("notes").notNull().default(""),
 }, t=>[uniqueIndex("funding_discoveries_url_idx").on(t.url),index("funding_discoveries_status_idx").on(t.status)]);
+
+export const companionPlans=sqliteTable("companion_plans",{
+ id:text("id").primaryKey(),ownerId:text("owner_id").notNull().references(()=>userAccounts.id,{onDelete:"cascade"}),title:text("title").notNull(),channel:text("channel").notNull(),cycle:text("cycle").notNull(),selectionJson:text("selection_json").notNull(),encryptedSnapshot:text("encrypted_snapshot").notNull(),synthetic:integer("synthetic").notNull().default(0),createdAt:text("created_at").notNull(),updatedAt:text("updated_at").notNull(),revokedAt:text("revoked_at")
+},t=>[index("companion_plan_owner_idx").on(t.ownerId)]);
+export const companionDevices=sqliteTable("companion_devices",{
+ id:text("id").primaryKey(),ownerId:text("owner_id").notNull().references(()=>userAccounts.id,{onDelete:"cascade"}),keyHash:text("key_hash").notNull(),name:text("name").notNull(),createdAt:text("created_at").notNull(),revokedAt:text("revoked_at")
+},t=>[index("companion_device_owner_idx").on(t.ownerId)]);
+export const companionGrants=sqliteTable("companion_grants",{
+ id:text("id").primaryKey(),ownerId:text("owner_id").notNull().references(()=>userAccounts.id,{onDelete:"cascade"}),planId:text("plan_id").notNull().references(()=>companionPlans.id,{onDelete:"cascade"}),deviceId:text("device_id").notNull().references(()=>companionDevices.id,{onDelete:"cascade"}),tokenHash:text("token_hash").notNull(),adapterJson:text("adapter_json").notNull(),keysJson:text("keys_json").notNull(),consentVersion:text("consent_version").notNull(),expiresAt:text("expires_at").notNull(),createdAt:text("created_at").notNull(),consumedAt:text("consumed_at")
+},t=>[uniqueIndex("companion_grant_token_idx").on(t.tokenHash),index("companion_grant_owner_idx").on(t.ownerId)]);

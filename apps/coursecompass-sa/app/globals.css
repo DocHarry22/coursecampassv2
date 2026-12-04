@@ -4419,3 +4419,5 @@ body { background: var(--bg); color: var(--text); }
 .courses-filter-grid select:disabled { opacity: .65; cursor: not-allowed; }
 .courses-filter-dialog .courses-filter-grid { grid-template-columns: 1fr; }
 @media (max-width: 680px) { .courses-filter-grid { grid-template-columns: 1fr; } }
+
+.companion {max-width:65rem}.companion label:not(.guided-check){display:grid;gap:.4rem;margin-block:.8rem}.companion input:not([type=checkbox]):not([type=radio]),.companion select{width:100%;min-width:0;padding:.65rem;font-size:1rem;background:var(--surface,#fff);color:var(--text,#17223b);border:1px solid #718096;border-radius:.4rem}.companion fieldset{min-width:0;border:1px solid #718096;border-radius:.7rem;padding:1rem;margin-block:1rem}.companion button{margin-block:.4rem;min-height:2.75rem}.companion .guided-check{align-items:flex-start}.companion-fields strong{overflow-wrap:anywhere}.companion [role=status]:not(:empty){padding:1rem;border-left:4px solid #25816e;background:#d9f4e9;color:#10372b}.companion .guided-panel{margin-block:1.25rem}@media(max-width:640px){.companion .guided-grid{grid-template-columns:1fr}.companion .button{width:100%}}
