@@ -13,6 +13,6 @@ export async function GET(request: Request) {
     const totalPages = Math.max(1, Math.ceil(matches.length / pageSize));
     const page = Math.min(filters.page, totalPages);
     const offerings = matches.slice((page - 1) * pageSize, page * pageSize).map((row) => row.catalogue!);
-    return apiSuccess({ offerings, total: matches.length, page, pageSize, totalPages, nextPage: page < totalPages ? page + 1 : null, scope: "Published intake-specific programme offerings. Initial pilot: NWU engineering 2027.", generatedAt: new Date().toISOString() });
+    return apiSuccess({ offerings, total: matches.length, page, pageSize, totalPages, nextPage: page < totalPages ? page + 1 : null, scope: "Published intake-specific programme offerings. Engineering 2027: NWU, UP, UJ and Wits. APS filtering requires an institution.", generatedAt: new Date().toISOString() });
   } catch { return apiError(503, "CATALOGUE_UNAVAILABLE", "The published catalogue is temporarily unavailable. Please try again."); }
 }

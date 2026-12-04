@@ -20,7 +20,7 @@ interface SearchPanelProps {
 
 function FilterControls({ params, onChange, includeSort = true }: { params: CourseSearchParams; onChange: (patch: Partial<CourseSearchParams>) => void; includeSort?: boolean }) {
   return <div className="courses-filter-grid">
-    {filterDefinitions.map((filter) => <label key={filter.key}><span>{filter.label}</span><select value={params[filter.key]} onChange={(event) => onChange({ [filter.key]: event.target.value, page: 1 })}>{filter.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
+    {filterDefinitions.map((filter) => <label className={filter.key === "institution" ? "course-institution-filter" : undefined} key={filter.key}><span>{filter.label}</span><select disabled={filter.key === "aps" && !params.institution} value={params[filter.key]} onChange={(event) => onChange({ [filter.key]: event.target.value, ...(filter.key === "institution" ? {aps:""} : {}), page: 1 })}>{filter.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
     {includeSort ? <label><span>Sort By</span><select value={params.sort} onChange={(event) => onChange({ sort: event.target.value, page: 1 })}>{sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label> : null}
   </div>;
 }
@@ -31,7 +31,7 @@ export function CourseSearchPanel(props: SearchPanelProps) {
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const activeCount = [params.query, params.field, params.qualification, params.aps, params.studyMode, params.duration].filter(Boolean).length;
+  const activeCount = [params.institution, params.query, params.field, params.qualification, params.aps, params.studyMode, params.duration].filter(Boolean).length;
 
   useEffect(() => {
     const listener = (event: MouseEvent) => { if (!rootRef.current?.contains(event.target as Node)) setSuggestionsOpen(false); };
@@ -80,7 +80,7 @@ export function CourseSearchPanel(props: SearchPanelProps) {
       <button className="courses-mobile-filter-button" onClick={() => onMobileOpenChange(true)} type="button"><SlidersHorizontal size={18} /> Filters {activeCount ? <span>{activeCount}</span> : null}</button>
     </div>
     <div className="courses-desktop-filters"><FilterControls params={params} onChange={onChange} /></div>
-    <ActiveCourseFilters params={params} onChange={onChange} onClear={onClear} />
+    <p className="helper-text">APS scales differ. Choose one institution to filter by its score; use the marks checker to compare institutions.</p><ActiveCourseFilters params={params} onChange={onChange} onClear={onClear} />
     <dialog className="courses-filter-dialog" ref={dialogRef} onCancel={(event) => { event.preventDefault(); onMobileOpenChange(false); }} onClose={() => onMobileOpenChange(false)} aria-labelledby="mobile-course-filters-title">
       <div className="courses-dialog-heading"><div><Filter size={19} /><h2 id="mobile-course-filters-title">Filter courses</h2></div><button aria-label="Close filters" onClick={() => onMobileOpenChange(false)}><X size={20} /></button></div>
       <FilterControls params={params} onChange={onChange} />

@@ -20,7 +20,7 @@ export function toCourse(offering: CatalogueOffering): Course {
   return { id: offering.id, slug: offering.id, title: offering.name, description: offering.description, institutionId: offering.institutionId,
     institutionName: offering.institutionName, institutionLogo: "", campusImage: "/og-public.png", campusName: offering.campus, city: offering.city,
     province: offering.province, studyField: offering.studyField, qualificationType: offering.qualificationType, durationYears: offering.durationYears,
-    studyMode: offering.studyMode, apsRequired: offering.requirements.minimumAps, annualFees: offering.fees.scenario.maxCents / 100,
+    studyMode: offering.studyMode, apsRequired: offering.requirements.minimumAps, annualFees: offering.fees.scenario ? offering.fees.scenario.maxCents / 100 : null,
     applicationDeadline: offering.application.closingDate, applicationsOpen: offering.application.status === "open", status: "Source checked",
     matchPercentage: 0, tags: [offering.studyField, `${offering.intakeYear}`], intakeYear: offering.intakeYear, accreditation: "Confirm programme-specific accreditation with the institution.",
     isBookmarked: false, createdAt: offering.reviewedOn, updatedAt: offering.reviewedOn, catalogue: offering };

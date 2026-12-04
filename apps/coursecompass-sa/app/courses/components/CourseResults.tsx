@@ -55,7 +55,7 @@ export function CourseResultsToolbar({ response, loading, view, onViewChange }: 
 }
 
 export function CourseResults({ response, view, savedIds, savingId, onToggle }: { response: CourseSearchResponse; view: CourseView; savedIds: Set<string>; savingId: string; onToggle: (course: Course) => void }) {
-  return <><p className="courses-mock-note"><AlertTriangle size={14} />{response.isMockData ? COURSE_DATA_NOTICE : "Published pilot: NWU engineering 2027. Fee scenarios are estimates; academic minimums do not guarantee admission."}</p>{view === "grid" ? <div className="course-grid">{response.courses.map((course) => <CourseCard course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div> : <div className="course-list">{response.courses.map((course) => <CourseListItem course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div>}</>;
+  return <><p className="courses-mock-note"><AlertTriangle size={14} />{response.isMockData ? COURSE_DATA_NOTICE : "Published engineering offerings at NWU, UP, UJ and Wits. APS scales differ: select an institution before using an APS filter. Fees are estimates or unverified amounts."}</p>{view === "grid" ? <div className="course-grid">{response.courses.map((course) => <CourseCard course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div> : <div className="course-list">{response.courses.map((course) => <CourseListItem course={course} key={course.id} onToggle={onToggle} saved={savedIds.has(course.id)} saving={savingId === course.id} />)}</div>}</>;
 }
 
 export function CourseCardSkeleton({ count = 6 }: { count?: number }) {

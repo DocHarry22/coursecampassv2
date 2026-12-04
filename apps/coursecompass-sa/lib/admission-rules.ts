@@ -98,7 +98,7 @@ export const admissionScoreRules: readonly AdmissionScoreRule[] = [
       url: "https://www.wits.ac.za/undergraduate/entry-requirements/",
       pageOrSection: "Admission Points Score table; 2027 cycle guide p.2",
       academicYear: 2027,
-      lastVerifiedAt: verifiedAt,
+      lastVerifiedAt: "2026-12-04",
     },
   },
   {
@@ -116,12 +116,12 @@ export const admissionScoreRules: readonly AdmissionScoreRule[] = [
     summary: "Six recognised 20-credit subjects using the NSC 1–7 achievement scale; Life Orientation is excluded.",
     notes: ["Programme-specific English, Mathematics and Physical Sciences levels remain separate gates."],
     source: {
-      title: "Engineering 5-Year Degree Programme — Minimum Requirements for 2027",
+      title: "UP 2027 NSC/IEB APS explanation",
       organisation: "University of Pretoria",
-      url: "https://www.up.ac.za/engineering-5-year-degree-programme/admission-5-year-programme-0",
-      pageOrSection: "Minimum Requirements for 2027 and NSC/IEB rating table",
+      url: "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+      pageOrSection: "General admission conditions: six 20-credit subjects and NSC/IEB rating table, PDF p.6",
       academicYear: 2027,
-      lastVerifiedAt: verifiedAt,
+      lastVerifiedAt: "2026-12-04",
     },
   },
   {
@@ -136,15 +136,15 @@ export const admissionScoreRules: readonly AdmissionScoreRule[] = [
     maximumScore: 42,
     includeLifeOrientation: false,
     subjectCount: 6,
-    summary: "Sum of six NSC subject achievement ratings; Life Orientation is not counted.",
-    notes: ["The prospectus says six subjects rather than best six, so this calculator does not use extra subjects to replace a lower required subject."],
+    summary: "Best six NSC subject achievement ratings, including programme-required subjects; Life Orientation is not counted.",
+    notes: ["The official FAQ explicitly specifies the best six, including required programme subjects. Programme comparisons keep those subjects in the calculation."],
     source: {
-      title: "2027 Undergraduate Prospectus",
+      title: "UJ official APS FAQ",
       organisation: "University of Johannesburg",
-      url: "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
-      pageOrSection: "How to determine your APS, printed p.15",
+      url: "https://www.uj.ac.za/frequently-asked-questions/",
+      pageOrSection: "How to calculate an APS? Checked through indexed official text",
       academicYear: 2027,
-      lastVerifiedAt: verifiedAt,
+      lastVerifiedAt: "2026-12-04",
     },
   },
   {
@@ -615,8 +615,7 @@ export function calculateAdmissionScore(ruleId: string, input: readonly SubjectM
             ? [englishLanguageId(subjects)].filter(Boolean)
             : [];
   const allRequiredIds = Array.from(new Set([...requiredIds, ...programmeRequiredIds]));
-  const ujEligible = subjects.filter((subject) => subject.subjectId !== "life-orientation");
-  const selected = rule.id === "uj-aps-2027" && !programmeRequiredIds.length ? ujEligible.slice(0, 6) : topAcademic(subjects, 6, allRequiredIds);
+  const selected = topAcademic(subjects, 6, allRequiredIds);
   const eightAtNinety = ["nwu-aps-2027", "ufs-ap-2027", "ukzn-aps-2027", "cut-ap-2026"].includes(rule.id);
   const zeroBelowThirty = ["ufs-ap-2027", "tut-aps-2027", "cut-ap-2026"].includes(rule.id);
 

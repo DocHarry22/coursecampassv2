@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: InstitutionPageProps): Promis
 
 export default async function InstitutionDetailPage({ params }: InstitutionPageProps) {
   const { slug } = await params;
-  const published = (await getPublishedOfferings()).filter((item) => item.institutionId === slug || item.institutionId === "nwu" && slug === "north-west-university");
+  const published = (await getPublishedOfferings()).filter((item) => item.institutionId === slug || admissionRuleInstitutions.some((institution)=>institution.id === item.institutionId && institution.slug === slug));
   const { researched, catalogue } = findInstitution(slug);
   const courseCatalogue = courseInstitutions.find((item) => item.slug === slug || item.id === slug);
   if (!researched && !catalogue && !courseCatalogue) notFound();

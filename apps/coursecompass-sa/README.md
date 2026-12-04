@@ -178,3 +178,10 @@ and complaints handling, before they are treated as final production policies.
 4. add formal support contacts, authenticated rate limits and operational monitoring;
 5. evaluate premium, payment, consent and sponsored-content layers only after
    the trust and legal foundations are complete.
+
+## Additional universities
+
+The [4 December engineering expansion](docs/CATALOGUE-EXPANSION-2026-12-04.md)
+adds UP, UJ and Wits: 26 published offerings across four institutions. Institution
+score methods, selection notes, fee ranges/unverified amounts and source-access
+limits remain explicit.

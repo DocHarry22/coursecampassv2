@@ -1,5 +1,8 @@
 # Published catalogue pilot — 4 December 2026
 
+This records the original six-offering release. For the current 26-offering,
+four-university catalogue, see [the engineering expansion](CATALOGUE-EXPANSION-2026-12-04.md).
+
 ## Release contents
 
 The maintained app now reads one published D1 catalogue for the main courses page,

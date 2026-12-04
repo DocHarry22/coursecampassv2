@@ -29,7 +29,7 @@ export interface Course {
   qualificationLevel: "Undergraduate" | "Postgraduate";
   qualificationType: string;
   apsRequired: number;
-  annualFees: number;
+  annualFees: number | null;
   deadline: string;
   matchPercentage: number;
   fields: string[];

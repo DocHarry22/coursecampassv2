@@ -47,13 +47,14 @@ test("returns grouped keyboard suggestion data", async () => {
 test("catalogue client uses published records and clamps pages without inventing rows", async () => {
   const first = await getCourses(defaultCourseSearchParams);
   const beyond = await getCourses({ ...defaultCourseSearchParams, page: 104 });
-  assert.equal(first.total, 6);
-  assert.equal(first.courses.length, 6);
-  assert.equal(first.totalPages, 1);
+  assert.equal(first.total, 26);
+  assert.equal(first.courses.length, 12);
+  assert.equal(first.totalPages, 3);
   assert.equal(first.isMockData, false);
-  assert.equal(beyond.page, 1);
-  assert.deepEqual(beyond.courses.map(row=>row.id), first.courses.map(row=>row.id));
-  assert.equal(new Set(first.courses.map(row=>row.id)).size, 6);
+  assert.equal(beyond.page, 3);
+  assert.equal(beyond.courses.length,2);
+  assert.ok(beyond.courses.every(row=>!first.courses.some(firstRow=>row.id===firstRow.id)));
+  assert.equal(new Set(first.courses.map(row=>row.id)).size, 12);
 });
 
 test("marks every seeded course as unverified mock planning data", () => {
@@ -67,7 +68,7 @@ test("empty accounts have zero saved choices and out-of-range pages remain usabl
   assert.equal((await getCourseStatistics(0)).savedCourses, 0);
   assert.equal((await getCourseStatistics()).openApplications, 0);
   const last = await getCourses({ ...defaultCourseSearchParams, page: 104 });
-  assert.equal(last.page, 1);
-  assert.equal(last.courses.length, 6);
+  assert.equal(last.page, 3);
+  assert.equal(last.courses.length, 2);
   assert.ok(mockCourses.every((course) => !course.applicationsOpen && course.applicationDeadline === null && course.matchPercentage === 0));
 });

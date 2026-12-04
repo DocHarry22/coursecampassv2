@@ -275,7 +275,7 @@ test("institution aliases use the same admission rules as the official calculato
 
 test("published catalogue routes and detail pages share the seeded records", async () => {
   const listing = await (await request("/api/v1/catalogue/programmes")).json();
-  assert.equal(listing.data.total, 6);
+  assert.equal(listing.data.total, 26);
   const row = listing.data.offerings[0];
   const page = await request(`/courses/${row.id}`);
   assert.equal(page.status, 200);
@@ -292,12 +292,30 @@ test("published catalogue routes and detail pages share the seeded records", asy
 test("catalogue API filters and paginates real records with consistent totals", async () => {
   const first = await (await request("/api/v1/catalogue/programmes?pageSize=2&page=1")).json();
   const second = await (await request("/api/v1/catalogue/programmes?pageSize=2&page=2")).json();
-  assert.equal(first.data.total, 6);
-  assert.equal(first.data.totalPages, 3);
+  assert.equal(first.data.total, 26);
+  assert.equal(first.data.totalPages, 13);
   assert.equal(first.data.nextPage, 2);
   assert.equal(new Set([...first.data.offerings,...second.data.offerings].map(row=>row.id)).size,4);
   const search = await (await request("/api/v1/catalogue/programmes?q=chemical&institution=nwu&intake=2027")).json();
   assert.equal(search.data.total,1);
   const empty = await (await request("/api/v1/catalogue/programmes?institution=uct")).json();
   assert.equal(empty.data.total,0);
+});
+
+
+test("expanded catalogue exposes all three new institutions and their detail evidence", async () => {
+  for (const [id,count] of [["up",9],["uj",3],["wits",8]]) {
+    const body=await (await request(`/api/v1/catalogue/programmes?institution=${id}`)).json();assert.equal(body.data.total,count);
+    assert.ok(body.data.offerings.every(row=>row.institutionId===id));
+    const page=await request(`/courses/${body.data.offerings[0].id}`);assert.equal(page.status,200);const html=await page.text();
+    assert.match(html,/Other selection conditions/);assert.match(html,/2026-/);
+    assert.doesNotMatch(html,/NWU&#x27;s official system|NWU’s official system|NWU's official system/);
+    if(id==='up') assert.match(html,/No numerical baseline has been verified/);
+    if(id==='uj') assert.match(html,/Technical Mathematics|technical mathematics/);
+    if(id==='wits') assert.match(html,/wait-listed/);
+  }
+  const unrestricted=await (await request('/api/v1/catalogue/programmes?aps=32')).json();assert.equal(unrestricted.data.total,26);
+  const uj=await (await request('/api/v1/catalogue/programmes?institution=uj&aps=32')).json();assert.equal(uj.data.total,3);
+  const up=await (await request('/api/v1/catalogue/programmes?institution=up&aps=34')).json();assert.equal(up.data.total,0);
+  const canonical=await request('/institutions/university-of-pretoria');assert.equal(canonical.status,200);assert.match(await canonical.text(),/cc-up-chemical-contact-2027/);
 });

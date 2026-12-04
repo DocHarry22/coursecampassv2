@@ -1,0 +1,2245 @@
+[
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-chemical-contact-2027",
+    "programmeId": "cc-up-engineering-chemical",
+    "name": "BEng in Chemical Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year chemical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-civil-contact-2027",
+    "programmeId": "cc-up-engineering-civil",
+    "name": "BEng in Civil Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year civil engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-computer-contact-2027",
+    "programmeId": "cc-up-engineering-computer",
+    "name": "BEng in Computer Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year computer engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-electrical-contact-2027",
+    "programmeId": "cc-up-engineering-electrical",
+    "name": "BEng in Electrical Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year electrical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-electronic-contact-2027",
+    "programmeId": "cc-up-engineering-electronic",
+    "name": "BEng in Electronic Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year electronic engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-industrial-contact-2027",
+    "programmeId": "cc-up-engineering-industrial",
+    "name": "BEng in Industrial Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year industrial engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-mechanical-contact-2027",
+    "programmeId": "cc-up-engineering-mechanical",
+    "name": "BEng in Mechanical Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year mechanical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-metallurgical-contact-2027",
+    "programmeId": "cc-up-engineering-metallurgical",
+    "name": "BEng in Metallurgical Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year metallurgical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-up-mining-contact-2027",
+    "programmeId": "cc-up-engineering-mining",
+    "name": "BEng in Mining Engineering",
+    "institutionId": "up",
+    "institutionName": "University of Pretoria",
+    "campus": "Hatfield",
+    "province": "Gauteng",
+    "city": "Pretoria",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year mining engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "up-aps-2027",
+      "minimumAps": 35,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 70
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 70
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Programmes are number-limited and applicants are ranked. Meeting the minimums does not ensure a place.",
+        "This record covers the four-year route. The separate five-year foundation route has different requirements and is not represented by this offering."
+      ]
+    },
+    "officialCourseUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+    "fees": {
+      "year": 2027,
+      "publishedEstimateCents": null,
+      "scope": "A current programme-specific fee has not been verified from an accessible UP fee source.",
+      "inclusions": "Do not treat an unavailable amount as zero cost. Obtain an official quotation; accommodation, meals, books, travel and AIM module costs need separate checking.",
+      "quoteUrl": "https://www.up.ac.za/student-fees",
+      "sourceUrl": "https://www.up.ac.za/student-fees",
+      "scenario": null
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.up.ac.za/online-application",
+      "closingDate": "2026-06-30",
+      "statusBasis": "The published 2027 faculty deadline has passed. Late openings and the next application cycle have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UP 2027 application requirements",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/UP_DESA_Application%20requirements%20tables_2027_web.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "School of Engineering table, PDF p.2; English level 5, Mathematics and Physical Sciences level 6, APS 35.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "UP 2027 NSC/IEB APS explanation",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "General admission conditions: six recognised 20-credit subjects, NSC 1–7 scale, LO excluded.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "UP 2027 application and closing dates",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-03/Application%20and%20Closing%20dates%20%28for%202027%20academic%20year%29.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Applications open 1 April 2026; faculties other than Veterinary Science close 30 June.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "UP official fee hub — numerical amount unverified",
+        "url": "https://www.up.ac.za/student-fees",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "The official fee page was not retrievable during this review. Request an official quotation; no numerical amount is inferred.",
+        "accessMethod": "unavailable"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-uj-civil-contact-2027",
+    "programmeId": "cc-uj-engineering-civil",
+    "name": "BEng in Civil Engineering",
+    "institutionId": "uj",
+    "institutionName": "University of Johannesburg",
+    "campus": "Auckland Park Kingsway",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year civil engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": "B6CS0Q",
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "uj-aps-2027",
+      "minimumAps": 32,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60,
+          "alternativeSubjectIds": [
+            "technical-mathematics"
+          ]
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Mathematics or Technical Mathematics is accepted in the published table; Technical Science is not accepted for these BEng offerings.",
+        "Programme places are limited. Non-NSC/IEB qualifications have separate requirements and are not assessed by this rule."
+      ]
+    },
+    "officialCourseUrl": "https://www.uj.ac.za/university-courses/beng-in-civil-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": null,
+      "publishedRange": {
+        "minCents": 3404000,
+        "maxCents": 4336000
+      },
+      "scope": "Published faculty-wide first-year range for four-year Engineering and Built Environment programmes. This is not an individual BEng quotation.",
+      "inclusions": "The 2026 booklet adds a R650 registration fee and R500 ICT levy annually. These are excluded from the tuition range; 2027 levies are unconfirmed. Residence, meals, books and transport are separate.",
+      "quoteUrl": "https://www.uj.ac.za/admission-aid/student-finance/fees/",
+      "sourceUrl": "https://www.uj.ac.za/wp-content/uploads/2022/01/uj-2026-fee-booklet-8jan26.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 3574200,
+        "maxCents": 4769600,
+        "assumption": "CourseCompass scenario: 2026 faculty tuition range with a 5% uplift at the low end and 10% at the high end. This is not an approved 2027 fee or programme-specific quote. Module choices can put actual fees outside the range."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.uj.ac.za/admission-aid/undergraduate/",
+      "closingDate": "2026-10-31",
+      "statusBasis": "The published undergraduate deadline was 31 October 2026 at 12:00 South African time. Late openings have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UJ 2027 undergraduate prospectus",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering BEng table: Civil, Electrical and Electronic, Mechanical; APS 32 and English/Maths/Physical Sciences level 5; APK campus.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "identity",
+        "title": "UJ official programme entry",
+        "url": "https://www.uj.ac.za/university-courses/beng-in-civil-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Programme identity, code, duration, campus and 2026 application dates.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "requirements",
+        "title": "UJ official APS FAQ",
+        "url": "https://www.uj.ac.za/frequently-asked-questions/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Six best school subjects excluding LO, including required programme subjects.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "fees",
+        "title": "UJ 2026 student fee booklet",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2022/01/uj-2026-fee-booklet-8jan26.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Four-year programmes: first-year faculty-wide fee band and separate registration/ICT charges, PDF p.21.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "applications",
+        "title": "UJ undergraduate application information",
+        "url": "https://www.uj.ac.za/admission-aid/undergraduate/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Application dates: 1 April to 31 October 2026 at 12:00.",
+        "accessMethod": "indexed"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-uj-electrical-and-electronic-contact-2027",
+    "programmeId": "cc-uj-engineering-electrical-and-electronic",
+    "name": "BEng in Electrical and Electronic Engineering",
+    "institutionId": "uj",
+    "institutionName": "University of Johannesburg",
+    "campus": "Auckland Park Kingsway",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year electrical and electronic engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": "B6ES0Q",
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "uj-aps-2027",
+      "minimumAps": 32,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60,
+          "alternativeSubjectIds": [
+            "technical-mathematics"
+          ]
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Mathematics or Technical Mathematics is accepted in the published table; Technical Science is not accepted for these BEng offerings.",
+        "Programme places are limited. Non-NSC/IEB qualifications have separate requirements and are not assessed by this rule."
+      ]
+    },
+    "officialCourseUrl": "https://www.uj.ac.za/university-courses/beng-in-electrical-and-electronic-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": null,
+      "publishedRange": {
+        "minCents": 3404000,
+        "maxCents": 4336000
+      },
+      "scope": "Published faculty-wide first-year range for four-year Engineering and Built Environment programmes. This is not an individual BEng quotation.",
+      "inclusions": "The 2026 booklet adds a R650 registration fee and R500 ICT levy annually. These are excluded from the tuition range; 2027 levies are unconfirmed. Residence, meals, books and transport are separate.",
+      "quoteUrl": "https://www.uj.ac.za/admission-aid/student-finance/fees/",
+      "sourceUrl": "https://www.uj.ac.za/wp-content/uploads/2022/01/uj-2026-fee-booklet-8jan26.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 3574200,
+        "maxCents": 4769600,
+        "assumption": "CourseCompass scenario: 2026 faculty tuition range with a 5% uplift at the low end and 10% at the high end. This is not an approved 2027 fee or programme-specific quote. Module choices can put actual fees outside the range."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.uj.ac.za/admission-aid/undergraduate/",
+      "closingDate": "2026-10-31",
+      "statusBasis": "The published undergraduate deadline was 31 October 2026 at 12:00 South African time. Late openings have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UJ 2027 undergraduate prospectus",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering BEng table: Civil, Electrical and Electronic, Mechanical; APS 32 and English/Maths/Physical Sciences level 5; APK campus.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "identity",
+        "title": "UJ official programme entry",
+        "url": "https://www.uj.ac.za/university-courses/beng-in-electrical-and-electronic-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Programme identity, code, duration, campus and 2026 application dates.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "requirements",
+        "title": "UJ official APS FAQ",
+        "url": "https://www.uj.ac.za/frequently-asked-questions/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Six best school subjects excluding LO, including required programme subjects.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "fees",
+        "title": "UJ 2026 student fee booklet",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2022/01/uj-2026-fee-booklet-8jan26.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Four-year programmes: first-year faculty-wide fee band and separate registration/ICT charges, PDF p.21.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "applications",
+        "title": "UJ undergraduate application information",
+        "url": "https://www.uj.ac.za/admission-aid/undergraduate/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Application dates: 1 April to 31 October 2026 at 12:00.",
+        "accessMethod": "indexed"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-uj-mechanical-contact-2027",
+    "programmeId": "cc-uj-engineering-mechanical",
+    "name": "BEng in Mechanical Engineering",
+    "institutionId": "uj",
+    "institutionName": "University of Johannesburg",
+    "campus": "Auckland Park Kingsway",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year mechanical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": "B6MS0Q",
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "uj-aps-2027",
+      "minimumAps": 32,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60,
+          "alternativeSubjectIds": [
+            "technical-mathematics"
+          ]
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Mathematics or Technical Mathematics is accepted in the published table; Technical Science is not accepted for these BEng offerings.",
+        "Programme places are limited. Non-NSC/IEB qualifications have separate requirements and are not assessed by this rule."
+      ]
+    },
+    "officialCourseUrl": "https://www.uj.ac.za/university-courses/beng-in-mechanical-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": null,
+      "publishedRange": {
+        "minCents": 3404000,
+        "maxCents": 4336000
+      },
+      "scope": "Published faculty-wide first-year range for four-year Engineering and Built Environment programmes. This is not an individual BEng quotation.",
+      "inclusions": "The 2026 booklet adds a R650 registration fee and R500 ICT levy annually. These are excluded from the tuition range; 2027 levies are unconfirmed. Residence, meals, books and transport are separate.",
+      "quoteUrl": "https://www.uj.ac.za/admission-aid/student-finance/fees/",
+      "sourceUrl": "https://www.uj.ac.za/wp-content/uploads/2022/01/uj-2026-fee-booklet-8jan26.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 3574200,
+        "maxCents": 4769600,
+        "assumption": "CourseCompass scenario: 2026 faculty tuition range with a 5% uplift at the low end and 10% at the high end. This is not an approved 2027 fee or programme-specific quote. Module choices can put actual fees outside the range."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.uj.ac.za/admission-aid/undergraduate/",
+      "closingDate": "2026-10-31",
+      "statusBasis": "The published undergraduate deadline was 31 October 2026 at 12:00 South African time. Late openings have not been confirmed."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "UJ 2027 undergraduate prospectus",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Engineering BEng table: Civil, Electrical and Electronic, Mechanical; APS 32 and English/Maths/Physical Sciences level 5; APK campus.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "identity",
+        "title": "UJ official programme entry",
+        "url": "https://www.uj.ac.za/university-courses/beng-in-mechanical-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Programme identity, code, duration, campus and 2026 application dates.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "requirements",
+        "title": "UJ official APS FAQ",
+        "url": "https://www.uj.ac.za/frequently-asked-questions/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Six best school subjects excluding LO, including required programme subjects.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "fees",
+        "title": "UJ 2026 student fee booklet",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2022/01/uj-2026-fee-booklet-8jan26.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Four-year programmes: first-year faculty-wide fee band and separate registration/ICT charges, PDF p.21.",
+        "accessMethod": "indexed"
+      },
+      {
+        "kind": "applications",
+        "title": "UJ undergraduate application information",
+        "url": "https://www.uj.ac.za/admission-aid/undergraduate/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Application dates: 1 April to 31 October 2026 at 12:00.",
+        "accessMethod": "indexed"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-aeronautical-contact-2027",
+    "programmeId": "cc-wits-engineering-aeronautical",
+    "name": "BSc (Eng) in Aeronautical Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year aeronautical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/aeronautical-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Aeronautical Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/aeronautical-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-chemical-contact-2027",
+    "programmeId": "cc-wits-engineering-chemical",
+    "name": "BSc (Eng) in Chemical Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year chemical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": "EFA00",
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/chemical-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Chemical Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/chemical-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-civil-contact-2027",
+    "programmeId": "cc-wits-engineering-civil",
+    "name": "BSc (Eng) in Civil Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year civil engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/civil-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Civil Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/civil-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-electrical-contact-2027",
+    "programmeId": "cc-wits-engineering-electrical",
+    "name": "BSc (Eng) in Electrical Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year electrical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/electrical-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Electrical Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/electrical-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-industrial-contact-2027",
+    "programmeId": "cc-wits-engineering-industrial",
+    "name": "BSc (Eng) in Industrial Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year industrial engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/industrial-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Industrial Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/industrial-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-mechanical-contact-2027",
+    "programmeId": "cc-wits-engineering-mechanical",
+    "name": "BSc (Eng) in Mechanical Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year mechanical engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/mechanical-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Mechanical Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/mechanical-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-mining-contact-2027",
+    "programmeId": "cc-wits-engineering-mining",
+    "name": "BSc (Eng) in Mining Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year mining engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/mining-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Mining Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/mining-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  },
+  {
+    "catalogueVersion": 1,
+    "seedRelease": "gauteng-engineering-2027-v1",
+    "id": "cc-wits-metallurgy-and-materials-contact-2027",
+    "programmeId": "cc-wits-engineering-metallurgy-and-materials",
+    "name": "BSc (Eng) in Metallurgy and Materials Engineering",
+    "institutionId": "wits",
+    "institutionName": "University of the Witwatersrand",
+    "campus": "Braamfontein (confirm teaching venue)",
+    "province": "Gauteng",
+    "city": "Johannesburg",
+    "qualificationType": "bachelors-degree",
+    "durationYears": 4,
+    "studyMode": "Full-time",
+    "intakeYear": 2027,
+    "studyField": "engineering",
+    "description": "A four-year metallurgy and materials engineering study option. Compare its institution-specific academic minimums, selection notes and budget evidence before choosing where to apply.",
+    "reviewedOn": "2026-12-04",
+    "officialProgrammeCode": null,
+    "historicalIdentifiers": [],
+    "requirements": {
+      "ruleId": "wits-aps-2027",
+      "minimumAps": 42,
+      "qualificationSystems": [
+        "NSC",
+        "IEB"
+      ],
+      "subjects": [
+        {
+          "subjectId": "mathematics",
+          "minimumPercentage": 60
+        },
+        {
+          "subjectId": "physical-sciences",
+          "minimumPercentage": 60
+        }
+      ],
+      "languageMinimum": 60,
+      "acceptedLanguages": [
+        "English"
+      ],
+      "requiresBachelorsEntry": true,
+      "selectionNotes": [
+        "Applicants with English, Mathematics and Physical Sciences at level 5 are wait-listed, subject to space. The course page says level 6 in these subjects gives a greater chance of selection.",
+        "Wits considers only one matric upgrade/rewrite attempt. Confirm your own history with admissions.",
+        "Check Wits additional requirements and supply the required supporting documents. This comparison does not assess exemption, rewrite history or selection decisions."
+      ]
+    },
+    "officialCourseUrl": "https://www.wits.ac.za/course-finder/undergraduate/ebe/metallurgy-and-materials-engineering/",
+    "fees": {
+      "year": 2026,
+      "publishedEstimateCents": 7160000,
+      "scope": "2026 fee book: average first-year BSc(Eng) tuition, not a branch-specific quotation.",
+      "inclusions": "Excludes additional charges, residence, meals, books, stationery and travel. Applicant-specific fees and international rules require an official quotation. The fee book is used ahead of the older applicant-guide estimate.",
+      "quoteUrl": "https://www.wits.ac.za/study-at-wits/student-fees/",
+      "sourceUrl": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+      "scenario": {
+        "year": 2027,
+        "minCents": 7518000,
+        "maxCents": 7876000,
+        "assumption": "CourseCompass scenario: 5–10% above the 2026 BSc(Eng) first-year average. This is not an approved 2027 fee or an individual quote."
+      }
+    },
+    "application": {
+      "status": "closed",
+      "checkedOn": "2026-12-04",
+      "informationUrl": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+      "closingDate": "2026-09-30",
+      "statusBasis": "The official application page says applications for the 2027 intake have closed. No 2028 dates are inferred."
+    },
+    "sources": [
+      {
+        "kind": "requirements",
+        "title": "Wits official Metallurgy and Materials Engineering entry",
+        "url": "https://www.wits.ac.za/course-finder/undergraduate/ebe/metallurgy-and-materials-engineering/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Entry requirements, wait-listing, four-year full-time qualification and 30 September 2026 deadline.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits NSC admission and APS scale",
+        "url": "https://www.wits.ac.za/undergraduate/entry-requirements/",
+        "year": null,
+        "checkedOn": "2026-12-04",
+        "section": "Best seven including LO; English and Mathematics use special scales; required faculty subjects must be included.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "fees",
+        "title": "Wits 2026 university fees book",
+        "url": "https://www.wits.ac.za/media/wits-university/students/academic-matters/2026%20University%20Fees%20Book_e_book.pdf",
+        "year": 2026,
+        "checkedOn": "2026-12-04",
+        "section": "Chapter 2, printed p.16 (PDF p.21): BSc(Eng) first-year average R71,600, excluding additional charges.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "applications",
+        "title": "Apply to Wits",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "2027 intake closed; other undergraduate programmes closed 30 September 2026.",
+        "accessMethod": "direct"
+      },
+      {
+        "kind": "requirements",
+        "title": "Wits additional requirements",
+        "url": "https://www.wits.ac.za/undergraduate/apply-to-wits/additional-requirements/",
+        "year": 2027,
+        "checkedOn": "2026-12-04",
+        "section": "Supporting documents and rewrite history. Engineering section lists BAS exercises; no blanket engineering NBT assumption is made.",
+        "accessMethod": "direct"
+      }
+    ]
+  }
+]

@@ -17,10 +17,11 @@ export const courseQueryKeys = {
 const allowedSorts = ["best-match", "highest-match", "lowest-aps", "lowest-fees", "earliest-deadline", "course-name", "institution-name"] as const;
 const allowedViews = ["grid", "list"] as const;
 const paramsSchema = z.object({
+  institution: z.string().max(100).catch(""),
   query: z.string().max(120).catch(""),
   field: z.string().max(80).catch(""),
   qualification: z.string().max(80).catch(""),
-  aps: z.string().regex(/^$|^(20|25|28|30|32|34|36|40)$/).catch(""),
+  aps: z.string().regex(/^$|^(20|25|28|30|32|34|35|36|40|42|50|56)$/).catch(""),
   studyMode: z.string().max(40).catch(""),
   duration: z.string().max(20).catch(""),
   sort: z.enum(allowedSorts).catch("best-match"),
@@ -30,7 +31,7 @@ const paramsSchema = z.object({
 });
 
 export const defaultCourseSearchParams: CourseSearchParams = {
-  query: "", field: "", qualification: "", aps: "", studyMode: "", duration: "", sort: "best-match", page: 1, pageSize: 12, view: "grid",
+  institution:"", query: "", field: "", qualification: "", aps: "", studyMode: "", duration: "", sort: "best-match", page: 1, pageSize: 12, view: "grid",
 };
 
 export function sanitizeCourseSearch(value: string): string {
@@ -39,7 +40,7 @@ export function sanitizeCourseSearch(value: string): string {
 
 export function parseCourseSearchParams(params: URLSearchParams): CourseSearchParams {
   return paramsSchema.parse({
-    query: sanitizeCourseSearch(params.get("q") ?? ""), field: params.get("field") ?? "", qualification: params.get("qualification") ?? "",
+    institution: params.get("institution") ?? "", query: sanitizeCourseSearch(params.get("q") ?? ""), field: params.get("field") ?? "", qualification: params.get("qualification") ?? "",
     aps: params.get("aps") ?? "", studyMode: params.get("mode") ?? "", duration: params.get("duration") ?? "", sort: params.get("sort") ?? "best-match",
     page: params.get("page") ?? 1, pageSize: Number(params.get("pageSize") ?? 12), view: params.get("view") ?? "grid",
   });
@@ -47,6 +48,7 @@ export function parseCourseSearchParams(params: URLSearchParams): CourseSearchPa
 
 export function buildCoursesUrl(params: CourseSearchParams): string {
   const query = new URLSearchParams();
+  if (params.institution) query.set("institution",params.institution);
   if (params.query) query.set("q", sanitizeCourseSearch(params.query));
   if (params.field) query.set("field", params.field);
   if (params.qualification) query.set("qualification", params.qualification);
@@ -69,10 +71,10 @@ function durationMatches(course: Course, value: string): boolean {
 
 export function filterAndSortCourses(params: CourseSearchParams, records: Course[] = mockCourses): Course[] {
   const query = sanitizeCourseSearch(params.query).toLowerCase();
-  const aps = Number(params.aps || 0);
+  const aps = params.institution || !records.some((item)=>item.catalogue) ? Number(params.aps || 0) : 0;
   const filtered = records.filter((course) => {
     const haystack = `${course.title} ${course.institutionName} ${course.studyField} ${course.qualificationType} ${course.tags.join(" ")}`.toLowerCase();
-    return (!query || haystack.includes(query)) && (!params.field || course.studyField === params.field) && (!params.qualification || course.qualificationType === params.qualification) && (!aps || course.apsRequired <= aps) && (!params.studyMode || course.studyMode.toLowerCase().replaceAll(" ", "-") === params.studyMode) && durationMatches(course, params.duration);
+    return (!params.institution || course.institutionId === params.institution) && (!query || haystack.includes(query)) && (!params.field || course.studyField === params.field) && (!params.qualification || course.qualificationType === params.qualification) && (!aps || course.apsRequired <= aps) && (!params.studyMode || course.studyMode.toLowerCase().replaceAll(" ", "-") === params.studyMode) && durationMatches(course, params.duration);
   });
   return [...filtered].sort((a, b) => {
     if (params.sort === "lowest-aps") return a.apsRequired - b.apsRequired;

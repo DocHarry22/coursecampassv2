@@ -6,7 +6,8 @@ lockfile, tests, build integration and Hostinger gateway are included.
 
 - Live app: https://coursecompass-sa.thletsholo2.chatgpt.site/
 - Hostinger entry: https://coursecampass.docheng.co.za/ (temporary route-preserving redirect)
-- [Published catalogue pilot and operations](apps/coursecompass-sa/docs/CATALOGUE-OPERATIONS-2026-12-04.md) — six source-linked NWU 2027 engineering offerings, local academic checks, explicit fee scenarios and weekly source monitoring.
+- [Published catalogue pilot and operations](apps/coursecompass-sa/docs/CATALOGUE-OPERATIONS-2026-12-04.md) — original NWU pilot and operational model.
+- [Engineering catalogue expansion](apps/coursecompass-sa/docs/CATALOGUE-EXPANSION-2026-12-04.md) — 26 offerings at NWU, UP, UJ and Wits, with institutional score methods and explicit fee/source limits.
 - [Urgent remediation and remaining work](apps/coursecompass-sa/docs/URGENT-FIXES-2026-12-03.md)
 - [Hostinger deployment and rollback](apps/coursecompass-sa/deploy/hostinger/README.md)
 

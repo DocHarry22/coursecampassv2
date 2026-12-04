@@ -4,12 +4,14 @@ export const fieldOptions = [
 export const qualificationOptions = [
   ["", "All Qualifications"], ["bachelors-degree", "Bachelor’s Degree"], ["diploma", "Diploma"], ["higher-certificate", "Higher Certificate"], ["advanced-diploma", "Advanced Diploma"], ["honours-degree", "Honours Degree"], ["masters-degree", "Master’s Degree"], ["doctorate", "Doctorate"], ["short-course", "Short Course"], ["professional-certification", "Professional Certification"],
 ] as const;
-export const apsOptions = [["", "All Scores"], ["20", "APS 20+"], ["25", "APS 25+"], ["28", "APS 28+"], ["30", "APS 30+"], ["32", "APS 32+"], ["34", "APS 34+"], ["36", "APS 36+"], ["40", "APS 40+"]] as const;
+export const institutionOptions = [["", "All published institutions"],["nwu","North-West University"],["up","University of Pretoria"],["uj","University of Johannesburg"],["wits","University of the Witwatersrand"]] as const;
+export const apsOptions = [["", "All Scores"], ["20", "Up to APS 20"], ["25", "Up to APS 25"], ["28", "Up to APS 28"], ["30", "Up to APS 30"], ["32", "Up to APS 32"], ["34", "Up to APS 34"], ["36", "Up to APS 36"], ["35","Up to APS 35"], ["40", "Up to APS 40"], ["42","Up to APS 42"], ["50","Up to APS 50"], ["56","Up to APS 56"]] as const;
 export const modeOptions = [["", "All Modes"], ["full-time", "Full-time"], ["part-time", "Part-time"], ["online", "Online"], ["distance-learning", "Distance Learning"], ["hybrid", "Hybrid"]] as const;
 export const durationOptions = [["", "Any Duration"], ["under-1", "Less than 1 year"], ["1", "1 year"], ["2", "2 years"], ["3", "3 years"], ["4", "4 years"], ["5-plus", "5 years or more"]] as const;
-export const sortOptions = [["best-match", "Course Name A–Z"], ["lowest-aps", "Lowest Example APS"], ["lowest-fees", "Lowest Example Fees"], ["institution-name", "Institution Name A–Z"]] as const;
+export const sortOptions = [["best-match", "Course Name A–Z"], ["lowest-aps", "Lowest listed APS (scales differ)"], ["lowest-fees", "Lowest fee scenario"], ["institution-name", "Institution Name A–Z"]] as const;
 
 export const filterDefinitions = [
+  { key: "institution", label: "Institution", options: institutionOptions },
   { key: "field", label: "Field", options: fieldOptions },
   { key: "qualification", label: "Qualification", options: qualificationOptions },
   { key: "aps", label: "APS Score", options: apsOptions },

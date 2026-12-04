@@ -43,14 +43,14 @@ export function filterAndSortCourses(courses: readonly Course[], query: string, 
       (!filters.province || course.province === filters.province) &&
       (!filters.field || course.fields.some((field) => field.toLowerCase().includes(filters.field.toLowerCase()))) &&
       (!filters.studyMode || course.studyMode === filters.studyMode) &&
-      (maximumFees === null || course.annualFees <= maximumFees) &&
+      (maximumFees === null || course.annualFees !== null && course.annualFees <= maximumFees) &&
       (deadline === null || new Date(course.deadline).getTime() <= deadline)
     );
   });
 
   return [...filtered].sort((left, right) => {
     if (sort === "aps") return left.apsRequired - right.apsRequired || right.matchPercentage - left.matchPercentage;
-    if (sort === "fees") return left.annualFees - right.annualFees;
+    if (sort === "fees") return (left.annualFees ?? Number.MAX_SAFE_INTEGER) - (right.annualFees ?? Number.MAX_SAFE_INTEGER);
     if (sort === "deadline") return left.deadline.localeCompare(right.deadline);
     if (sort === "institution") return left.institutionName.localeCompare(right.institutionName);
     return right.matchPercentage - left.matchPercentage;

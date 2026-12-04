@@ -61,6 +61,7 @@ export interface CourseStatistics {
 }
 
 export interface CourseSearchParams {
+  institution: string;
   query: string;
   field: string;
   qualification: string;

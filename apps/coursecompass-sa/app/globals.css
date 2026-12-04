@@ -4410,3 +4410,12 @@ body { background: var(--bg); color: var(--text); }
 .course-estimate {font-size:1rem;line-height:1.55;margin:1rem 0;}
 .course-estimate small {font-size:.875rem;}
 @media(max-width:640px){.catalogue-form-grid{grid-template-columns:1fr;}.catalogue-local-check{padding:1rem;}}
+
+/* Institution selection keeps unlike APS scales separate and controls readable. */
+.courses-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.courses-filter-grid .course-institution-filter { grid-column: 1 / -1; }
+.courses-filter-grid label, .courses-filter-dialog .courses-filter-grid label { font-size: .875rem; }
+.courses-filter-grid select, .courses-filter-dialog .courses-filter-grid select { min-height: 44px; font-size: 1rem; }
+.courses-filter-grid select:disabled { opacity: .65; cursor: not-allowed; }
+.courses-filter-dialog .courses-filter-grid { grid-template-columns: 1fr; }
+@media (max-width: 680px) { .courses-filter-grid { grid-template-columns: 1fr; } }
