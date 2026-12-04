@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireAppUser } from "@/lib/server-auth";
+import { requireApplicationProfile } from "@/lib/applications/onboarding";
 import { DashboardClient } from "./DashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 
 async function ProtectedDashboard() {
   const user = await requireAppUser("/dashboard");
+  await requireApplicationProfile(user.id, "/dashboard");
   return <DashboardClient signedInUser={{ displayName: user.displayName, email: user.email, role: user.role, adminRole: user.adminRole }} />;
 }
 

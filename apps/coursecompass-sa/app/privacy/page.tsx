@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       </section>
 
       <div className="section-shell article-layout">
-        <article className="article-body">
+        <article className="article-body"><h2>Private application preparation</h2><p>If you choose to prepare an application, CourseCompass stores your application profile encrypted and links it to your authenticated account. It can include legal names, contacts, schooling, optional identity details and guardian permission declarations. You can instead provide your identity number only on the official institution website. You can edit or delete this profile from <a href="/application-profile">My application profile</a>, export it with your account data, or delete your account. It remains stored until you delete it or your account.</p><p>Guided application records store preparation checklists, your reported progress and application references. The guided redirect does not send your profile or documents to institutions and does not submit an application. You enter and submit information on the provider’s website under its own terms. CourseCompass does not collect university passwords or one-time codes. For learners under 18, a parent or legal guardian must complete the permission section before saving a profile. Permission and identity details are self-reported and are not independently verified.</p>
           <div className="preview-notice" role="note">
             <strong>Draft — legal review required.</strong>
             <span>This notice describes the current product, but it has not yet been reviewed as a final POPIA policy.</span>

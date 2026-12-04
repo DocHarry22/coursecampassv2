@@ -39,5 +39,6 @@ declare module "cloudflare:workers" {
     COURSECOMPASS_ADMIN_EMAILS?: string;
     COURSECOMPASS_EDITOR_EMAILS?: string;
     COURSECOMPASS_ADMIN_SEED_DATA?: string;
+    COURSECOMPASS_PROFILE_KEY?: string;
   };
 }

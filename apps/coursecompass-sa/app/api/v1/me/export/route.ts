@@ -1,6 +1,7 @@
 import { ensureDatabaseSchema, getD1, parseJson } from "@/db/runtime";
 import { apiError } from "@/lib/api-response";
 import { getApiUser } from "@/lib/server-auth";
+import { getApplicationProfile } from "@/lib/applications/profile-store";
 
 export const runtime = "edge";
 
@@ -23,6 +24,8 @@ export async function GET(): Promise<Response> {
     database.prepare("SELECT * FROM funding_notifications WHERE user_email = ?").bind(user.email).all<Record<string,string>>(),
   ]);
   const payload = {
+    applicationProfile: await getApplicationProfile(user.id),
+    guidedApplications: (await database.prepare("SELECT id,target_type,target_id,window_id,cycle,title,provider,state,checklist_json,reference,opened_at,reported_submitted_at,created_at,updated_at FROM guided_application_records WHERE owner_id=?").bind(user.id).all()).results,
     exportedAt: new Date().toISOString(),
     account: { email: user.email, displayName: user.displayName, role: user.role, createdAt: user.createdAt },
     academicProfiles: profiles.results.map((row) => ({

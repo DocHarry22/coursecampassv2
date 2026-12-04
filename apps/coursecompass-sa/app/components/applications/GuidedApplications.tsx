@@ -1,0 +1,12 @@
+"use client";
+import Link from "next/link";
+import { useEffect,useState } from "react";
+import { applicationPath,stateLabel,type GuidedRecord } from "@/lib/applications/model";
+export function GuidedApplications({fundingOnly=false}:{fundingOnly?:boolean}) {
+  const [rows,setRows]=useState<GuidedRecord[]>([]),[message,setMessage]=useState("Loading guided applications…");
+  async function load(){try{const r=await fetch("/api/v1/me/guided-applications");const b=await r.json();if(!r.ok)throw Error(b.error?.message??"Could not load applications.");setRows(b.data);setMessage("");}catch(e){setMessage((e as Error).message);}}
+  useEffect(()=>{void load();},[]);
+  async function remove(id:string){if(!window.confirm("Remove this preparation record? This does not withdraw an application from the institution."))return;try{const r=await fetch("/api/v1/me/guided-applications",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});if(!r.ok)throw Error("Could not remove preparation.");await load();}catch(e){setMessage((e as Error).message);}}
+  const displayed=rows.filter(r=>!fundingOnly||r.type==="funding");
+  return <section className="guided-tracker"><h2>Guided applications</h2><p>Continue preparation, open the official website and record your own progress. These statuses are not live confirmation from institutions.</p><div className="guided-actions"><Link href="/application-profile">My application profile</Link><Link href="/courses">Choose a course</Link><Link href="/bursaries">Find funding</Link></div>{message?<p role="status">{message}</p>:null}{!message&&!displayed.length?<p>Select “Apply with guidance” on a course, institution or funding page to start.</p>:null}<div className="guided-records">{displayed.map(r=><article className="guided-panel" key={r.id}><p className="eyebrow">{r.provider} · {r.cycle}</p><h3>{r.title}</h3><p className="data-chip">{stateLabel[r.state]}</p>{r.reference?<p>Reference recorded by you: {r.reference}</p>:null}<p className="helper-text">Updated {new Date(r.updatedAt).toLocaleDateString("en-ZA")}</p><div className="guided-actions"><Link className="button button-primary" href={applicationPath({type:r.type,id:r.targetId,windowId:r.windowId})}>Continue application guide</Link><button className="button button-secondary" type="button" onClick={()=>remove(r.id)}>Remove preparation</button></div></article>)}</div></section>;
+}

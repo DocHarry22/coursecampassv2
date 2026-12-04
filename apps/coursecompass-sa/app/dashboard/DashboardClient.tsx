@@ -1,4 +1,5 @@
 "use client";
+import { GuidedApplications } from "@/app/components/applications/GuidedApplications";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -55,6 +56,7 @@ const navGroups: Array<{ label: string; items: Array<{ label: string; icon: Luci
     { label: "Compare APS", icon: Target, href: "/aps-calculator" },
   ] },
   { label: "Plan", items: [
+    { label: "Application profile", icon: UserRound, href: "/application-profile" },
     { label: "Funding directory", icon: CircleDollarSign, href: "/bursaries" },
     { label: "Funding applications", icon: HeartHandshake, href: "/funding/tracker" },
     { label: "Funding gap", icon: CircleDollarSign, href: "/funding/plan" },
@@ -69,7 +71,7 @@ const navGroups: Array<{ label: string; items: Array<{ label: string; icon: Luci
   { label: "Grow", items: [
     { label: "Study hub", icon: BookOpen, href: "/guides/aps-calculator-south-africa" },
     { label: "Career hub", icon: Compass, href: "/careers" },
-    { label: "My profile", icon: UserRound, view: "profiles" },
+    { label: "Academic profiles", icon: UserRound, view: "profiles" },
   ] },
 ];
 
@@ -246,9 +248,9 @@ function SavedView({ data, value, setValue, onAdd }: { data: DashboardData | nul
 
 function ApplicationsView({ data, value, setValue, onAdd }: { data: DashboardData | null; value: string; setValue: (value: string) => void; onAdd: () => void }) {
   const programmes = data?.catalogue ?? [];
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Plan</span><h2>Application tracker</h2><p>Track every choice from consideration to registration.</p></div></div><Card className="cc-inline-action"><select aria-label="Programme to track" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Track programme</Button></Card><div className="cc-application-list">{data?.applications.length ? data.applications.map((record) => { const programme = programmes.find((item) => item.id === record.programmeId) ?? legacyProgrammes.find((item) => item.id === record.programmeId); const institution = institutions.find((item) => item.id === record.institutionId); return <Card key={record.id}><span className="cc-app-school">{institution?.abbreviation ?? "Institution"}</span><div><h3>{programme?.name ?? record.programmeId}</h3><p>Updated {new Date(record.updatedAt).toLocaleDateString("en-ZA")}</p></div><Badge tone="orange">{record.status.replaceAll("_", " ")}</Badge><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/application-deadlines"}>{programme ? "View programme" : "Check deadlines"}</Link></Card>; }) : <Card><EmptyState text="Add a programme above to start tracking it." /></Card>}</div></div>;
+  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Plan</span><h2>Application tracker</h2><p>Track every choice from consideration to registration.</p></div></div><GuidedApplications/><Card className="cc-inline-action"><select aria-label="Programme to track" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Track programme</Button></Card><div className="cc-application-list">{data?.applications.length ? data.applications.map((record) => { const programme = programmes.find((item) => item.id === record.programmeId) ?? legacyProgrammes.find((item) => item.id === record.programmeId); const institution = institutions.find((item) => item.id === record.institutionId); return <Card key={record.id}><span className="cc-app-school">{institution?.abbreviation ?? "Institution"}</span><div><h3>{programme?.name ?? record.programmeId}</h3><p>Updated {new Date(record.updatedAt).toLocaleDateString("en-ZA")}</p></div><Badge tone="orange">{record.status.replaceAll("_", " ")}</Badge><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/application-deadlines"}>{programme ? "View programme" : "Check deadlines"}</Link></Card>; }) : <Card><EmptyState text="Add a programme above to start tracking it." /></Card>}</div></div>;
 }
 
 function AccountView({ data, signedInUser }: { data: DashboardData | null; signedInUser: { displayName: string; email: string; role: string } }) {
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>More</span><h2>Account & privacy</h2><p>Your private Course Compass profile and data controls.</p></div></div><div className="cc-account-grid"><Card><span className="cc-account-avatar">{signedInUser.displayName.slice(0, 1)}</span><h3>{signedInUser.displayName}</h3><p>{signedInUser.email}</p><Badge tone="blue">{signedInUser.role}</Badge></Card><Card><h3>Your data</h3><p>{data?.profiles.length ?? 0} academic profiles · {data?.favourites.length ?? 0} saved choices · {data?.applications.length ?? 0} applications</p><a className="cc-primary-link" href="/api/v1/me/export">Export my data <ChevronRight size={16} /></a></Card><Card><h3>Session</h3><p>Sign out securely when using a shared device.</p><Link className="cc-primary-link" href="/signout-with-chatgpt?return_to=%2F">Sign out <ChevronRight size={16} /></Link></Card></div></div>;
+  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>More</span><h2>Account & privacy</h2><p>Your private Course Compass profile and data controls.</p></div></div><div className="cc-account-grid"><Card><span className="cc-account-avatar">{signedInUser.displayName.slice(0, 1)}</span><h3>{signedInUser.displayName}</h3><p>{signedInUser.email}</p><Badge tone="blue">{signedInUser.role}</Badge></Card><Card><h3>Application profile</h3><p>Keep your legal details and application contacts ready.</p><Link href="/application-profile">Edit my application profile</Link></Card><Card><h3>Your data</h3><p>{data?.profiles.length ?? 0} academic profiles · {data?.favourites.length ?? 0} saved choices · {data?.applications.length ?? 0} applications</p><a className="cc-primary-link" href="/api/v1/me/export">Export my data <ChevronRight size={16} /></a></Card><Card><h3>Session</h3><p>Sign out securely when using a shared device.</p><Link className="cc-primary-link" href="/signout-with-chatgpt?return_to=%2F">Sign out <ChevronRight size={16} /></Link></Card></div></div>;
 }

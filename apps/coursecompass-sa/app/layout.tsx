@@ -4,6 +4,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { PublicUtilities } from "./components/public/PublicUtilities";
 import "./globals.css";
+import "./applications/guided.css";
 import "./bursaries/funding.css";
 import "./admin/admin-portal.css";
 

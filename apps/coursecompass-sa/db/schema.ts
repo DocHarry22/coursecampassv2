@@ -2,6 +2,25 @@ import { sql } from "drizzle-orm";
 import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { adminRoleValues, type AdminRole } from "@/lib/admin-permissions";
 
+// New application data is owned by the authenticated account ID. Sensitive
+// profile fields are encrypted together and never copied into tracking rows.
+export const learnerApplicationProfiles = sqliteTable("learner_application_profiles", {
+  ownerId: text("owner_id").primaryKey().references(() => userAccounts.id, { onDelete: "cascade" }),
+  encryptedPayload: text("encrypted_payload").notNull(),
+  consentVersion: text("consent_version").notNull(),
+  completedAt: text("completed_at"),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+export const guidedApplicationRecords = sqliteTable("guided_application_records", {
+  id: text("id").primaryKey(), ownerId: text("owner_id").notNull().references(() => userAccounts.id, { onDelete: "cascade" }),
+  targetType: text("target_type").notNull(), targetId: text("target_id").notNull(), windowId: text("window_id").notNull().default(""), cycle: text("cycle").notNull(),
+  title: text("title").notNull(), provider: text("provider").notNull(), state: text("state").notNull().default("preparing"),
+  checklistJson: text("checklist_json").notNull().default("[]"), reference: text("reference").notNull().default(""),
+  officialUrl: text("official_url"), openedAt: text("opened_at"), reportedSubmittedAt: text("reported_submitted_at"),
+  createdAt: text("created_at").notNull(), updatedAt: text("updated_at").notNull(),
+}, t => [uniqueIndex("guided_application_owner_target_idx").on(t.ownerId, t.targetType, t.targetId, t.windowId, t.cycle), index("guided_application_owner_idx").on(t.ownerId), check("guided_application_state_check", sql`${t.state} IN ('preparing','portal_opened','reported_submitted','awaiting_response','conditional_offer','accepted','unsuccessful')`)]);
+
 export const userRoles = ["learner", "parent", "counsellor", "editor", "admin"] as const;
 export type UserRole = (typeof userRoles)[number];
 export const adminRoles = adminRoleValues;

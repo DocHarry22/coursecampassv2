@@ -1,8 +1,20 @@
 import { catalogueFixture } from "./catalogue-fixture.mjs";
 import { env } from "./cloudflare-workers-mock.mjs";
 env.DB = catalogueFixture().db;
+env.COURSECOMPASS_PROFILE_KEY = Buffer.alloc(32, 5).toString("base64");
 import assert from "node:assert/strict";
 import test from "node:test";
+
+test("built guided flow resumes after sign-in/profile, saves preparation and protects private data",async()=>{
+  const headers={"oai-authenticated-user-email":"synthetic-guided-render@example.test"};
+  const anon=await request("/apply?type=institution&id=wits");assert.ok(anon.status===307||(await anon.text()).includes("signin-with-chatgpt"));
+  const incomplete=await request("/apply?type=institution&id=wits",{headers});assert.ok(incomplete.status===307||(await incomplete.text()).includes("application-profile"));
+  const profile={givenNames:"Synthetic Render",surname:"Learner",dateOfBirth:"1998-04-12",ageGroup:"adult",citizenship:"South African",identityType:"provide_at_source",contactEmail:"synthetic@example.test",mobile:"+27820000000",addressLine:"Synthetic address",city:"Test city",country:"South Africa",qualificationSystem:"NSC",schoolYear:"2016",currentStage:"completed_school",previousStudy:"none",consentToStore:true};
+  const saved=await request("/api/v1/me/application-profile",{method:"PUT",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({profile,complete:true})});assert.equal(saved.status,200);
+  const guide=await request("/apply?type=institution&id=wits",{headers});assert.equal(guide.status,200);const html=await guide.text();assert.match(guide.headers.get("cache-control")??"",/private.*no-store/);assert.match(html,/Keep your details ready/);assert.match(html,/Save and open official page/);assert.match(html,/www\.wits\.ac\.za/);assert.match(html,/Synthetic Render/);
+  const opened=await request("/api/v1/me/guided-applications",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({type:"institution",id:"wits",action:"open",acknowledged:true})});assert.equal(opened.status,200);const result=(await opened.json()).data;assert.equal(result.record.state,"portal_opened");assert.equal(result.submittedToProvider,false);assert.equal(result.profileTransferred,false);
+  const other=await request("/api/v1/me/application-profile",{headers:{"oai-authenticated-user-email":"other-synthetic@example.test"}});assert.equal((await other.json()).data,null);
+});
 
 test("funding pages render reviewed routes, official evidence and a private tracker boundary",async()=>{
  const page=await request("/bursaries");assert.equal(page.status,200);const html=await page.text();assert.match(html,/Find support for your next step/);assert.match(html.replace(/<!--[\s\S]*?-->/g,""),/20 funding routes/);assert.match(html,/MQA existing-bursar continuation/);assert.doesNotMatch(html,/No current funding opportunity has passed|Funding directory temporarily unavailable/);
@@ -294,7 +306,8 @@ test("published catalogue routes and detail pages share the seeded records", asy
   const html = await page.text();
   assert.match(html, /Fees and budgeting/);
   assert.match(html, /not an approved 2027 fee/);
-  assert.match(html, /View official application information/);
+  assert.match(html, /Apply with guidance/);
+  assert.match(html, /href="\/apply\?type=course&amp;id=/);
   const check = await postJson("/api/v1/eligibility/check", {offeringId:row.id,subjects:academicProfile.subjects,qualificationSystem:"NSC",bachelorsEntry:true});
   assert.equal(check.status,200);
   assert.equal((await check.json()).data.admissionGuaranteed,false);

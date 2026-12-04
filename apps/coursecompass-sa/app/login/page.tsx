@@ -24,9 +24,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <div><strong>Track applications</strong><span>Keep programme status, notes and document checklists together.</span></div>
           <div><strong>Stay in control</strong><span>Export or delete your CourseCompass data from account settings.</span></div>
         </div>
-        <Link className="button button-primary button-large" href={user ? "/dashboard" : chatGPTSignInPath("/dashboard")}>
-          {user ? "Open my dashboard" : "Sign in with ChatGPT"} <span aria-hidden="true">↗</span>
-        </Link>
+        <a className="button button-primary button-large" target="_top" href={user ? "/dashboard" : chatGPTSignInPath("/dashboard")}>
+          {user ? "Open my dashboard" : "Sign in with ChatGPT"}
+        </a>
         <p className="helper-text">Public APS, career and programme tools remain available without an account.</p>
       </div>
     </section>

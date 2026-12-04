@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ApplyLink } from "@/app/components/applications/ApplyLink";
 import { notFound } from "next/navigation";
 import { institutions, programmes } from "@/lib/coursecompass";
 
@@ -104,7 +105,7 @@ export default async function ProgrammeDetailPage({ params }: ProgrammePageProps
             <p>A source organisation is recorded, but this requirement has not been checked for the current academic year.</p>
           </div>
           <div className="aside-card"><h2>Check your example match</h2><p>Enter your own marks to see every included subject, threshold and gap.</p><Link className="button button-primary" href="/aps-calculator" style={{ marginTop: "1rem" }}>Check my marks ↗</Link></div>
-          <div className="aside-card"><h2>Official confirmation</h2><p>Before applying, find the current prospectus and programme page on {institution?.name ?? "the provider’s official website"}.</p></div>
+          <div className="aside-card"><h2>Prepare an application</h2><p>Confirm this illustrative pathway against the current official prospectus and programme code.</p><ApplyLink type="programme" id={programme.id}/></div>
         </aside>
       </div>
     </>

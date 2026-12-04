@@ -25,6 +25,7 @@ export default async function ManagedCatalogueRecordPage({ params }: PageProps) 
   const record = await getPublishedContentRecord(recordType, slug);
   if (!record) notFound();
   if (record.payload.fundingVersion === 1) redirect(`/bursaries/${encodeURIComponent(record.id)}`);
+  if (record.payload.catalogueVersion === 1) redirect(`/courses/${encodeURIComponent(record.id)}`);
   const summary = contentText(record.payload, "summary", "This record was published through the CourseCompass verification workflow.");
   const details = Object.entries(record.payload).filter(([key, value]) => key !== "summary" && value !== null && value !== "" && value !== undefined);
   return (

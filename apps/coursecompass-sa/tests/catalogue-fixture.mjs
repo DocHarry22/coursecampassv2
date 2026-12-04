@@ -7,12 +7,13 @@ import ts from 'typescript';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const nativeRequire = createRequire(import.meta.url);
 export function catalogueFixture() {
+  const settings = new Map();
   const sqlite = new DatabaseSync(':memory:');
   const schema = fs.readFileSync(path.join(root,'db/runtime.ts'),'utf8');
   for (const match of schema.matchAll(/`(CREATE[\s\S]*?)`/g)) sqlite.exec(match[1]);
   for (const file of fs.readdirSync(path.join(root,'drizzle')).filter(x=>x.endsWith('.sql')).sort()) {
     const sql=fs.readFileSync(path.join(root,'drizzle',file),'utf8');
-    if (/CREATE TABLE [`"]?funding_/.test(sql)) sqlite.exec(sql);
+    if (/CREATE TABLE [`"]?(funding_|learner_application_profiles|guided_application_records)/.test(sql)) sqlite.exec(sql);
   }
   function statement(sql, values = []) { return {
     bind(...bound) { return statement(sql,bound); },
@@ -31,7 +32,7 @@ export function catalogueFixture() {
     const exports={}; cache.set(filename,exports);
     const code=ts.transpileModule(fs.readFileSync(filename,'utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
     const require=(specifier)=>{
-      if(specifier==='@/db/runtime') return { getD1:()=>db, getRuntimeSetting:()=>"", ensureDatabaseSchema:async()=>{}, parseJson:(value,fallback)=>{try{return JSON.parse(value);}catch{return fallback;}} };
+      if(specifier==='@/db/runtime') return { getD1:()=>db, getRuntimeSetting:(name)=>settings.get(name)??"", ensureDatabaseSchema:async()=>{}, parseJson:(value,fallback)=>{try{return JSON.parse(value);}catch{return fallback;}} };
       if(specifier==='@/lib/server-auth') return { getApiUser:async()=>currentUser, writeAuditLog:async()=>{}, can:(role,permission)=>load("lib/admin-permissions.ts").hasAdminPermission(role,permission), getEffectiveAdminRole:(user)=>load("lib/admin-permissions.ts").normaliseAdminRole(user.role) };
       if(specifier.startsWith('@/')) return load(specifier.slice(2)+(path.extname(specifier)?'':'.ts'));
       if(specifier.startsWith('.')) return load(path.relative(root,path.resolve(path.dirname(filename),specifier+(path.extname(specifier)?'':'.ts'))));
@@ -39,5 +40,5 @@ export function catalogueFixture() {
     };
     new Function('exports','require',code)(exports,require); return exports;
   }
-  return {sqlite,db,load,setUser(user){currentUser=user;}};
+  return {sqlite,db,load,setSetting(key,value){settings.set(key,value);},setUser(user){currentUser=user;}};
 }
