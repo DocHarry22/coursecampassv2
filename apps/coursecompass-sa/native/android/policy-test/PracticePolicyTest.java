@@ -1,0 +1,5 @@
+import za.co.docheng.coursecompass.PracticePolicy;
+public class PracticePolicyTest {
+ private static void check(boolean ok){if(!ok)throw new AssertionError("Native policy boundary failed");}
+ public static void main(String[] args){String p="za.co.docheng.coursecompass";check(PracticePolicy.allowedActivity(p,p,p+".PracticeActivity"));check(!PracticePolicy.allowedActivity(p,"com.android.chrome",p+".PracticeActivity"));check(!PracticePolicy.allowedActivity(p,p,p+".OtherActivity"));check(!PracticePolicy.allowedActivity("impostor","impostor","impostor.PracticeActivity"));for(String key:new String[]{"password","otp","bankAccount","consent","signature","ID","guardianIncome", "unknown"})check(PracticePolicy.value(key)==null);for(String key:new String[]{"givenNames","surname","contactEmail","programmeCode","campus","intake","householdIncome"})check(PracticePolicy.value(key)!=null);check("120000".equals(PracticePolicy.value("householdIncome")));System.out.println("Native policy: 20 assertions passed");}
+}

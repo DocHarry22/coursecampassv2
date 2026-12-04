@@ -1,7 +1,17 @@
 # Native platform validation boundary
 
-The Android project is a native AutofillService proof of concept for its own fictional PracticeActivity. It has no network permission and cannot read a real CourseCompass profile or fill a browser. This deliberate allowlist prevents an unvalidated browser-domain mapping from releasing learner information. Build with JDK 17, Gradle 8.9 and Android SDK 35 (`gradle -p native/android assembleDebug`), then explicitly enable the service on a test device. These build tools/SDK were unavailable in the implementation environment; no APK build or device test is claimed.
+The Android project is an offline AutofillService practice app restricted to its own fictional PracticeActivity. It has no network permission and cannot read a CourseCompass profile or fill a browser. Course and funding journeys have separate fields, consent before exposing fields to Android autofill, preservation of nonempty answers and manual final review. A browser link opens the real guided application workspace without sharing any profile.
 
-The desktop/Firefox extension is the integrated server-grant client. Safari uses Apple's conversion command in `safari/convert-on-macos.sh`; Xcode, platform testing, developer signing and distribution are still required. Generated Xcode outputs are ignored. No signed iOS application is included.
+## Build and verify
 
-Before native Chrome production support: validate browser signing identities, exact form context (the standard Android domain field omits path), a device-bound permission transport, per-page preview and one reviewed portal. Keep unknown shared domains and every current real institution manual. The native proof of concept is not equivalent to that integration.
+Use a full JDK (17 or later), Android SDK 35 and build tools 34.0.0. Set JAVA_HOME and ANDROID_HOME, then run `native/android/gradlew -p native/android assembleDebug lintDebug` from the repository root, or `./gradlew assembleDebug lintDebug` inside native/android. Its Gradle 8.9 distribution checksum is pinned. `python3 scripts/check-native-policy.py` compiles the independent Java policy and checks 20 assertions. No SDK, dependency cache, private keystore or local machine configuration belongs in Git.
+
+On 4 December 2026 the APK built successfully with Gradle 8.9 / Android plugin 8.7.3 / SDK 35 / Corretto JDK 21. Android lint passed; apksigner verified its v2 signature. The APK manifest has no requested permissions. The downloadable artifact is `public/companion/coursecompass-native-practice-0.2.0.apk`; metadata and SHA-256 are alongside it. It is debug-signed for practice and **has not been installed or tested on an emulator or phone**. Do not call it a production university autofill client.
+
+To try it, install on an authorised test device, open the app and explicitly select the practice service in Android's autofill settings. This changes the preferred autofill service. Review/approve the displayed fictional values, request a suggestion, check answers and finish the fictional process. Restore the preferred password manager afterwards.
+
+## Safari and real-browser work
+
+The desktop/Firefox extension is the integrated server-grant test client. Safari uses Apple's conversion command in `safari/convert-on-macos.sh`; Xcode, signing, packaging and iPhone/iPad validation are still required. No signed iOS app is included.
+
+Before native Chrome production support: validate browser signing identities, exact form context beyond Android's domain-only API, device-bound permission transport, per-page preview and one reviewed portal. Keep unknown shared domains and every current real institution manual. The native practice app is not that integration.

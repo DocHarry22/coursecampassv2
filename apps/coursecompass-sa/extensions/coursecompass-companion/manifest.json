@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "CourseCompass Application Companion \u2014 test edition",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Learner-controlled filling on the fictional CourseCompass practice portal. Real portals remain guided.",
   "permissions": [
     "activeTab",

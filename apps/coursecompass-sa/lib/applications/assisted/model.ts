@@ -4,6 +4,7 @@ export const choiceSchema=z.object({code:z.string().trim().min(1).max(100),title
 export const answerSchema=z.object({householdDefinition:z.string().trim().max(500).default(""),incomePeriod:z.enum(["", "monthly", "annual"]).default(""),incomeBasis:z.enum(["", "gross", "net"]).default(""),incomeAmount:z.string().regex(/^(?:|\d{1,10}(?:\.\d{1,2})?)$/).default(""),incomeConfirmed:z.boolean().default(false),residencePreference:z.enum(["", "yes", "no", "undecided"]).default("")}).strict();
 export const fillKeys=["givenNames","surname","contactEmail","mobile","addressLine","city","postalCode","schoolName","schoolYear","programmeCode","campus","intake","householdIncome"] as const;
 export type FillKey=typeof fillKeys[number];
+export const fieldLabels:Record<FillKey,string>={givenNames:"Legal given names",surname:"Surname",contactEmail:"Personal email",mobile:"Mobile number",addressLine:"Street address",city:"Town or city",postalCode:"Postal code",schoolName:"School name",schoolYear:"School completion year",programmeCode:"Programme code",campus:"Campus",intake:"Intake",householdIncome:"Household income (rand)"};
 export type Snapshot={profile:Record<string,unknown>;profileVersion:string;academic:unknown;choices:z.infer<typeof choiceSchema>[];answers:z.infer<typeof answerSchema>;choiceConfirmed:boolean;resultConfirmed:boolean};
 export function availableValues(s:Snapshot):Partial<Record<FillKey,string>> {
  const out:Partial<Record<FillKey,string>>={};
@@ -13,6 +14,6 @@ export function availableValues(s:Snapshot):Partial<Record<FillKey,string>> {
  return out;
 }
 export function simulationAdapter(origin:string,kind:"course"|"funding"){
- return {id:`simulation-${kind}-v1`,version:1,policy:"simulation_only",recipient:`Kalahari Demonstration ${kind==="course"?"Institute":"Bursary"} (fictional)`,url:`${origin}/applications/simulation?kind=${kind}`,fingerprint:`cc-simulation-${kind}-v1`,fields:(kind==="course"?fillKeys.filter(k=>k!=="householdIncome"):fillKeys.filter(k=>!["programmeCode","campus","intake"].includes(k))).map(key=>({key,selector:`[data-cc-field="${key}"]`,label:key}))};
+ return {id:`simulation-${kind}-v1`,version:1,policy:"simulation_only",recipient:`Kalahari Demonstration ${kind==="course"?"Institute":"Bursary"} (fictional)`,url:`${origin}/applications/simulation?kind=${kind}`,fingerprint:`cc-simulation-${kind}-v1`,fields:(kind==="course"?fillKeys.filter(k=>k!=="householdIncome"):fillKeys.filter(k=>!["programmeCode","campus","intake"].includes(k))).map(key=>({key,selector:`[data-cc-field="${key}"]`,label:fieldLabels[key]}))};
 }
 export function safeContext(url:string,expected:string){try{const a=new URL(url),b=new URL(expected);return !a.username&&!a.password&&a.origin===b.origin&&a.pathname===b.pathname&&a.search===b.search&&!a.hash;}catch{return false;}}
