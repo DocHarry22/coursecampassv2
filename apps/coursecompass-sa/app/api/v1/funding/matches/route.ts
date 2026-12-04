@@ -1,0 +1,4 @@
+import { apiError, apiSuccess, readJsonObject } from "@/lib/api-response";
+import { getFundingRecords } from "@/lib/funding/server";
+import { assessFunding, matchProfileSchema } from "@/lib/funding/model";
+export async function POST(request:Request) { const b=await readJsonObject(request);if(!b.ok)return b.response;const p=matchProfileSchema.safeParse(b.value.profile);if(!p.success)return apiError(422,"INVALID_PROFILE","Check the academic and funding profile values.");try{let rows=await getFundingRecords();if(typeof b.value.fundingId==="string")rows=rows.filter(f=>f.id===b.value.fundingId);return apiSuccess({matches:rows.map(f=>({id:f.id,name:f.name,...assessFunding(f,p.data)})),profileSaved:false});}catch{return apiError(503,"FUNDING_UNAVAILABLE","Funding checks are temporarily unavailable.");} }

@@ -55,6 +55,9 @@ const navGroups: Array<{ label: string; items: Array<{ label: string; icon: Luci
     { label: "Compare APS", icon: Target, href: "/aps-calculator" },
   ] },
   { label: "Plan", items: [
+    { label: "Funding directory", icon: CircleDollarSign, href: "/bursaries" },
+    { label: "Funding applications", icon: HeartHandshake, href: "/funding/tracker" },
+    { label: "Funding gap", icon: CircleDollarSign, href: "/funding/plan" },
     { label: "Applications", icon: FileText, view: "applications" },
     { label: "Opportunities", icon: BriefcaseBusiness, view: "opportunities" },
     { label: "Calendar", icon: CalendarDays, view: "calendar" },

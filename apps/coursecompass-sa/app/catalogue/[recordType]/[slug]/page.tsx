@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { contentText, getPublishedContentRecord } from "@/lib/managed-content";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,7 @@ export default async function ManagedCatalogueRecordPage({ params }: PageProps) 
   const { recordType, slug } = await params;
   const record = await getPublishedContentRecord(recordType, slug);
   if (!record) notFound();
+  if (record.payload.fundingVersion === 1) redirect(`/bursaries/${encodeURIComponent(record.id)}`);
   const summary = contentText(record.payload, "summary", "This record was published through the CourseCompass verification workflow.");
   const details = Object.entries(record.payload).filter(([key, value]) => key !== "summary" && value !== null && value !== "" && value !== undefined);
   return (

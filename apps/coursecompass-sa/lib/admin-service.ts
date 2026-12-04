@@ -8,6 +8,7 @@ import {
   validateImportRows,
 } from "@/lib/admin-domain";
 import { can, getEffectiveAdminRole, writeAuditLog, type AppUser } from "@/lib/server-auth";
+import { fundingSchema } from "@/lib/funding/model";
 
 export class AdminServiceError extends Error {
   constructor(public status: number, public code: string, message: string) { super(message); }
@@ -47,8 +48,9 @@ function slugify(value: string) {
   return value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 140);
 }
 
-function allowedPayload(resource: AdminResourceName, value: unknown) {
+function allowedPayload(resource: AdminResourceName, value: unknown): Record<string, unknown> {
   const source = value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
+  if ((resource === "bursaries" || resource === "scholarships") && source.fundingVersion === 1) return fundingSchema.parse(source);
   const fields = new Set(adminResourceConfig[resource].fields);
   return Object.fromEntries(Object.entries(source).filter(([key]) => fields.has(key)));
 }
@@ -130,7 +132,7 @@ export async function createAdminResource(resource: AdminResourceName, input: Re
   const slug = slugify(cleanString(input.slug, 140) || title);
   const issues = validateAdminRecord(resource, { ...payload, name: payload.name ?? title });
   if (!title || !slug || issues.length) throw new AdminServiceError(422, "VALIDATION_ERROR", issues[0]?.message ?? "A title and valid slug are required.");
-  const id = payload.catalogueVersion === 1 ? String(payload.id) : crypto.randomUUID();
+  const id = payload.catalogueVersion === 1 || payload.fundingVersion === 1 ? String(payload.id) : crypto.randomUUID();
   const now = new Date().toISOString();
   try {
     await getD1().prepare(
@@ -155,6 +157,7 @@ export async function updateAdminResource(resource: AdminResourceName, id: strin
   assertPermission(user, config.writePermission);
   const existing = await getAdminResource(resource, id, user);
   const previous = existing.payload as Record<string, unknown>;
+  if (previous.fundingVersion === 1) throw new AdminServiceError(422,"FUNDING_REVIEW_REQUIRED","Edit this record through Funding source review so applicant windows and eligibility stay together.");
   const payload = { ...previous, ...allowedPayload(resource, input.payload ?? input) };
   if (previous.catalogueVersion === 1) { payload.id = id; payload.catalogueVersion = 1; }
   const title = cleanString(input.title ?? payload.name ?? existing.title, 180);
@@ -192,6 +195,7 @@ export async function verifyAdminResource(resource: AdminResourceName, id: strin
   assertPermission(user, "data.verify");
   const config = adminResourceConfig[resource];
   const existing = await getAdminResource(resource, id, user);
+  if (existing.payload.fundingVersion === 1) throw new AdminServiceError(422,"FUNDING_REVIEW_REQUIRED","Review and publish this record through Funding source review.");
   const sourceUrl = cleanString(input.sourceUrl ?? (existing.payload as Record<string, unknown>).officialSourceUrl ?? (existing.payload as Record<string, unknown>).officialCourseUrl, 500);
   const academicYear = cleanString(input.academicYear ?? (existing.payload as Record<string, unknown>).academicYear, 12);
   if (!/^https:\/\//i.test(sourceUrl) || !/^20\d{2}$/.test(academicYear)) throw new AdminServiceError(422, "VERIFICATION_SOURCE_REQUIRED", "Verification requires an official HTTPS source and academic year.");

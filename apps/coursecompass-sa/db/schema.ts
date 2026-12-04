@@ -394,3 +394,32 @@ export const platformSettings = sqliteTable(
     updatedAt: text("updated_at").notNull(),
   },
 );
+
+export const fundingApplications = sqliteTable("funding_applications", {
+  id: text("id").primaryKey(), userEmail: text("user_email").notNull().references(() => userAccounts.email, { onDelete: "cascade" }),
+  fundingId: text("funding_id").notNull(), windowId: text("window_id").notNull(), status: text("status").notNull().default("shortlisted"),
+  reference: text("reference").notNull().default(""), notes: text("notes").notNull().default(""), checklistJson: text("checklist_json").notNull().default("[]"),
+  sponsorStatus: text("sponsor_status").notNull().default("not_started"), residenceStatus: text("residence_status").notNull().default("not_needed"),
+  awardCents: integer("award_cents"), submittedAt: text("submitted_at"), createdAt: text("created_at").notNull(), updatedAt: text("updated_at").notNull(),
+}, t => [uniqueIndex("funding_applications_user_window_idx").on(t.userEmail,t.fundingId,t.windowId), index("funding_applications_user_idx").on(t.userEmail), check("funding_applications_status_check", sql`${t.status} IN ('shortlisted','preparing','submitted','awaiting_response','offered','accepted','declined','unsuccessful','paid','renewal_due')`)]);
+
+export const fundingWatches = sqliteTable("funding_watches", {
+  id: text("id").primaryKey(), userEmail: text("user_email").notNull().references(() => userAccounts.email, { onDelete: "cascade" }),
+  filtersJson: text("filters_json").notNull(), enabled: integer("enabled").notNull().default(1), createdAt: text("created_at").notNull(),
+}, t=>[uniqueIndex("funding_watches_user_filter_idx").on(t.userEmail,t.filtersJson)]);
+
+export const fundingNotifications = sqliteTable("funding_notifications", {
+  id: text("id").primaryKey(), userEmail: text("user_email").notNull().references(() => userAccounts.email, { onDelete: "cascade" }),
+  eventKey: text("event_key").notNull(), title: text("title").notNull(), href: text("href").notNull(), readAt: text("read_at"), createdAt: text("created_at").notNull(),
+}, t=>[uniqueIndex("funding_notifications_user_event_idx").on(t.userEmail,t.eventKey),index("funding_notifications_user_idx").on(t.userEmail)]);
+
+export const fundingSourceChecks = sqliteTable("funding_source_checks", {
+  sourceId: text("source_id").primaryKey(), url: text("url").notNull(), title: text("title").notNull(),
+  fingerprint: text("fingerprint"), checkedAt: text("checked_at"), nextCheckAt: text("next_check_at").notNull(),
+  status: text("status").notNull().default("pending"), excerpt: text("excerpt").notNull().default(""), error: text("error").notNull().default(""),
+}, t=>[index("funding_source_checks_due_idx").on(t.nextCheckAt)]);
+
+export const fundingDiscoveries = sqliteTable("funding_discoveries", {
+  id: text("id").primaryKey(), sourceId: text("source_id").notNull(), url: text("url").notNull(), title: text("title").notNull(),
+  status: text("status").notNull().default("pending"), detectedAt: text("detected_at").notNull(), reviewedBy: text("reviewed_by"), notes: text("notes").notNull().default(""),
+}, t=>[uniqueIndex("funding_discoveries_url_idx").on(t.url),index("funding_discoveries_status_idx").on(t.status)]);

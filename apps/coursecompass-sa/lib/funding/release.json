@@ -1,0 +1,4426 @@
+[
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-merit-first",
+    "name": "NWU first-year academic merit",
+    "provider": "North-West University",
+    "fundingType": "scholarship",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "automatic_or_exception_application",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-merit-first-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "2026 six-subject percentage-average rules; final 2027 values required."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-merit-senior",
+    "name": "NWU senior academic merit",
+    "provider": "North-West University",
+    "fundingType": "scholarship",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "automatic_or_exception_application",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-merit-senior-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "2026 policy includes later undergraduate years; current overview differs on senior-year coverage."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-family",
+    "name": "NWU family bursary/discount",
+    "provider": "North-West University",
+    "fundingType": "fee_reduction",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-family-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Family award; annual application and exact 2027 scale need confirmation."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-leadership",
+    "name": "NWU head-leadership bursary",
+    "provider": "North-West University",
+    "fundingType": "bursary",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-leadership-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "School-leadership evidence; first-year route."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-orphan-foster",
+    "name": "NWU orphan/foster-care support",
+    "provider": "North-West University",
+    "fundingType": "bursary",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-orphan-foster-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Evidence-led support route; year-specific award/renewal rules to confirm."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-disability",
+    "name": "NWU disability support bursary",
+    "provider": "North-West University",
+    "fundingType": "bursary",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-disability-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Disability-support route; exact support scope needs review."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-arts",
+    "name": "NWU arts and culture bursary",
+    "provider": "North-West University",
+    "fundingType": "bursary",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-arts-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Achievement-based arts/culture support."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nwu-sport",
+    "name": "NWU sport/rugby bursary",
+    "provider": "North-West University",
+    "fundingType": "bursary",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_assessment",
+    "applicationUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "nwu-sport-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Campus/sport assessment; annual-date pattern is not a verified 2027 window."
+    ],
+    "unresolved": [
+      "2027 policy values and applicable window not fully confirmed."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nwu-internal",
+        "title": "NWU undergraduate bursary routes",
+        "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+      },
+      {
+        "id": "nwu-2026",
+        "title": "NWU Instant Info undergraduate bursaries 2026",
+        "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+      },
+      {
+        "id": "nwu-portal",
+        "title": "NWU registration and bursary portal instructions",
+        "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-up-fly-first",
+    "name": "UP Fly@UP first-year awards",
+    "provider": "University of Pretoria",
+    "fundingType": "scholarship",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "up"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "automatic",
+    "applicationUrl": "https://www.up.ac.za/student-funding/article/2746337/flyup-assist-1st-year-awards",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "up-fly-first-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "First-year merit route; do not use 2026 brochure values as 2027 awards."
+    ],
+    "unresolved": [
+      "2027 eligibility, values and timing require institutional confirmation."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the institution’s current-year conditions.",
+      "Supply any requested evidence through its official system.",
+      "Await institutional assessment or invitation; no general application is assumed."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "up-fly",
+        "title": "UP Fly@UP official first-year award page",
+        "url": "https://www.up.ac.za/student-funding/article/2746337/flyup-assist-1st-year-awards",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "unavailable",
+        "limitations": "Current numeric tables could not be directly retrieved."
+      },
+      {
+        "id": "up-brochure",
+        "title": "UP 2027 brochure: funding tables labelled 2026",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Document title 2027 is not the award-value year; funding tables explicitly say 2026."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.up.ac.za/student-funding/article/2746337/flyup-assist-1st-year-awards",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-up-fly-senior",
+    "name": "UP Fly@UP senior undergraduate awards",
+    "provider": "University of Pretoria",
+    "fundingType": "scholarship",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "up"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_assessment",
+    "applicationUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "up-fly-senior-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Current senior-year formula and 2027 values not captured."
+    ],
+    "unresolved": [
+      "2027 eligibility, values and timing require institutional confirmation."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "up-brochure",
+        "title": "UP 2027 brochure: funding tables labelled 2026",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Document title 2027 is not the award-value year; funding tables explicitly say 2026."
+      },
+      {
+        "id": "up-funding",
+        "title": "UP central funding announcement and directory",
+        "url": "https://www.up.ac.za/news/thrive-access-financial-support-you-need",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-up-managed",
+    "name": "UP-managed donor bursaries and loans",
+    "provider": "University of Pretoria",
+    "fundingType": "financial_assistance",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "up"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.up.ac.za/media/shared/1/2020/May%202020/funding-a4-layout-dragged.zp189710.pdf",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "up-managed-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Donor matching pool, not one universally open bursary."
+    ],
+    "unresolved": [
+      "2027 eligibility, values and timing require institutional confirmation."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "up-managed",
+        "title": "UP-managed bursaries/loans FAQ",
+        "url": "https://www.up.ac.za/media/shared/1/2020/May%202020/funding-a4-layout-dragged.zp189710.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "Historical URL. Current eligibility/window requires confirmation."
+      },
+      {
+        "id": "up-funding",
+        "title": "UP central funding announcement and directory",
+        "url": "https://www.up.ac.za/news/thrive-access-financial-support-you-need",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.up.ac.za/media/shared/1/2020/May%202020/funding-a4-layout-dragged.zp189710.pdf",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-up-vc-merit",
+    "name": "UP Vice-Chancellor distinguished merit award",
+    "provider": "University of Pretoria",
+    "fundingType": "scholarship",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "up"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "automatic_selection",
+    "applicationUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "up-vc-merit-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Named award exists in brochure; values are labelled 2026."
+    ],
+    "unresolved": [
+      "2027 eligibility, values and timing require institutional confirmation."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the institution’s current-year conditions.",
+      "Supply any requested evidence through its official system.",
+      "Await institutional assessment or invitation; no general application is assumed."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "up-brochure",
+        "title": "UP 2027 brochure: funding tables labelled 2026",
+        "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Document title 2027 is not the award-value year; funding tables explicitly say 2026."
+      },
+      {
+        "id": "up-funding",
+        "title": "UP central funding announcement and directory",
+        "url": "https://www.up.ac.za/news/thrive-access-financial-support-you-need",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-up-sport",
+    "name": "UP sports bursary discovery route",
+    "provider": "University of Pretoria",
+    "fundingType": "bursary",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "up"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_assessment",
+    "applicationUrl": "https://www.up.ac.za/sport",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "up-sport-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Relevant sport office must confirm bursary, terms and cycle."
+    ],
+    "unresolved": [
+      "2027 eligibility, values and timing require institutional confirmation."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "up-sport",
+        "title": "UP sport information route",
+        "url": "https://www.up.ac.za/sport",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "discovery",
+        "limitations": "Sport-bursary lead only; no verified 2027 award/window captured."
+      },
+      {
+        "id": "up-funding",
+        "title": "UP central funding announcement and directory",
+        "url": "https://www.up.ac.za/news/thrive-access-financial-support-you-need",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.up.ac.za/sport",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-uj-merit",
+    "name": "UJ undergraduate merit / Orange Carpet",
+    "provider": "University of Johannesburg",
+    "fundingType": "scholarship",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "uj"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "automatic_or_exception_application",
+    "applicationUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "uj-merit-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "2027 prospectus identifies merit bands. Bonus categories require their own award formula."
+    ],
+    "unresolved": [
+      "Do not treat old portal/annual dates as a verified 2027 window."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "uj-internal",
+        "title": "UJ internal bursary office",
+        "url": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Page says 2025 applications; not evidence that 2027 applications are open."
+      },
+      {
+        "id": "uj-hub",
+        "title": "UJ bursaries application hub",
+        "url": "https://webapps.uj.ac.za/FundBusariesHubWeb",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Visible closed records dated 2024, 2025 and 2026. Do not transplant deadlines into 2027."
+      },
+      {
+        "id": "uj-prospectus",
+        "title": "UJ undergraduate prospectus 2027: funding",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Merit rules must be separate from ordinary admission APS."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-uj-leadership",
+    "name": "UJ school-leadership award",
+    "provider": "University of Johannesburg",
+    "fundingType": "bursary",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "uj"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "uj-leadership-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Visible hub has closed 2026 records; not a live 2027 call."
+    ],
+    "unresolved": [
+      "Do not treat old portal/annual dates as a verified 2027 window."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "uj-internal",
+        "title": "UJ internal bursary office",
+        "url": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Page says 2025 applications; not evidence that 2027 applications are open."
+      },
+      {
+        "id": "uj-hub",
+        "title": "UJ bursaries application hub",
+        "url": "https://webapps.uj.ac.za/FundBusariesHubWeb",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Visible closed records dated 2024, 2025 and 2026. Do not transplant deadlines into 2027."
+      },
+      {
+        "id": "uj-prospectus",
+        "title": "UJ undergraduate prospectus 2027: funding",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Merit rules must be separate from ordinary admission APS."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-uj-multiple-degrees",
+    "name": "UJ multiple-degrees bursary",
+    "provider": "University of Johannesburg",
+    "fundingType": "bursary",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "uj"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "uj-multiple-degrees-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Visible portal deadline is from 2024; current cycle unconfirmed."
+    ],
+    "unresolved": [
+      "Do not treat old portal/annual dates as a verified 2027 window."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "uj-internal",
+        "title": "UJ internal bursary office",
+        "url": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Page says 2025 applications; not evidence that 2027 applications are open."
+      },
+      {
+        "id": "uj-hub",
+        "title": "UJ bursaries application hub",
+        "url": "https://webapps.uj.ac.za/FundBusariesHubWeb",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Visible closed records dated 2024, 2025 and 2026. Do not transplant deadlines into 2027."
+      },
+      {
+        "id": "uj-prospectus",
+        "title": "UJ undergraduate prospectus 2027: funding",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Merit rules must be separate from ordinary admission APS."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-uj-md-merit",
+    "name": "UJ masters/doctoral merit",
+    "provider": "University of Johannesburg",
+    "fundingType": "scholarship",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "uj"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "uj-md-merit-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Separate postgraduate route; visible 2026 hub window is closed.",
+      "The current 2027 first-entry engineering offerings do not establish this route’s applicant/study-level eligibility."
+    ],
+    "unresolved": [
+      "Do not treat old portal/annual dates as a verified 2027 window."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "uj-internal",
+        "title": "UJ internal bursary office",
+        "url": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Page says 2025 applications; not evidence that 2027 applications are open."
+      },
+      {
+        "id": "uj-hub",
+        "title": "UJ bursaries application hub",
+        "url": "https://webapps.uj.ac.za/FundBusariesHubWeb",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Visible closed records dated 2024, 2025 and 2026. Do not transplant deadlines into 2027."
+      },
+      {
+        "id": "uj-prospectus",
+        "title": "UJ undergraduate prospectus 2027: funding",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Merit rules must be separate from ordinary admission APS."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-uj-thirdparty",
+    "name": "UJ-controlled third-party bursary pool",
+    "provider": "University of Johannesburg",
+    "fundingType": "financial_assistance",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [],
+    "institutionIds": [
+      "uj"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/3rd-party-bursaries-controlled-by-uj/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "uj-thirdparty-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Internally administered donor funding, not all externally sourced awards."
+    ],
+    "unresolved": [
+      "Do not treat old portal/annual dates as a verified 2027 window."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "uj-third",
+        "title": "UJ-administered external donor bursaries",
+        "url": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/3rd-party-bursaries-controlled-by-uj/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "Annual deadline and 2025 advert on page; 2027 applicability not established."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/3rd-party-bursaries-controlled-by-uj/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-uj-sport",
+    "name": "UJ sports bursaries",
+    "provider": "University of Johannesburg",
+    "fundingType": "bursary",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "uj"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_assessment",
+    "applicationUrl": "https://www.uj.ac.za/about/about/internationalisation/international-students-2/financial-information/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "uj-sport-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Sport-specific assessment and 2027 window to confirm."
+    ],
+    "unresolved": [
+      "Do not treat old portal/annual dates as a verified 2027 window."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "uj-sportculture",
+        "title": "UJ financial information: culture and sport",
+        "url": "https://www.uj.ac.za/about/about/internationalisation/international-students-2/financial-information/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "Applicant-category restrictions require programme-level review."
+      },
+      {
+        "id": "uj-prospectus",
+        "title": "UJ undergraduate prospectus 2027: funding",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Merit rules must be separate from ordinary admission APS."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.uj.ac.za/about/about/internationalisation/international-students-2/financial-information/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-uj-culture",
+    "name": "UJ culture bursaries",
+    "provider": "University of Johannesburg",
+    "fundingType": "bursary",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "uj"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_assessment",
+    "applicationUrl": "https://www.uj.ac.za/about/about/internationalisation/international-students-2/financial-information/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "uj-culture-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Culture participation/assessment and 2027 terms to confirm."
+    ],
+    "unresolved": [
+      "Do not treat old portal/annual dates as a verified 2027 window."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "uj-sportculture",
+        "title": "UJ financial information: culture and sport",
+        "url": "https://www.uj.ac.za/about/about/internationalisation/international-students-2/financial-information/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "Applicant-category restrictions require programme-level review."
+      },
+      {
+        "id": "uj-prospectus",
+        "title": "UJ undergraduate prospectus 2027: funding",
+        "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Merit rules must be separate from ordinary admission APS."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.uj.ac.za/about/about/internationalisation/international-students-2/financial-information/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-wits-vc",
+    "name": "Wits Vice-Chancellor scholarship",
+    "provider": "Wits",
+    "fundingType": "scholarship",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "wits"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "automatic_selection",
+    "applicationUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+    "summary": "Top first-time entrants selected after registration.",
+    "windows": [
+      {
+        "id": "wits-vc-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "allowances": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Automatically selected, not an open application form."
+    ],
+    "unresolved": [
+      "Confirm 2027 caps and exact renewal/stacking terms."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the institution’s current-year conditions.",
+      "Supply any requested evidence through its official system.",
+      "Await institutional assessment or invitation; no general application is assumed."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "wits-scholar",
+        "title": "Wits Council scholarships and bursaries",
+        "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Includes a 2026 overall cap. 2027 money values must be reconfirmed."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-wits-unes",
+    "name": "Wits University Entrance Scholarship",
+    "provider": "Wits",
+    "fundingType": "scholarship",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "wits"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "automatic",
+    "applicationUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+    "summary": "Award-specific matric score excludes LO; it is not the seven-subject admission APS.",
+    "windows": [
+      {
+        "id": "wits-unes-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Record separate scholarship calculation and original matric-result conditions."
+    ],
+    "unresolved": [
+      "Current page contains a 2026 funding cap; do not infer 2027 cash bands."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the institution’s current-year conditions.",
+      "Supply any requested evidence through its official system.",
+      "Await institutional assessment or invitation; no general application is assumed."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "wits-scholar",
+        "title": "Wits Council scholarships and bursaries",
+        "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Includes a 2026 overall cap. 2027 money values must be reconfirmed."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-wits-sport",
+    "name": "Wits sports scholarship",
+    "provider": "Wits",
+    "fundingType": "scholarship",
+    "origin": "internal",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026
+    ],
+    "institutionIds": [
+      "wits"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "wits-sport-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "unconfirmed"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Annual window pattern is advertised, but cycle-year confirmation remains necessary."
+    ],
+    "unresolved": [],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "wits-scholar",
+        "title": "Wits Council scholarships and bursaries",
+        "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Includes a 2026 overall cap. 2027 money values must be reconfirmed."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-wits-donor",
+    "name": "Wits Donation Discretionary Fund",
+    "provider": "Wits / donors",
+    "fundingType": "financial_assistance",
+    "origin": "internally_administered",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "wits"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+    "summary": "Confirm the current annual policy and application route with the institution.",
+    "windows": [
+      {
+        "id": "wits-donor-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "unconfirmed"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Donor-matching registration does not guarantee an award."
+    ],
+    "unresolved": [],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "wits-faso",
+        "title": "Wits financial aid: external sponsors, WRAF, transitional and donor support",
+        "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-wits-wraf",
+    "name": "Wits Registration Assistance Fund",
+    "provider": "Wits",
+    "fundingType": "registration_assistance",
+    "origin": "internal",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "wits"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.wits.ac.za/media/wits-university/study/fees-and-funding/documents/WRA%20Terms%20and%20conditions.pdf",
+    "summary": "Returning full-time; usual prior average >=50%; household-income and government-funding exclusions apply.",
+    "windows": [
+      {
+        "id": "wits-wraf-1",
+        "applicantGroup": "returning_full_time",
+        "opensOn": "2026-12-07",
+        "closesOn": "2027-01-15",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      },
+      {
+        "id": "wits-wraf-2",
+        "applicantGroup": "special_consideration_48_to_under_50_average",
+        "opensOn": "2027-01-15",
+        "closesOn": "2027-01-27",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "historical_debt": "conditional",
+      "registration": "conditional",
+      "deposit": "conditional"
+    },
+    "limits": [
+      {
+        "kind": "combined_maximum",
+        "amountCents": 5000000,
+        "year": null,
+        "note": "Linked terms: registration and accommodation share one cap; registration debt contribution up to 50%. Confirm final offer."
+      }
+    ],
+    "eligibilityNotes": [
+      "The current 2027 first-entry engineering offerings do not establish this route’s applicant/study-level eligibility."
+    ],
+    "unresolved": [
+      "Web summary says income <R600,000; linked terms say <=R600,000. Exactly-boundary cases need confirmation."
+    ],
+    "documents": [
+      "Provider-required proof of gross household income",
+      "Parent/guardian identity evidence and consent where requested",
+      "Accommodation hardship explanation and further evidence for that route"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Open Wits student self-service.",
+      "Choose the registration-assistance application tile and appropriate application type.",
+      "Read the current terms, submit the requested evidence, and keep the reference.",
+      "Track the decision and any registration/accommodation conditions."
+    ],
+    "cofunding": "May be reversed after full funding covering relevant debt/current year.",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {
+      "maximumIncome": 600000,
+      "incomeBoundaryUnconfirmed": true,
+      "governmentFundingExcluded": true
+    },
+    "sources": [
+      {
+        "id": "wits-wraf",
+        "title": "Wits Registration Assistance Fund terms",
+        "url": "https://www.wits.ac.za/media/wits-university/study/fees-and-funding/documents/WRA%20Terms%20and%20conditions.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Linked current terms. Web summary and PDF differ at exactly R600,000 household income; formal terms say <=."
+      },
+      {
+        "id": "wits-faso",
+        "title": "Wits financial aid: external sponsors, WRAF, transitional and donor support",
+        "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.wits.ac.za/media/wits-university/study/fees-and-funding/documents/WRA%20Terms%20and%20conditions.pdf",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-wits-transitional",
+    "name": "Wits transitional accommodation",
+    "provider": "Wits",
+    "fundingType": "residence_support",
+    "origin": "internal",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "wits"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_portal",
+    "applicationUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+    "summary": "Hardship assessment; shared accredited temporary accommodation.",
+    "windows": [
+      {
+        "id": "wits-transitional-1",
+        "applicantGroup": "qualifying_students",
+        "opensOn": "2026-12-07",
+        "closesOn": "2027-01-31",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "temporary_accommodation": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Vacate if later funding includes accommodation. Not a year-long residence award.",
+      "The current 2027 first-entry engineering offerings do not establish this route’s applicant/study-level eligibility."
+    ],
+    "unresolved": [],
+    "documents": [
+      "Provider-required proof of gross household income",
+      "Parent/guardian identity evidence and consent where requested",
+      "Accommodation hardship explanation and further evidence for that route"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Open Wits student self-service.",
+      "Choose the registration-assistance application tile and appropriate application type.",
+      "Read the current terms, submit the requested evidence, and keep the reference.",
+      "Track the decision and any registration/accommodation conditions."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "wits-faso",
+        "title": "Wits financial aid: external sponsors, WRAF, transitional and donor support",
+        "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": ""
+      },
+      {
+        "id": "wits-wraf",
+        "title": "Wits Registration Assistance Fund terms",
+        "url": "https://www.wits.ac.za/media/wits-university/study/fees-and-funding/documents/WRA%20Terms%20and%20conditions.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": "Linked current terms. Web summary and PDF differ at exactly R600,000 household income; formal terms say <=."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nsfas-bursary",
+    "name": "NSFAS bursary",
+    "provider": "NSFAS",
+    "fundingType": "bursary",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "approved-undergraduate-qualifications"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://my.nsfas.org.za/",
+    "summary": "Financial, academic, citizenship/residency, institution and qualification approval all apply.",
+    "windows": [
+      {
+        "id": "nsfas-bursary-1",
+        "applicantGroup": "2027_applicants",
+        "opensOn": "2026-09-18",
+        "closesOn": "2026-10-31",
+        "opensAt": null,
+        "closesAt": "2026-10-31T23:59:00+02:00",
+        "precision": "minute",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "registration": "conditional",
+      "tuition": "conditional",
+      "books": "conditional",
+      "meals": "conditional",
+      "living": "conditional",
+      "accommodation": "conditional",
+      "disability_support": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "2027 residence/allowance caps not captured."
+    ],
+    "unresolved": [],
+    "documents": [
+      "Own myNSFAS identity/contact details",
+      "Applicable signed consent and declaration forms",
+      "Provider-requested household evidence",
+      "Disability evidence only where applicable"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Use your own myNSFAS account.",
+      "Complete personal/household information and consent.",
+      "Upload the personalised list of supporting documents.",
+      "Submit within the applicable window and keep the reference.",
+      "Track requests and the funding decision in myNSFAS."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nsfas-cycle",
+        "title": "NSFAS 2027 application-cycle notice",
+        "url": "https://www.nsfas.org.za/content/index.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      },
+      {
+        "id": "nsfas-faq",
+        "title": "NSFAS bursary and loan FAQ",
+        "url": "https://www.nsfas.org.za/content/faqs.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "FAQ language about postgraduate loans is inconsistent with its undergraduate-only statement; postgraduate lending is not inferred."
+      },
+      {
+        "id": "nsfas-book",
+        "title": "NSFAS 2027 FAQ booklet",
+        "url": "https://www.nsfas.org.za/content/downloads/NSFAS_2027_Applications_FAQ_Booklet_v2.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Policy prevails over FAQ summary; final award and accommodation amounts not established here."
+      },
+      {
+        "id": "nsfas-accom",
+        "title": "NSFAS accommodation accreditation notice",
+        "url": "https://www.nsfas.org.za/content/studentacom.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "No 2027 accommodation cap captured."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.nsfas.org.za/content/index.html",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nsfas-loan",
+    "name": "NSFAS missing-middle loan",
+    "provider": "NSFAS",
+    "fundingType": "student_loan",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "approved-undergraduate-qualifications"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://my.nsfas.org.za/",
+    "summary": "Undergraduate loan household-income band is published as R350,000–R600,000; separate loan agreement and policy apply.",
+    "windows": [
+      {
+        "id": "nsfas-loan-1",
+        "applicantGroup": "2027_applicants",
+        "opensOn": "2026-09-18",
+        "closesOn": "2026-10-31",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "registration": "conditional",
+      "tuition": "conditional",
+      "books": "conditional",
+      "accommodation": "conditional",
+      "meals": "not_covered",
+      "living": "not_covered",
+      "transport": "not_covered"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Exact R350,000 boundary and postgraduate scope require policy confirmation.",
+      "Final 2027 interest/repayment and any conversion provisions not acquired."
+    ],
+    "documents": [
+      "Own myNSFAS identity/contact details",
+      "Applicable signed consent and declaration forms",
+      "Provider-requested household evidence",
+      "Disability evidence only where applicable"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Use your own myNSFAS account.",
+      "Complete personal/household information and consent.",
+      "Upload the personalised list of supporting documents.",
+      "Submit within the applicable window and keep the reference.",
+      "Track requests and the funding decision in myNSFAS."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "loan",
+      "quoteRequired": true
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nsfas-cycle",
+        "title": "NSFAS 2027 application-cycle notice",
+        "url": "https://www.nsfas.org.za/content/index.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      },
+      {
+        "id": "nsfas-faq",
+        "title": "NSFAS bursary and loan FAQ",
+        "url": "https://www.nsfas.org.za/content/faqs.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "FAQ language about postgraduate loans is inconsistent with its undergraduate-only statement; postgraduate lending is not inferred."
+      },
+      {
+        "id": "nsfas-book",
+        "title": "NSFAS 2027 FAQ booklet",
+        "url": "https://www.nsfas.org.za/content/downloads/NSFAS_2027_Applications_FAQ_Booklet_v2.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Policy prevails over FAQ summary; final award and accommodation amounts not established here."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.nsfas.org.za/content/index.html",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-funza",
+    "name": "Funza Lushaka teaching bursary",
+    "provider": "Department of Basic Education",
+    "fundingType": "service_linked_bursary",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "education"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.eservices.gov.za/",
+    "summary": "First-time age limit and approved teaching priorities apply; not a general engineering award.",
+    "windows": [
+      {
+        "id": "funza-1",
+        "applicantGroup": "first_time",
+        "opensOn": "2026-10-01",
+        "closesOn": "2027-01-31",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": "2026-12-04",
+        "override": null
+      },
+      {
+        "id": "funza-2",
+        "applicantGroup": "existing_returning",
+        "opensOn": "2026-10-01",
+        "closesOn": "2026-11-30",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "meals": "conditional",
+      "books": "conditional",
+      "living": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [
+      "Service/placement conditions apply under the bursary agreement."
+    ],
+    "unresolved": [],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Register/sign in on the official e-government portal.",
+      "Choose Funza Lushaka and the correct 2027 applicant category.",
+      "Complete the form and upload requested supporting evidence.",
+      "Accept the declaration and track the application."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "funza",
+        "title": "Funza Lushaka 2027 application windows",
+        "url": "https://www.funzalushaka.doe.gov.za/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      },
+      {
+        "id": "funza-faq",
+        "title": "Funza Lushaka FAQ: expenses and service obligation",
+        "url": "https://www.funzalushaka.doe.gov.za/Home/FAQ",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.funzalushaka.doe.gov.za/",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-isfap",
+    "name": "ISFAP donor-matched funding",
+    "provider": "ISFAP / donors",
+    "fundingType": "bursary",
+    "origin": "external_trust",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2023,
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-university-course-combinations"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://applyonline.isfap.org.za/",
+    "summary": "University/course and donor criteria must be checked for the exact intake.",
+    "windows": [
+      {
+        "id": "isfap-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "student_support": "conditional",
+      "allowances": "unconfirmed"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "The current portal menu and full donor criteria are not captured.",
+      "External NSTF notice gives 31 October 2026; do not mark open merely because a form exists.",
+      "Historical leaflet is not a current universal income/NBT rule."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "isfap",
+        "title": "ISFAP official application portal",
+        "url": "https://applyonline.isfap.org.za/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "Exact current university-course menus, donor conditions and cycle dates not fully captured."
+      },
+      {
+        "id": "isfap-old",
+        "title": "ISFAP information leaflet",
+        "url": "https://www.isfap.org.za/wp-content/uploads/2023/06/ISFAP_Leaflet_FA4.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2023,
+        "access": "indexed_official",
+        "limitations": "Historical income/NBT rules are not presumed current for every donor."
+      },
+      {
+        "id": "isfap-nstf",
+        "title": "NSTF notice advertising ISFAP 2027",
+        "url": "https://nstf.org.za/2026/07/15/isfap-bursary-south-africa/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "secondary_notice",
+        "limitations": "31 October 2026 deadline is a notice from another organisation; provider-cycle confirmation outstanding."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://applyonline.isfap.org.za/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-mqa-employed",
+    "name": "MQA employed bursary route",
+    "provider": "Mining Qualifications Authority",
+    "fundingType": "bursary",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "mqa-approved-qualifications"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://mqa.org.za/bursaries/",
+    "summary": "Route-specific mining-sector/institution criteria apply.",
+    "windows": [
+      {
+        "id": "mqa-employed-1",
+        "applicantGroup": "employed_mining_sector",
+        "opensOn": null,
+        "closesOn": "2026-11-19",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {},
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Full funded-course list and route-specific cost coverage not yet acquired."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "mqa-new",
+        "title": "MQA employed and institution-mediated 2027 windows",
+        "url": "https://mqa.org.za/bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://mqa.org.za/bursaries/",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-mqa-unemployed",
+    "name": "MQA institution-mediated unemployed/TVET route",
+    "provider": "Mining Qualifications Authority",
+    "fundingType": "bursary",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "mqa-approved-qualifications"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_nomination",
+    "applicationUrl": "https://mqa.org.za/bursaries/",
+    "summary": "Route-specific mining-sector/institution criteria apply.",
+    "windows": [
+      {
+        "id": "mqa-unemployed-1",
+        "applicantGroup": "institutions_on_behalf_of_students",
+        "opensOn": null,
+        "closesOn": "2026-11-19",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {},
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Full funded-course list and route-specific cost coverage not yet acquired."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "mqa-new",
+        "title": "MQA employed and institution-mediated 2027 windows",
+        "url": "https://mqa.org.za/bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://mqa.org.za/bursaries/",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-mqa-renewal",
+    "name": "MQA existing-bursar continuation",
+    "provider": "Mining Qualifications Authority",
+    "fundingType": "bursary",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "existing-funded-mqa-qualifications"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://mqa.org.za/job/2027-continuing-bursary-applications-for-unemployed-and-employed-current-mqa-bursars-now-open/",
+    "summary": "Existing employed/unemployed bursars; same funded NQF level and current criteria apply.",
+    "windows": [
+      {
+        "id": "mqa-renewal-1",
+        "applicantGroup": "existing_MQA_bursars",
+        "opensOn": "2026-11-30",
+        "closesOn": "2027-01-15",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": "2026-12-04",
+        "override": null
+      }
+    ],
+    "coverage": {},
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Not open to every new learner. Coverage follows reviewed continuation/award terms."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {
+      "existingMqaOnly": true
+    },
+    "sources": [
+      {
+        "id": "mqa-renew",
+        "title": "MQA 2027 existing-bursar renewal call",
+        "url": "https://mqa.org.za/job/2027-continuing-bursary-applications-for-unemployed-and-employed-current-mqa-bursars-now-open/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://mqa.org.za/job/2027-continuing-bursary-applications-for-unemployed-and-employed-current-mqa-bursars-now-open/",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-sasol-main",
+    "name": "Sasol mainstream engineering/science",
+    "provider": "Sasol",
+    "fundingType": "sponsored_bursary",
+    "origin": "external_employer",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "chemical-engineering",
+      "civil-engineering",
+      "electrical-engineering",
+      "electronic-engineering",
+      "industrial-engineering",
+      "mechanical-engineering",
+      "mining-engineering",
+      "metallurgy",
+      "chemistry",
+      "geology",
+      "data-science",
+      "uj-mine-surveying"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.sasolbursaries.com/",
+    "summary": "Sasol-approved public institution and programme; country, marks and selection criteria apply.",
+    "windows": [
+      {
+        "id": "sasol-main-1",
+        "applicantGroup": "2027_undergraduates",
+        "opensOn": "2026-04-01",
+        "closesOn": "2026-05-17",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "living": "conditional",
+      "psychosocial_support": "conditional",
+      "accommodation": "unconfirmed"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Exact current approved-university list and complete signed-award cost coverage required."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "sasol-main",
+        "title": "Sasol 2027 mainstream engineering/science call",
+        "url": "https://www.sasol.com/index.php/media-centre/media-releases/sasol-bursaries-now-open-applications-invited-for-2027-engineering-and-science-studies",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.sasol.com/index.php/media-centre/media-releases/sasol-bursaries-now-open-applications-invited-for-2027-engineering-and-science-studies",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-sasol-foundation",
+    "name": "Sasol Foundation undergraduate bursaries",
+    "provider": "Sasol Foundation",
+    "fundingType": "bursary",
+    "origin": "external_employer",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-undergraduate-disciplines"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.sasolbursaries.com/",
+    "summary": "Community/employee-child/shareholder-child and donor criteria apply.",
+    "windows": [
+      {
+        "id": "sasol-foundation-1",
+        "applicantGroup": "specified_community_employee_shareholder_groups",
+        "opensOn": "2026-08-01",
+        "closesOn": "2026-08-23",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "full_cost_package": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "sasol-found",
+        "title": "Sasol Foundation 2027 call",
+        "url": "https://www.sasol.com/media-centre/media-releases/sasol-foundation-invites-applications-2027-bursaries",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.sasol.com/media-centre/media-releases/sasol-foundation-invites-applications-2027-bursaries",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-sasol-women",
+    "name": "Sasol Mining women in fenceline communities",
+    "provider": "Sasol Mining",
+    "fundingType": "sponsored_bursary",
+    "origin": "external_employer",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "engineering",
+      "mining",
+      "provider-approved-related-fields"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.sasolbursaries.com/",
+    "summary": "Specific Secunda-area community and programme conditions.",
+    "windows": [
+      {
+        "id": "sasol-women-1",
+        "applicantGroup": "qualifying_women_local_communities",
+        "opensOn": "2026-08-24",
+        "closesOn": "2026-09-13",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "full_cost_package": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "sasol-women",
+        "title": "Sasol Mining women in fenceline communities 2027",
+        "url": "https://www.sasol.com/media-centre/media-releases/sasol-mining-opens-applications-women-fenceline-communities-bursary-programme",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.sasol.com/media-centre/media-releases/sasol-mining-opens-applications-women-fenceline-communities-bursary-programme",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-csir",
+    "name": "CSIR bursary",
+    "provider": "CSIR",
+    "fundingType": "bursary",
+    "origin": "external_research",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "csir-priority-science-engineering-technology-fields"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.csir.co.za/careers/students-graduates/bursaries",
+    "summary": "Exact annual priority fields and selection criteria apply.",
+    "windows": [
+      {
+        "id": "csir-1",
+        "applicantGroup": "2027_call",
+        "opensOn": null,
+        "closesOn": "2026-09-15",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "full_cost_package": "conditional",
+      "academic_support": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Programme-specific call/guidelines must establish approved degrees; stale now-open heading is not active status."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "csir",
+        "title": "CSIR 2027 bursary and CSIR-Sasol programmes",
+        "url": "https://www.csir.co.za/careers/students-graduates/bursaries",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": "Stale \"now open\" wording remains beside a September 2026 closing date."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.csir.co.za/careers/students-graduates/bursaries",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-csir-sasol",
+    "name": "CSIR–Sasol Foundation undergraduate bursary",
+    "provider": "CSIR / Sasol Foundation",
+    "fundingType": "bursary",
+    "origin": "external_research",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "csir-priority-science-engineering-technology-fields"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.csir.co.za/careers/students-graduates/bursaries",
+    "summary": "Exact annual priority fields and selection criteria apply.",
+    "windows": [
+      {
+        "id": "csir-sasol-1",
+        "applicantGroup": "2027_call",
+        "opensOn": null,
+        "closesOn": "2026-09-15",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "full_cost_package": "conditional",
+      "academic_support": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Programme-specific call/guidelines must establish approved degrees; stale now-open heading is not active status."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "csir",
+        "title": "CSIR 2027 bursary and CSIR-Sasol programmes",
+        "url": "https://www.csir.co.za/careers/students-graduates/bursaries",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": "Stale \"now open\" wording remains beside a September 2026 closing date."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.csir.co.za/careers/students-graduates/bursaries",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-assmang-brmo",
+    "name": "Assmang Black Rock 2027 bursary tracks",
+    "provider": "Assmang Black Rock Mine Operations",
+    "fundingType": "sponsored_bursary",
+    "origin": "external_employer",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "mechanical-engineering",
+      "industrial-engineering",
+      "mining-engineering",
+      "mine-surveying",
+      "occupational-hygiene",
+      "geology",
+      "information-technology",
+      "financial-management",
+      "data-science",
+      "environmental-management"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://assmang.ci.hr/?controller=Listings&listingid=ae57e550-b243-4289-b897-286d4d13fde4&method=view",
+    "summary": "Reviewed mechanical/industrial adverts: SA citizen 18–35, academic/selection criteria; local-disadvantage and disability preference.",
+    "windows": [
+      {
+        "id": "assmang-brmo-1",
+        "applicantGroup": "2027_applicants",
+        "opensOn": null,
+        "closesOn": "2026-12-31",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": "2026-12-04",
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "meals": "conditional",
+      "laptop": "conditional",
+      "books": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "2027 advert contains a stale 2025 acceptance reference.",
+      "Mechanical/industrial text lists BSc(Eng), BTech and Advanced Diploma; BEng equivalence must be confirmed.",
+      "Only two track-detail pages were fully reviewed; remaining track-specific terms need extraction."
+    ],
+    "documents": [
+      "Updated CV",
+      "Latest and prior academic records where applicable",
+      "Matric/Grade 11 results and acceptance where applicable",
+      "Registration evidence or Matric completion",
+      "Certified SA ID",
+      "Proof of residence"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Open the correct field-specific Assmang Black Rock advert.",
+      "Review its qualification list and stale-year caveat.",
+      "Create/sign in to your own employer ATS profile and choose Apply.",
+      "Submit the requested documents; retain the track reference and receipt.",
+      "Respond to any interview, psychometric or document-authentication request."
+    ],
+    "cofunding": "Reviewed track adverts exclude applicants already receiving bursary/financial aid.",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "brmo-mech",
+        "title": "Assmang Black Rock mechanical track assmn_000920",
+        "url": "https://assmang.ci.hr/?controller=Listings&listingid=ae57e550-b243-4289-b897-286d4d13fde4&method=view",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": "A 2027 advert retains a 2025 university-acceptance sentence. BEng equivalence not explicitly listed."
+      },
+      {
+        "id": "brmo-ind",
+        "title": "Assmang Black Rock industrial track assmn_000921",
+        "url": "https://assmang.ci.hr/?controller=Listings&listingid=f7439a90-8ded-439b-942e-7aa25831820e&method=view",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": "Same stale 2025 sentence and qualification-family ambiguity."
+      },
+      {
+        "id": "brmo-index",
+        "title": "Assmang Black Rock 2027 bursary tracks",
+        "url": "https://assmang.ci.hr/?controller=Page&name=jobsearch",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Employer-branded ATS; field-specific records need full review. Not evidence of a Khumani scheme."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://assmang.ci.hr/?controller=Listings&listingid=ae57e550-b243-4289-b897-286d4d13fde4&method=view",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-sioc",
+    "name": "SIOC-CDT community bursary",
+    "provider": "SIOC Community Development Trust / Dux administrator",
+    "fundingType": "bursary",
+    "origin": "external_community",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "current-call-approved-fields"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://duxpd.co.za/sioc-cdt-online-bursary-application-form/",
+    "summary": "Community, academic, income and institution requirements need full form-level review.",
+    "windows": [
+      {
+        "id": "sioc-1",
+        "applicantGroup": "2027_applicants",
+        "opensOn": null,
+        "closesOn": "2026-11-30",
+        "opensAt": null,
+        "closesAt": "2026-11-30T12:00:00+02:00",
+        "precision": "minute",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {},
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Do not substitute Black Rock, Khumani, Sishen and SIOC programmes for one another."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "sioc",
+        "title": "SIOC-CDT administrator Dux 2027 application",
+        "url": "https://duxpd.co.za/sioc-cdt-online-bursary-application-form/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://duxpd.co.za/sioc-cdt-online-bursary-application-form/",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-lgseta",
+    "name": "LGSETA unemployed beneficiaries 2027",
+    "provider": "LGSETA",
+    "fundingType": "bursary",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "exact-2027-approved-qualification-and-saqa-id-list"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://lgseta.org.za/learners-dg-bursary-window/",
+    "summary": "Approved qualification, unemployment, study-mode, age and citizenship/residency criteria apply.",
+    "windows": [
+      {
+        "id": "lgseta-1",
+        "applicantGroup": "unemployed_full_time",
+        "opensOn": "2026-11-20",
+        "closesOn": "2026-12-10",
+        "opensAt": "2026-11-20T08:00:00+02:00",
+        "closesAt": "2026-12-10T23:59:00+02:00",
+        "precision": "minute",
+        "observedOpenOn": "2026-12-04",
+        "override": null
+      }
+    ],
+    "coverage": {},
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Full official qualification list download failed (HTTP 503); no bulk course matches asserted.",
+      "Advert allows permanent residents/up-to-35 wording; evaluation checklist says citizenship and 18–35. Boundary cases require provider clarification."
+    ],
+    "documents": [
+      "Certified identity evidence within provider validity rules",
+      "Highest qualification / Grade 12 results",
+      "Acceptance or registration for a listed qualification",
+      "Household-income evidence requested by provider"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Open LGSETA → Services → Learners → DG Bursary → 2026–2027.",
+      "Check the approved qualification and SAQA-ID list plus evaluation criteria.",
+      "Follow the official application manual.",
+      "Submit the individual online application and supporting documents before the deadline."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "lg-call",
+        "title": "LGSETA unemployed 2027 bursary advert",
+        "url": "https://lgseta.org.za/wp-content/uploads/2026/11/Bursary-Advert-2027-.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Direct download returned HTTP 503; indexed official document checked."
+      },
+      {
+        "id": "lg-quals",
+        "title": "LGSETA 2027 qualification names and SAQA IDs",
+        "url": "https://lgseta.org.za/wp-content/uploads/2026/11/Bursary-List-of-Qualifications-2027-for-unemployed-learners.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Full list not successfully downloaded/parsed. Do not mark all engineering courses eligible."
+      },
+      {
+        "id": "lg-eval",
+        "title": "LGSETA 2027 evaluation criteria",
+        "url": "https://lgseta.org.za/wp-content/uploads/2026/11/Bursary-Evaluation-Criteria_2027.pdf",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": "Nationality and age wording differs from the advert; affected applicants require confirmation."
+      },
+      {
+        "id": "lg-hub",
+        "title": "LGSETA live funding document hub",
+        "url": "https://lgseta.org.za/learners-dg-bursary-window/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://lgseta.org.za/wp-content/uploads/2026/11/Bursary-Advert-2027-.pdf",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-etdp-nwu",
+    "name": "ETDP SETA 2027 via NWU",
+    "provider": "ETDP SETA / NWU",
+    "fundingType": "bursary",
+    "origin": "internally_administered_external",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [
+      "nwu"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [
+      "bed",
+      "pgce",
+      "provider-approved-bsc-accounting-commerce-arts-law-public-administration-business-administration"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_form",
+    "applicationUrl": "https://studies.nwu.ac.za/node/22933",
+    "summary": "Prior-year average >=55%, progression, no repeat level and specified funding exclusions.",
+    "windows": [
+      {
+        "id": "etdp-nwu-1",
+        "applicantGroup": "qualifying_unemployed_students",
+        "opensOn": null,
+        "closesOn": "2026-12-15",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": "2026-12-04",
+        "override": null
+      }
+    ],
+    "coverage": {},
+    "limits": [],
+    "eligibilityNotes": [
+      "The current 2027 first-entry engineering offerings do not establish this route’s applicant/study-level eligibility."
+    ],
+    "unresolved": [
+      "Do not interpret generic BSc as every engineering qualification. Award costs/caps not stated in reviewed notice."
+    ],
+    "documents": [
+      "NWU application information and student number",
+      "Academic record and provider-requested evidence"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Read the NWU 2027 ETDP form.",
+      "Check the approved study field and progression/funding exclusions.",
+      "Submit the NWU-hosted application before 15 December 2026.",
+      "Track the institutional selection and award terms."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {
+      "minimumAverage": 55,
+      "governmentFundingExcluded": true
+    },
+    "sources": [
+      {
+        "id": "etdp-nwu",
+        "title": "NWU ETDP SETA application form 2027",
+        "url": "https://studies.nwu.ac.za/node/22933",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://studies.nwu.ac.za/node/22933",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-dsac",
+    "name": "DSAC heritage-related studies 2027",
+    "provider": "Department of Sport, Arts and Culture",
+    "fundingType": "bursary",
+    "origin": "external_public",
+    "fundingYear": 2027,
+    "targetYear": 2027,
+    "policyYears": [
+      2027
+    ],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "heritage",
+      "archaeology",
+      "museology",
+      "archives",
+      "conservation"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "provider_portal",
+    "applicationUrl": "https://www.dsac.gov.za/call-applications-dsac-bursaries-heritage-related-studies-2027",
+    "summary": "Full-time heritage field; SA citizen, age <=40, average >=65%, household income <=R350,000 and employment rules.",
+    "windows": [
+      {
+        "id": "dsac-1",
+        "applicantGroup": "new_and_returning_applicants",
+        "opensOn": null,
+        "closesOn": "2027-01-31",
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "date",
+        "observedOpenOn": "2026-12-04",
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "books": "conditional",
+      "device": "conditional",
+      "accommodation": "conditional",
+      "meals": "conditional",
+      "transport": "conditional"
+    },
+    "limits": [
+      {
+        "kind": "overall_cap",
+        "amountCents": 11000000,
+        "year": 2027,
+        "note": "Component limits stay within any overall award cap; the final offer controls payment."
+      },
+      {
+        "kind": "accommodation_subcap",
+        "amountCents": 5000000,
+        "year": 2027,
+        "note": "Component limits stay within any overall award cap; the final offer controls payment."
+      },
+      {
+        "kind": "device_subcap",
+        "amountCents": 1000000,
+        "year": 2027,
+        "note": "Component limits stay within any overall award cap; the final offer controls payment."
+      },
+      {
+        "kind": "meals_subcap",
+        "amountCents": 1850000,
+        "year": 2027,
+        "note": "Component limits stay within any overall award cap; the final offer controls payment."
+      },
+      {
+        "kind": "transport_subcap",
+        "amountCents": 2000000,
+        "year": 2027,
+        "note": "Component limits stay within any overall award cap; the final offer controls payment."
+      }
+    ],
+    "eligibilityNotes": [],
+    "unresolved": [],
+    "documents": [
+      "Certified identity evidence",
+      "Admission or registration evidence",
+      "Matric/latest academic results",
+      "Household-income evidence",
+      "Other conditional supporting documents from the current call"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Check the exact heritage field list.",
+      "Use the official online platform linked from the call.",
+      "Upload all requested evidence and submit by 31 January 2027.",
+      "If selected, complete the award agreement/code of conduct."
+    ],
+    "cofunding": "Other awards may cover a shortfall; components remain inside overall cap.",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {
+      "minimumAverage": 65,
+      "maximumIncome": 350000,
+      "maximumAge": 40,
+      "citizenship": "ZA"
+    },
+    "sources": [
+      {
+        "id": "dsac",
+        "title": "DSAC heritage-related bursaries 2027",
+        "url": "https://www.dsac.gov.za/call-applications-dsac-bursaries-heritage-related-studies-2027",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "indexed_official",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.dsac.gov.za/call-applications-dsac-bursaries-heritage-related-studies-2027",
+    "academicYear": "2027"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-hci",
+    "name": "HCI Foundation invitation-mediated bursary",
+    "provider": "HCI Foundation",
+    "fundingType": "bursary",
+    "origin": "external_trust",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [
+      2026,
+      2027
+    ],
+    "institutionIds": [
+      "nwu",
+      "up",
+      "uj",
+      "wits"
+    ],
+    "institutionApprovalRequired": false,
+    "fieldIds": [
+      "continuing-funded-undergraduates-and-selected-postgraduate-routes"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "institution_invitation",
+    "applicationUrl": "https://www.hcifoundation.co.za/bursaries/",
+    "summary": "Institution-mediated invitations; not a general first-year undergraduate application.",
+    "windows": [
+      {
+        "id": "hci-1",
+        "applicantGroup": "not_confirmed",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {},
+    "limits": [],
+    "eligibilityNotes": [
+      "The current 2027 first-entry engineering offerings do not establish this route’s applicant/study-level eligibility."
+    ],
+    "unresolved": [
+      "Pages mix 2024/2026/2027 criteria. February 2027 is month-level timing, not an exact opening timestamp.",
+      "No 2027 value or residence coverage is inferred from the old page."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the institution’s current-year conditions.",
+      "Supply any requested evidence through its official system.",
+      "Await institutional assessment or invitation; no general application is assumed."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "provider_terms_apply",
+      "quoteRequired": false
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "hci-main",
+        "title": "HCI bursary programme current page",
+        "url": "https://www.hcifoundation.co.za/bursaries/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2026,
+        "access": "direct",
+        "limitations": "Main page still uses 2026 criteria; route changed to institutional invitations."
+      },
+      {
+        "id": "hci-old",
+        "title": "HCI alternate page with mixed-year 2027 information",
+        "url": "https://www.hcifoundation.co.za/bursaries-old/",
+        "checkedOn": "2026-12-04",
+        "policyYear": 2027,
+        "access": "direct",
+        "limitations": "Mixes 2024, 2026 and 2027 text; does not justify current money values."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.hcifoundation.co.za/bursaries/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-absa-study",
+    "name": "Absa Study Loan",
+    "provider": "Absa",
+    "fundingType": "student_loan",
+    "origin": "external_commercial",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-institution-and-qualification"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "credit_application",
+    "applicationUrl": "https://www.absa.co.za/personal/loans/for-my-studies/explore/",
+    "summary": "Annual approval/affordability; borrower income and interest/fees while studying apply.",
+    "windows": [
+      {
+        "id": "absa-study-1",
+        "applicantGroup": "qualifying_borrowers",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "books": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Personalised quote, full costs and approval required; no interest rate inferred."
+    ],
+    "documents": [
+      "Student and borrower/guarantor identity evidence as applicable",
+      "Acceptance or registration evidence",
+      "Tuition and requested ancillary-cost statements",
+      "Income/bank evidence requested by the lender",
+      "Lease/residence-cost evidence when accommodation is requested"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Check the lender’s current product and course/institution requirements.",
+      "Obtain a personalised quotation and read interest, fees, insurance, surety and repayment terms.",
+      "Complete the lender’s own application and identity/affordability checks.",
+      "Provide cost/registration evidence and sign approved terms if proceeding.",
+      "Retain the agreement and track disbursement/repayments with the lender."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "loan",
+      "quoteRequired": true
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "absa",
+        "title": "Absa Study Loan",
+        "url": "https://www.absa.co.za/personal/loans/for-my-studies/explore/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.absa.co.za/personal/loans/for-my-studies/explore/",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-fnb-student",
+    "name": "FNB Student Loan",
+    "provider": "FNB",
+    "fundingType": "student_loan",
+    "origin": "external_commercial",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-institution-and-qualification"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "credit_application",
+    "applicationUrl": "https://www.fnb.co.za/loans/student-loans.html",
+    "summary": "Principal debtor and affordability checks; interest/fees-only initial period is not free credit.",
+    "windows": [
+      {
+        "id": "fnb-student-1",
+        "applicantGroup": "qualifying_borrowers",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "books": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Personalised quote, full costs and approval required; no interest rate inferred."
+    ],
+    "documents": [
+      "Student and borrower/guarantor identity evidence as applicable",
+      "Acceptance or registration evidence",
+      "Tuition and requested ancillary-cost statements",
+      "Income/bank evidence requested by the lender",
+      "Lease/residence-cost evidence when accommodation is requested"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Check the lender’s current product and course/institution requirements.",
+      "Obtain a personalised quotation and read interest, fees, insurance, surety and repayment terms.",
+      "Complete the lender’s own application and identity/affordability checks.",
+      "Provide cost/registration evidence and sign approved terms if proceeding.",
+      "Retain the agreement and track disbursement/repayments with the lender."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "loan",
+      "quoteRequired": true
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "fnb",
+        "title": "FNB Student Loan",
+        "url": "https://www.fnb.co.za/loans/student-loans.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.fnb.co.za/loans/student-loans.html",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-standard-student",
+    "name": "Standard Bank Student Loan",
+    "provider": "Standard Bank",
+    "fundingType": "student_loan",
+    "origin": "external_commercial",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-institution-and-qualification"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "credit_application",
+    "applicationUrl": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/apply-for-a-new-student-loan",
+    "summary": "Standard surety route and annual cost evidence; current quote required.",
+    "windows": [
+      {
+        "id": "standard-student-1",
+        "applicantGroup": "qualifying_borrowers",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "books": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Personalised quote, full costs and approval required; no interest rate inferred."
+    ],
+    "documents": [
+      "Student and borrower/guarantor identity evidence as applicable",
+      "Acceptance or registration evidence",
+      "Tuition and requested ancillary-cost statements",
+      "Income/bank evidence requested by the lender",
+      "Lease/residence-cost evidence when accommodation is requested"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Check the lender’s current product and course/institution requirements.",
+      "Obtain a personalised quotation and read interest, fees, insurance, surety and repayment terms.",
+      "Complete the lender’s own application and identity/affordability checks.",
+      "Provide cost/registration evidence and sign approved terms if proceeding.",
+      "Retain the agreement and track disbursement/repayments with the lender."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "loan",
+      "quoteRequired": true
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "standard",
+        "title": "Standard Bank student loan",
+        "url": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/apply-for-a-new-student-loan",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": ""
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/apply-for-a-new-student-loan",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-standard-nosurety",
+    "name": "Standard Bank loan without surety",
+    "provider": "Standard Bank",
+    "fundingType": "student_loan",
+    "origin": "external_commercial",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-institution-and-qualification"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "credit_application",
+    "applicationUrl": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/student-loans-without-surety-application",
+    "summary": "Restricted participating university/course list; no universal no-surety entitlement.",
+    "windows": [
+      {
+        "id": "standard-nosurety-1",
+        "applicantGroup": "qualifying_borrowers",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "books": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Personalised quote, full costs and approval required; no interest rate inferred.",
+      "Exact course/institution partner list and applicable contract required."
+    ],
+    "documents": [
+      "Student and borrower/guarantor identity evidence as applicable",
+      "Acceptance or registration evidence",
+      "Tuition and requested ancillary-cost statements",
+      "Income/bank evidence requested by the lender",
+      "Lease/residence-cost evidence when accommodation is requested"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Check the lender’s current product and course/institution requirements.",
+      "Obtain a personalised quotation and read interest, fees, insurance, surety and repayment terms.",
+      "Complete the lender’s own application and identity/affordability checks.",
+      "Provide cost/registration evidence and sign approved terms if proceeding.",
+      "Retain the agreement and track disbursement/repayments with the lender."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "loan",
+      "quoteRequired": true
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "standard-nosurety",
+        "title": "Standard Bank student loan without surety",
+        "url": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/student-loans-without-surety-application",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "Participating universities and exact approved-course list still require acquisition."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/student-loans-without-surety-application",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-nedbank-student",
+    "name": "Nedbank Student Loan",
+    "provider": "Nedbank",
+    "fundingType": "student_loan",
+    "origin": "external_commercial",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-institution-and-qualification"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "credit_application",
+    "applicationUrl": "https://group.nedbank.co.za/content/nedbank/za/en/personal/borrow/student-loans/ready-to-apply.html",
+    "summary": "Guarantor and cost documents; private accommodation wording conflicts across provider pages.",
+    "windows": [
+      {
+        "id": "nedbank-student-1",
+        "applicantGroup": "qualifying_borrowers",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "books": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Personalised quote, full costs and approval required; no interest rate inferred.",
+      "Private/non-accredited accommodation needs clarification; do not promise cover."
+    ],
+    "documents": [
+      "Student and borrower/guarantor identity evidence as applicable",
+      "Acceptance or registration evidence",
+      "Tuition and requested ancillary-cost statements",
+      "Income/bank evidence requested by the lender",
+      "Lease/residence-cost evidence when accommodation is requested"
+    ],
+    "documentsComplete": false,
+    "steps": [
+      "Check the lender’s current product and course/institution requirements.",
+      "Obtain a personalised quotation and read interest, fees, insurance, surety and repayment terms.",
+      "Complete the lender’s own application and identity/affordability checks.",
+      "Provide cost/registration evidence and sign approved terms if proceeding.",
+      "Retain the agreement and track disbursement/repayments with the lender."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "loan",
+      "quoteRequired": true
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "limited",
+    "rules": {},
+    "sources": [
+      {
+        "id": "nedbank",
+        "title": "Nedbank current student-loan application requirements",
+        "url": "https://group.nedbank.co.za/content/nedbank/za/en/personal/borrow/student-loans/ready-to-apply.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "direct",
+        "limitations": ""
+      },
+      {
+        "id": "nedbank-faq",
+        "title": "Nedbank student-loan FAQ",
+        "url": "https://www.mfc.co.za/content/nedbank/za/en/personal/borrow/student-loans/faq.html",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "Contains inconsistent private-accommodation statements. Obtain written product clarification before matching."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://group.nedbank.co.za/content/nedbank/za/en/personal/borrow/student-loans/ready-to-apply.html",
+    "academicYear": "current policy"
+  },
+  {
+    "fundingVersion": 1,
+    "id": "cc-funding-fundi-education",
+    "name": "Fundi education/accommodation finance",
+    "provider": "Fundi",
+    "fundingType": "student_loan",
+    "origin": "external_commercial",
+    "fundingYear": null,
+    "targetYear": 2027,
+    "policyYears": [],
+    "institutionIds": [],
+    "institutionApprovalRequired": true,
+    "fieldIds": [
+      "provider-approved-institution-and-qualification"
+    ],
+    "approvedProgrammeIds": null,
+    "applicationMode": "credit_application",
+    "applicationUrl": "https://loans.fundi.co.za/",
+    "summary": "Education and separate accommodation products require product-specific credit terms.",
+    "windows": [
+      {
+        "id": "fundi-education-1",
+        "applicantGroup": "qualifying_borrowers",
+        "opensOn": null,
+        "closesOn": null,
+        "opensAt": null,
+        "closesAt": null,
+        "precision": "unconfirmed",
+        "observedOpenOn": null,
+        "override": null
+      }
+    ],
+    "coverage": {
+      "tuition": "conditional",
+      "accommodation": "conditional",
+      "books": "conditional"
+    },
+    "limits": [],
+    "eligibilityNotes": [],
+    "unresolved": [
+      "Personalised quote, full costs and approval required; no interest rate inferred.",
+      "Direct page is JavaScript-heavy; detailed eligibility and repayment terms incomplete."
+    ],
+    "documents": [],
+    "documentsComplete": false,
+    "steps": [
+      "Read the exact annual call and applicant-group requirements.",
+      "Apply through the official provider or institution route.",
+      "Upload the documents requested by that provider.",
+      "Keep the receipt/reference and respond to requests.",
+      "After an award, complete any institutional sponsorship-recognition process."
+    ],
+    "cofunding": "not_confirmed",
+    "repayment": {
+      "classification": "loan",
+      "quoteRequired": true
+    },
+    "checkedOn": "2026-12-04",
+    "reviewAfterDays": 45,
+    "publicationLevel": "review_required",
+    "rules": {},
+    "sources": [
+      {
+        "id": "fundi",
+        "title": "Fundi education and accommodation finance",
+        "url": "https://loans.fundi.co.za/",
+        "checkedOn": "2026-12-04",
+        "policyYear": null,
+        "access": "indexed_official",
+        "limitations": "JavaScript page offered little direct text. Product terms/quote require review."
+      }
+    ],
+    "seedRelease": "funding-2026-12-04-v1",
+    "officialSourceUrl": "https://loans.fundi.co.za/",
+    "academicYear": "current policy"
+  }
+]

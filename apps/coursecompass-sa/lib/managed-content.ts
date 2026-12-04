@@ -28,7 +28,7 @@ interface PublishedContentRow {
   lastVerifiedAt: string;
 }
 
-const supportedRecordTypes = new Set(["institution", "programme", "aps_rule", "career", "bursary", "learnership", "deadline", "guide"]);
+const supportedRecordTypes = new Set(["institution", "programme", "aps_rule", "career", "bursary", "scholarship", "learnership", "deadline", "guide"]);
 
 export async function getPublishedContent(recordType: string): Promise<PublishedContentRecord[]> {
   if (!supportedRecordTypes.has(recordType)) return [];

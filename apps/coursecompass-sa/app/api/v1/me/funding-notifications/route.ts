@@ -1,0 +1,5 @@
+import { getD1 } from "@/db/runtime";
+import { getApiUser } from "@/lib/server-auth";
+import { apiSuccess,apiError,readJsonObject } from "@/lib/api-response";
+export async function GET(){const u=await getApiUser();if(!u)return apiError(401,"AUTHENTICATION_REQUIRED","Sign in to read funding notifications.");const r=await getD1().prepare("SELECT id,title,href,read_at,created_at FROM funding_notifications WHERE user_email=? ORDER BY created_at DESC LIMIT 100").bind(u.email).all();return apiSuccess(r.results);}
+export async function PATCH(request:Request){const u=await getApiUser();if(!u)return apiError(401,"AUTHENTICATION_REQUIRED","Sign in to read funding notifications.");const b=await readJsonObject(request);if(!b.ok)return b.response;const r=await getD1().prepare("UPDATE funding_notifications SET read_at=? WHERE id=? AND user_email=?").bind(new Date().toISOString(),String(b.value.id??""),u.email).run();return r.meta.changes?apiSuccess({read:true}):apiError(404,"NOTIFICATION_NOT_FOUND","That notification was not found.");}

@@ -9,7 +9,7 @@ export async function GET(): Promise<Response> {
   if (!user) return apiError(401, "AUTHENTICATION_REQUIRED", "Sign in to export your data.");
   await ensureDatabaseSchema();
   const database = getD1();
-  const [profiles, favourites, applications, corrections] = await Promise.all([
+  const [profiles, favourites, applications, corrections, fundingApplications, fundingWatches, fundingNotifications] = await Promise.all([
     database.prepare("SELECT * FROM academic_profiles WHERE user_email = ?").bind(user.email).all<Record<string, string>>(),
     database.prepare("SELECT * FROM favourites WHERE user_email = ?").bind(user.email).all<Record<string, string>>(),
     database.prepare("SELECT * FROM application_records WHERE user_email = ?").bind(user.email).all<Record<string, string>>(),
@@ -18,6 +18,9 @@ export async function GET(): Promise<Response> {
         source_url AS sourceUrl, status, created_at AS createdAt, updated_at AS updatedAt
        FROM correction_requests WHERE requester_email = ? ORDER BY created_at DESC`,
     ).bind(user.email).all<Record<string, string>>(),
+    database.prepare("SELECT * FROM funding_applications WHERE user_email = ?").bind(user.email).all<Record<string,string>>(),
+    database.prepare("SELECT * FROM funding_watches WHERE user_email = ?").bind(user.email).all<Record<string,string>>(),
+    database.prepare("SELECT * FROM funding_notifications WHERE user_email = ?").bind(user.email).all<Record<string,string>>(),
   ]);
   const payload = {
     exportedAt: new Date().toISOString(),
@@ -36,6 +39,9 @@ export async function GET(): Promise<Response> {
     favourites: favourites.results,
     applications: applications.results.map((row) => ({ ...row, checklist_json: parseJson(row.checklist_json, []) })),
     correctionRequests: corrections.results,
+    fundingApplications: fundingApplications.results.map(({checklist_json,...r})=>({...r,checklist:parseJson(checklist_json,[])})),
+    fundingWatches: fundingWatches.results.map(({filters_json,...r})=>({...r,filters:parseJson(filters_json,{})})),
+    fundingNotifications: fundingNotifications.results,
     exportNote: "Operational security logs are not included in this self-service export.",
   };
   return new Response(JSON.stringify(payload, null, 2), {

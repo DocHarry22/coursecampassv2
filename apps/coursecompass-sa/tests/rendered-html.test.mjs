@@ -4,6 +4,18 @@ env.DB = catalogueFixture().db;
 import assert from "node:assert/strict";
 import test from "node:test";
 
+test("funding pages render reviewed routes, official evidence and a private tracker boundary",async()=>{
+ const page=await request("/bursaries");assert.equal(page.status,200);const html=await page.text();assert.match(html,/Find support for your next step/);assert.match(html.replace(/<!--[\s\S]*?-->/g,""),/20 funding routes/);assert.match(html,/MQA existing-bursar continuation/);assert.doesNotMatch(html,/No current funding opportunity has passed|Funding directory temporarily unavailable/);
+ const detail=await request("/bursaries/cc-funding-mqa-renewal");assert.equal(detail.status,200);const body=await detail.text();assert.match(body,/Check recorded conditions/);assert.match(body,/2027-01-15/);assert.match(body,/mqa\.org\.za/);assert.match(body,/already an MQA bursar/i);assert.match(body,/provider-specific document checklist/i);
+ const tracker=await request("/funding/tracker");const trackerHtml=await tracker.text();assert.ok(tracker.status===307||trackerHtml.includes("signin-with-chatgpt"));
+});
+
+test("built funding API pages correctly and the MCP discovery has no anonymous writer",async()=>{
+ const r=await request("/api/v1/funding?pageSize=3&type=student_loan");assert.equal(r.status,200);const b=await r.json();assert.equal(b.data.items.length,3);assert.equal(b.data.total,5);
+ const missing=await request("/api/v1/funding/cc-funding-nwu-merit-first");assert.equal(missing.status,404);
+ const mcp=await request("/mcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"funding_monitor_run",arguments:{}}})});assert.equal((await mcp.json()).result.isError,true);
+});
+
 let workerPromise;
 
 async function loadWorker() {

@@ -1,4 +1,5 @@
 import { offeringSchema } from "./catalogue/model";
+import { fundingSchema } from "./funding/model";
 import type { AdminPermission } from "@/lib/admin-permissions";
 
 export const adminResourceNames = [
@@ -71,6 +72,10 @@ function validDate(value: unknown) {
 export function validateAdminRecord(resource: AdminResourceName, payload: Record<string, unknown>): ValidationIssue[] {
   const config = adminResourceConfig[resource];
   const issues: ValidationIssue[] = [];
+  if ((resource === "bursaries" || resource === "scholarships") && payload.fundingVersion === 1) {
+    const parsed = fundingSchema.safeParse(payload);
+    if (!parsed.success) for (const issue of parsed.error.issues) issues.push({ field: issue.path.join("."), message: issue.message });
+  }
   if (resource === "courses" && payload.catalogueVersion === 1) {
     const catalogue = offeringSchema.safeParse(payload);
     if (!catalogue.success) for (const issue of catalogue.error.issues) issues.push({ field: issue.path.join("."), message: issue.message });

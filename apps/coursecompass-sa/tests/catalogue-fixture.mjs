@@ -10,6 +10,10 @@ export function catalogueFixture() {
   const sqlite = new DatabaseSync(':memory:');
   const schema = fs.readFileSync(path.join(root,'db/runtime.ts'),'utf8');
   for (const match of schema.matchAll(/`(CREATE[\s\S]*?)`/g)) sqlite.exec(match[1]);
+  for (const file of fs.readdirSync(path.join(root,'drizzle')).filter(x=>x.endsWith('.sql')).sort()) {
+    const sql=fs.readFileSync(path.join(root,'drizzle',file),'utf8');
+    if (/CREATE TABLE [`"]?funding_/.test(sql)) sqlite.exec(sql);
+  }
   function statement(sql, values = []) { return {
     bind(...bound) { return statement(sql,bound); },
     async first() { return sqlite.prepare(sql).get(...values) ?? null; },

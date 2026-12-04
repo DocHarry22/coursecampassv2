@@ -1,0 +1,533 @@
+[
+  {
+    "id": "nwu-internal",
+    "title": "NWU undergraduate bursary routes",
+    "url": "https://studies.nwu.ac.za/financial-support-services/bursaries-undergraduate-studies",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Mixed current guidance and older rules; do not infer 2027 amounts."
+  },
+  {
+    "id": "nwu-2026",
+    "title": "NWU Instant Info undergraduate bursaries 2026",
+    "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/fsd/UG-2026/INSTANT-INFO-2026.pdf",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Historical policy: 2027 confirmation required. Senior-year wording differs from the current overview."
+  },
+  {
+    "id": "nwu-portal",
+    "title": "NWU registration and bursary portal instructions",
+    "url": "https://studies.nwu.ac.za/mynwu/summary-registration-steps-first-year-students",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "nwu-external",
+    "title": "NWU external bursary notices",
+    "url": "https://studies.nwu.ac.za/studies/external-bursaries",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "nwu-finrules",
+    "title": "NWU 2026 financial rules",
+    "url": "https://services.nwu.ac.za/sites/services.nwu.ac.za/files/files/sffs/Fees-Payable-Fin-Rules.2026%2004.12.2025.pdf",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "External-sponsor guidance is historical until checked against 2027 registration rules."
+  },
+  {
+    "id": "nwu-res",
+    "title": "NWU 2027 prospectus: residence process",
+    "url": "https://studies.nwu.ac.za/sites/studies.nwu.ac.za/files/files/undergrad/2027-Grade-12-prospectus.pdf",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Residence placement is separate from funding approval."
+  },
+  {
+    "id": "up-funding",
+    "title": "UP central funding announcement and directory",
+    "url": "https://www.up.ac.za/news/thrive-access-financial-support-you-need",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "up-fly",
+    "title": "UP Fly@UP official first-year award page",
+    "url": "https://www.up.ac.za/student-funding/article/2746337/flyup-assist-1st-year-awards",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "unavailable",
+    "limitations": "Current numeric tables could not be directly retrieved."
+  },
+  {
+    "id": "up-brochure",
+    "title": "UP 2027 brochure: funding tables labelled 2026",
+    "url": "https://drupalwebprod-files.up.ac.za/Public/2026-01/UP_FB%20Education%202027_Final.pdf",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Document title 2027 is not the award-value year; funding tables explicitly say 2026."
+  },
+  {
+    "id": "up-managed",
+    "title": "UP-managed bursaries/loans FAQ",
+    "url": "https://www.up.ac.za/media/shared/1/2020/May%202020/funding-a4-layout-dragged.zp189710.pdf",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Historical URL. Current eligibility/window requires confirmation."
+  },
+  {
+    "id": "up-finance",
+    "title": "UP InfoGuide 2026: sponsor letters",
+    "url": "https://www.up.ac.za/media/shared/565/2026/up_infoguide-2026_v5-c.zp275925.pdf",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Guidance describes signed sponsor letters, cost breakdown and lodging before registration; 2027 refresh needed."
+  },
+  {
+    "id": "up-sport",
+    "title": "UP sport information route",
+    "url": "https://www.up.ac.za/sport",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "discovery",
+    "limitations": "Sport-bursary lead only; no verified 2027 award/window captured."
+  },
+  {
+    "id": "uj-prospectus",
+    "title": "UJ undergraduate prospectus 2027: funding",
+    "url": "https://www.uj.ac.za/wp-content/uploads/2026/06/uj_undergrad_prospectus2027.pdf",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Merit rules must be separate from ordinary admission APS."
+  },
+  {
+    "id": "uj-internal",
+    "title": "UJ internal bursary office",
+    "url": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/merit-bursaries/",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Page says 2025 applications; not evidence that 2027 applications are open."
+  },
+  {
+    "id": "uj-hub",
+    "title": "UJ bursaries application hub",
+    "url": "https://webapps.uj.ac.za/FundBusariesHubWeb",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Visible closed records dated 2024, 2025 and 2026. Do not transplant deadlines into 2027."
+  },
+  {
+    "id": "uj-third",
+    "title": "UJ-administered external donor bursaries",
+    "url": "https://www.uj.ac.za/admission-aid/student-finance/bursaries/3rd-party-bursaries-controlled-by-uj/",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Annual deadline and 2025 advert on page; 2027 applicability not established."
+  },
+  {
+    "id": "uj-sportculture",
+    "title": "UJ financial information: culture and sport",
+    "url": "https://www.uj.ac.za/about/about/internationalisation/international-students-2/financial-information/",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Applicant-category restrictions require programme-level review."
+  },
+  {
+    "id": "wits-scholar",
+    "title": "Wits Council scholarships and bursaries",
+    "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/scholarships-and-bursaries/",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Includes a 2026 overall cap. 2027 money values must be reconfirmed."
+  },
+  {
+    "id": "wits-faso",
+    "title": "Wits financial aid: external sponsors, WRAF, transitional and donor support",
+    "url": "https://www.wits.ac.za/study-at-wits/financial-aid-and-scholarships-administration/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "wits-wraf",
+    "title": "Wits Registration Assistance Fund terms",
+    "url": "https://www.wits.ac.za/media/wits-university/study/fees-and-funding/documents/WRA%20Terms%20and%20conditions.pdf",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Linked current terms. Web summary and PDF differ at exactly R600,000 household income; formal terms say <=."
+  },
+  {
+    "id": "wits-sponsor",
+    "title": "Wits sponsor-letter upload guide",
+    "url": "https://www.wits.ac.za/media/wits-university/study/fees-and-funding/documents/ESL-process.pdf",
+    "policy_year": 2025,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Guide screenshots and aid-year instructions say 2025. Reconfirm current portal instructions."
+  },
+  {
+    "id": "nsfas-cycle",
+    "title": "NSFAS 2027 application-cycle notice",
+    "url": "https://www.nsfas.org.za/content/index.html",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "nsfas-faq",
+    "title": "NSFAS bursary and loan FAQ",
+    "url": "https://www.nsfas.org.za/content/faqs.html",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "FAQ language about postgraduate loans is inconsistent with its undergraduate-only statement; postgraduate lending is not inferred."
+  },
+  {
+    "id": "nsfas-book",
+    "title": "NSFAS 2027 FAQ booklet",
+    "url": "https://www.nsfas.org.za/content/downloads/NSFAS_2027_Applications_FAQ_Booklet_v2.pdf",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Policy prevails over FAQ summary; final award and accommodation amounts not established here."
+  },
+  {
+    "id": "nsfas-accom",
+    "title": "NSFAS accommodation accreditation notice",
+    "url": "https://www.nsfas.org.za/content/studentacom.html",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "No 2027 accommodation cap captured."
+  },
+  {
+    "id": "funza",
+    "title": "Funza Lushaka 2027 application windows",
+    "url": "https://www.funzalushaka.doe.gov.za/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "funza-faq",
+    "title": "Funza Lushaka FAQ: expenses and service obligation",
+    "url": "https://www.funzalushaka.doe.gov.za/Home/FAQ",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "isfap",
+    "title": "ISFAP official application portal",
+    "url": "https://applyonline.isfap.org.za/",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Exact current university-course menus, donor conditions and cycle dates not fully captured."
+  },
+  {
+    "id": "isfap-old",
+    "title": "ISFAP information leaflet",
+    "url": "https://www.isfap.org.za/wp-content/uploads/2023/06/ISFAP_Leaflet_FA4.pdf",
+    "policy_year": 2023,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Historical income/NBT rules are not presumed current for every donor."
+  },
+  {
+    "id": "isfap-nstf",
+    "title": "NSTF notice advertising ISFAP 2027",
+    "url": "https://nstf.org.za/2026/07/15/isfap-bursary-south-africa/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "secondary_notice",
+    "limitations": "31 October 2026 deadline is a notice from another organisation; provider-cycle confirmation outstanding."
+  },
+  {
+    "id": "mqa-new",
+    "title": "MQA employed and institution-mediated 2027 windows",
+    "url": "https://mqa.org.za/bursaries/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "mqa-renew",
+    "title": "MQA 2027 existing-bursar renewal call",
+    "url": "https://mqa.org.za/job/2027-continuing-bursary-applications-for-unemployed-and-employed-current-mqa-bursars-now-open/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "sasol-main",
+    "title": "Sasol 2027 mainstream engineering/science call",
+    "url": "https://www.sasol.com/index.php/media-centre/media-releases/sasol-bursaries-now-open-applications-invited-for-2027-engineering-and-science-studies",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "sasol-found",
+    "title": "Sasol Foundation 2027 call",
+    "url": "https://www.sasol.com/media-centre/media-releases/sasol-foundation-invites-applications-2027-bursaries",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "sasol-women",
+    "title": "Sasol Mining women in fenceline communities 2027",
+    "url": "https://www.sasol.com/media-centre/media-releases/sasol-mining-opens-applications-women-fenceline-communities-bursary-programme",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "csir",
+    "title": "CSIR 2027 bursary and CSIR-Sasol programmes",
+    "url": "https://www.csir.co.za/careers/students-graduates/bursaries",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Stale \"now open\" wording remains beside a September 2026 closing date."
+  },
+  {
+    "id": "brmo-index",
+    "title": "Assmang Black Rock 2027 bursary tracks",
+    "url": "https://assmang.ci.hr/?controller=Page&name=jobsearch",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Employer-branded ATS; field-specific records need full review. Not evidence of a Khumani scheme."
+  },
+  {
+    "id": "brmo-mech",
+    "title": "Assmang Black Rock mechanical track assmn_000920",
+    "url": "https://assmang.ci.hr/?controller=Listings&listingid=ae57e550-b243-4289-b897-286d4d13fde4&method=view",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "A 2027 advert retains a 2025 university-acceptance sentence. BEng equivalence not explicitly listed."
+  },
+  {
+    "id": "brmo-ind",
+    "title": "Assmang Black Rock industrial track assmn_000921",
+    "url": "https://assmang.ci.hr/?controller=Listings&listingid=f7439a90-8ded-439b-942e-7aa25831820e&method=view",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Same stale 2025 sentence and qualification-family ambiguity."
+  },
+  {
+    "id": "sioc",
+    "title": "SIOC-CDT administrator Dux 2027 application",
+    "url": "https://duxpd.co.za/sioc-cdt-online-bursary-application-form/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "lg-call",
+    "title": "LGSETA unemployed 2027 bursary advert",
+    "url": "https://lgseta.org.za/wp-content/uploads/2026/11/Bursary-Advert-2027-.pdf",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Direct download returned HTTP 503; indexed official document checked."
+  },
+  {
+    "id": "lg-quals",
+    "title": "LGSETA 2027 qualification names and SAQA IDs",
+    "url": "https://lgseta.org.za/wp-content/uploads/2026/11/Bursary-List-of-Qualifications-2027-for-unemployed-learners.pdf",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Full list not successfully downloaded/parsed. Do not mark all engineering courses eligible."
+  },
+  {
+    "id": "lg-eval",
+    "title": "LGSETA 2027 evaluation criteria",
+    "url": "https://lgseta.org.za/wp-content/uploads/2026/11/Bursary-Evaluation-Criteria_2027.pdf",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Nationality and age wording differs from the advert; affected applicants require confirmation."
+  },
+  {
+    "id": "lg-hub",
+    "title": "LGSETA live funding document hub",
+    "url": "https://lgseta.org.za/learners-dg-bursary-window/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "etdp-nwu",
+    "title": "NWU ETDP SETA application form 2027",
+    "url": "https://studies.nwu.ac.za/node/22933",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "dsac",
+    "title": "DSAC heritage-related bursaries 2027",
+    "url": "https://www.dsac.gov.za/call-applications-dsac-bursaries-heritage-related-studies-2027",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": ""
+  },
+  {
+    "id": "hci-main",
+    "title": "HCI bursary programme current page",
+    "url": "https://www.hcifoundation.co.za/bursaries/",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Main page still uses 2026 criteria; route changed to institutional invitations."
+  },
+  {
+    "id": "hci-old",
+    "title": "HCI alternate page with mixed-year 2027 information",
+    "url": "https://www.hcifoundation.co.za/bursaries-old/",
+    "policy_year": 2027,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Mixes 2024, 2026 and 2027 text; does not justify current money values."
+  },
+  {
+    "id": "absa",
+    "title": "Absa Study Loan",
+    "url": "https://www.absa.co.za/personal/loans/for-my-studies/explore/",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "fnb",
+    "title": "FNB Student Loan",
+    "url": "https://www.fnb.co.za/loans/student-loans.html",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "standard",
+    "title": "Standard Bank student loan",
+    "url": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/apply-for-a-new-student-loan",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "standard-nosurety",
+    "title": "Standard Bank student loan without surety",
+    "url": "https://www.standardbank.co.za/southafrica/personal/products-and-services/borrow-for-your-needs/student-loans/student-loans/student-loans-without-surety-application",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Participating universities and exact approved-course list still require acquisition."
+  },
+  {
+    "id": "nedbank",
+    "title": "Nedbank current student-loan application requirements",
+    "url": "https://group.nedbank.co.za/content/nedbank/za/en/personal/borrow/student-loans/ready-to-apply.html",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "nedbank-faq",
+    "title": "Nedbank student-loan FAQ",
+    "url": "https://www.mfc.co.za/content/nedbank/za/en/personal/borrow/student-loans/faq.html",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "Contains inconsistent private-accommodation statements. Obtain written product clarification before matching."
+  },
+  {
+    "id": "fundi",
+    "title": "Fundi education and accommodation finance",
+    "url": "https://loans.fundi.co.za/",
+    "policy_year": null,
+    "checked_on": "2026-12-04",
+    "access": "indexed_official",
+    "limitations": "JavaScript page offered little direct text. Product terms/quote require review."
+  },
+  {
+    "id": "labs-product",
+    "title": "UniApplyForMe Labs bursaries API product",
+    "url": "https://console.labs.org.za/products/bursaries",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "labs-docs",
+    "title": "UniApplyForMe Labs bursaries API documentation",
+    "url": "https://console.labs.org.za/docs/endpoints/bursaries",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": ""
+  },
+  {
+    "id": "labs-price",
+    "title": "UniApplyForMe Labs pricing",
+    "url": "https://console.labs.org.za/pricing",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Basic R99 lists bursaries; product page says Starter-or-higher R299. Entitlement needs confirmation."
+  },
+  {
+    "id": "labs-terms",
+    "title": "UniApplyForMe Labs API terms",
+    "url": "https://labs.org.za/legal/terms/",
+    "policy_year": 2026,
+    "checked_on": "2026-12-04",
+    "access": "direct",
+    "limitations": "Competitive-platform and bulk redistribution restrictions make the standard licence unsuitable for CourseCompass."
+  }
+]

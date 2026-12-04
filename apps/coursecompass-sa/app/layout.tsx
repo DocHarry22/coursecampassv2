@@ -4,6 +4,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { PublicUtilities } from "./components/public/PublicUtilities";
 import "./globals.css";
+import "./bursaries/funding.css";
 import "./admin/admin-portal.css";
 
 const fallbackOrigin = process.env.NEXT_PUBLIC_SITE_URL ?? "https://coursecompass.co.za";

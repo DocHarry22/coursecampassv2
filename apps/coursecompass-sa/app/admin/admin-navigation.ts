@@ -25,6 +25,7 @@ export const adminNavigation: AdminNavGroup[] = [
     { label: "Resources", href: "/admin/content/resources", icon: FileText, permission: "content.read" },
   ] },
   { label: "Opportunities", items: [
+    { label: "Funding source review", href: "/admin/funding", icon: SearchCheck, permission: "content.read" },
     { label: "Bursaries", href: "/admin/opportunities/bursaries", icon: GraduationCap, permission: "content.read" },
     { label: "Scholarships", href: "/admin/opportunities/scholarships", icon: Tags, permission: "content.read" },
     { label: "Internships", href: "/admin/opportunities/internships", icon: BriefcaseBusiness, permission: "content.read" },

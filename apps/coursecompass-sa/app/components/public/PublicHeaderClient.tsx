@@ -19,7 +19,7 @@ const navigation: NavGroup[] = [
   { label: "Explore", href: "/explore", items: [
     { href: "/courses", label: "Courses", description: "Browse degrees, diplomas and certificates" },
     { href: "/institutions", label: "Institutions", description: "Compare universities, colleges and TVETs" },
-    { href: "/scholarships", label: "Bursaries & Scholarships", description: "Explore study funding opportunities" },
+    { href: "/scholarships", label: "Funding & Bursaries", description: "Bursaries, scholarships, loans and residence support" },
     { href: "/careers", label: "Career Paths", description: "See qualifications, skills and workplaces" },
     { href: "/deadlines", label: "Application Deadlines", description: "Plan around verified closing dates" },
   ] },
