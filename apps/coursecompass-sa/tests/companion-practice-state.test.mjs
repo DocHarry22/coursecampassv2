@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {catalogueFixture} from './catalogue-fixture.mjs';
+test('practice retains personal details when moving between choice pages and permits manual corrections',()=>{const m=catalogueFixture().load('lib/applications/assisted/practice.ts');let s=m.mergePracticeAnswers({},[['givenNames','Manual Demo'],['surname','Keep this']]);s=m.mergePracticeAnswers(s,[['programmeCode','OTHER'],['campus','OTHER']]);assert.equal(s.givenNames,'Manual Demo');assert.equal(s.programmeCode,'OTHER');s=m.mergePracticeAnswers(s,[['surname','My correction']]);assert.equal(s.surname,'My correction');assert.equal(s.programmeCode,'OTHER');});
+test('practice answer summaries exclude files, credentials and unknown data',()=>{const m=catalogueFixture().load('lib/applications/assisted/practice.ts');assert.deepEqual(m.capturePracticeAnswers([['givenNames','Demo'],['password','secret'],['identityNumber','123'],['upload',{name:'private.pdf'}],['surname',new Blob(['x'])]]),{givenNames:'Demo'});});

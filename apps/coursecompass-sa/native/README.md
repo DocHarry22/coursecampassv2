@@ -6,7 +6,7 @@ The Android project is an offline AutofillService practice app restricted to its
 
 Use a full JDK (17 or later), Android SDK 35 and build tools 34.0.0. Set JAVA_HOME and ANDROID_HOME, then run `native/android/gradlew -p native/android assembleDebug lintDebug` from the repository root, or `./gradlew assembleDebug lintDebug` inside native/android. Its Gradle 8.9 distribution checksum is pinned. `python3 scripts/check-native-policy.py` compiles the independent Java policy and checks 20 assertions. No SDK, dependency cache, private keystore or local machine configuration belongs in Git.
 
-On 4 December 2026 the APK built successfully with Gradle 8.9 / Android plugin 8.7.3 / SDK 35 / Corretto JDK 21. Android lint passed; apksigner verified its v2 signature. The APK manifest has no requested permissions. The downloadable artifact is `public/companion/coursecompass-native-practice-0.2.0.apk`; metadata and SHA-256 are alongside it. It is debug-signed for practice and **has not been installed or tested on an emulator or phone**. Do not call it a production university autofill client.
+On 4 December 2026 the APK built successfully with Gradle 8.9 / Android plugin 8.7.3 / SDK 35 / Corretto JDK 21. Android lint passed; apksigner verified its v2 signature. The APK manifest has no requested permissions. The downloadable artifact is `public/companion/coursecompass-native-practice-0.3.0.apk`; metadata and SHA-256 are alongside it. It is debug-signed for practice and **has not been installed or tested on an emulator or phone**. Do not call it a production university autofill client.
 
 To try it, install on an authorised test device, open the app and explicitly select the practice service in Android's autofill settings. This changes the preferred autofill service. Review/approve the displayed fictional values, request a suggestion, check answers and finish the fictional process. Restore the preferred password manager afterwards.
 
@@ -15,3 +15,7 @@ To try it, install on an authorised test device, open the app and explicitly sel
 The desktop/Firefox extension is the integrated server-grant test client. Safari uses Apple's conversion command in `safari/convert-on-macos.sh`; Xcode, signing, packaging and iPhone/iPad validation are still required. No signed iOS app is included.
 
 Before native Chrome production support: validate browser signing identities, exact form context beyond Android's domain-only API, device-bound permission transport, per-page preview and one reviewed portal. Keep unknown shared domains and every current real institution manual. The native practice app is not that integration.
+
+## Version 0.3.0 framework checks
+
+`./gradlew testDebugUnitTest` runs eight Activity tests on SDK 28 and SDK 35 (16 passing cases). They cover consent gating, course/funding separation, final-review gating, first-party guidance, screen recreation with preserved manual answers and fresh consent, Back navigation, fictional completion/restart and absence of requested permissions. These are Robolectric Android-framework simulations, not physical-phone or full-emulator tests. They detected and now protect against the earlier screen-recreation answer-loss bug. The APK remains offline practice only.

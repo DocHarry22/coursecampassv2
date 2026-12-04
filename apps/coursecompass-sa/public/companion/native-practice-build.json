@@ -1,9 +1,9 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "package": "za.co.docheng.coursecompass",
-  "artifact": "coursecompass-native-practice-0.2.0.apk",
-  "sha256": "a0d0edb4ae7dd55fb11f08c3f1a4f309cbd0f44223107473436425ce97947a2c",
-  "bytes": 17712,
+  "artifact": "coursecompass-native-practice-0.3.0.apk",
+  "sha256": "273280832d4b627a9d994a3b43ae93f1952943cbf41de6fbaab8a35ea5d04d1e",
+  "bytes": 17924,
   "minSdk": 26,
   "targetSdk": 35,
   "signing": "Android debug certificate; practice testing only",
@@ -16,9 +16,19 @@
   "build": "assembleDebug passed",
   "lint": {
     "errors": 0,
-    "warnings": 1
+    "warnings": 0
   },
   "policyAssertionsPassed": 20,
   "deviceTested": false,
-  "browserIntegration": "not implemented; own fictional activity only"
+  "browserIntegration": "not implemented; own fictional activity only",
+  "androidFrameworkTests": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "sdkLevels": [
+      28,
+      35
+    ],
+    "runner": "Robolectric 4.18.1"
+  }
 }
