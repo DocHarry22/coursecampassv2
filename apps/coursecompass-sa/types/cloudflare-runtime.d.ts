@@ -41,5 +41,6 @@ declare module "cloudflare:workers" {
     COURSECOMPASS_ADMIN_SEED_DATA?: string;
     COURSECOMPASS_PROFILE_KEY?: string;
     FUNDING_SEARCH_API_KEY?: string;
+    FUNDING_SEARCH_STORE_RESULTS?: string;
   };
 }
