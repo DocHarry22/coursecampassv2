@@ -30,6 +30,12 @@ The first successful fetch establishes a comparison baseline; it does not re-ver
 
 Reviewers can edit/import a schema-validated funding JSON record, retain unresolved conditions, and save for review. Publishing requires the publish and verify permissions, a current checked date, limited publication level and a substantive review reason. Generic bursary editor/verification routes direct structured funding records to this workspace. Changes and publications use the existing audit/review records. Acknowledge source comparisons separately from reviewing affected award fields. Source acknowledgement does not refresh a programme's checked date.
 
+### Public web discovery
+
+Set `FUNDING_SEARCH_API_KEY` as a private Worker binding to enable Brave Search discovery. With only the key configured, the monitor verifies the connection and discards search results. Set `FUNDING_SEARCH_STORE_RESULTS=true` only after confirming the plan permits persistent storage of result URLs and titles. The funding monitor runs one rotating South African funding query per Johannesburg calendar day after a successful discovery pass. It searches recently indexed pages across providers and queues up to 20 results per pass. The freshness filter is a discovery signal, not an application date.
+
+Candidates are pending discoveries attributed to `web-search`. Review the official provider, access conditions and application window before adding a URL to the monitored source bundle. Search results never trigger direct fetches to new domains, award edits or notifications. The saved run exposes the discovery status and number queued. A missing binding or a search failure leaves the registered source checks and alerts operational.
+
 ## Unattended writer and schedule
 
 The Site declares the `mcp` capability and serves stateless JSON-RPC at `/mcp` with protocol 2026-07-28. `funding_monitor_overview` reads compact operational state. `funding_monitor_run` executes the bounded collector and persists opted-in, deduplicated in-app open/closing notifications. Both require global content administration identity; the writer additionally requires content-write or verify permission. Anonymous requests and learner/institution-scoped identities cannot run it. Site dispatch authenticates MCP callers; no credentials or user identity headers are embedded in source.
