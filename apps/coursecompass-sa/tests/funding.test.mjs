@@ -57,6 +57,10 @@ test('funding web discovery persists only pending candidates once per local day'
    { title: 'Private bursary', url: 'https://localhost/bursary' },
   ] } });
  };
+ const probe = await monitor.runFundingMonitor(fixture.db, fetcher, at);
+ assert.deepEqual(probe.discovery, { status: "connection_verified", queued: 0 });
+ assert.equal(fixture.sqlite.prepare("SELECT COUNT(*) AS n FROM funding_discoveries").get().n, 0);
+ fixture.setSetting("FUNDING_SEARCH_STORE_RESULTS", "true");
  const result = await monitor.runFundingMonitor(fixture.db, fetcher, at);
  assert.deepEqual(result.discovery, { status: 'completed', queued: 1 });
  assert.deepEqual(fixture.sqlite.prepare(
@@ -67,5 +71,5 @@ test('funding web discovery persists only pending candidates once per local day'
  assert.equal(result.notifications, 0);
  const second = await monitor.runFundingMonitor(fixture.db, fetcher, at);
  assert.equal(second.discovery.status, 'already_checked_today');
- assert.equal(requests, 1);
+ assert.equal(requests, 2);
 });
