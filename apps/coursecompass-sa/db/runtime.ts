@@ -316,7 +316,7 @@ export async function ensureDatabaseSchema(): Promise<void> {
   }
 }
 
-export function getRuntimeSetting(name: "COURSECOMPASS_ADMIN_EMAILS" | "COURSECOMPASS_EDITOR_EMAILS" | "COURSECOMPASS_ADMIN_SEED_DATA" | "COURSECOMPASS_PROFILE_KEY"): string {
+export function getRuntimeSetting(name: "COURSECOMPASS_ADMIN_EMAILS" | "COURSECOMPASS_EDITOR_EMAILS" | "COURSECOMPASS_ADMIN_SEED_DATA" | "COURSECOMPASS_PROFILE_KEY" | "FUNDING_SEARCH_API_KEY"): string {
   const value = env[name];
   return typeof value === "string" ? value : "";
 }
