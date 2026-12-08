@@ -24,11 +24,14 @@ async function discoverPublicFunding(
   const token = getRuntimeSetting("FUNDING_SEARCH_API_KEY");
   if (!token) return { status: "not_configured", queued: 0 };
 
+  const storeResults = getRuntimeSetting("FUNDING_SEARCH_STORE_RESULTS") === "true";
+  const mode = storeResults ? "queue" : "verify";
   const date = saDate(now);
   const prior = await database.prepare(
     "SELECT value_json FROM platform_settings WHERE key='funding:web-discovery'",
   ).first<{ value_json: string }>();
-  if (prior && parseJson<{ date?: string }>(prior.value_json, {}).date === date) {
+  const lastRun = parseJson<{ date?: string; mode?: string }>(prior?.value_json ?? "", {});
+  if (lastRun.date === date && lastRun.mode === mode) {
     return { status: "already_checked_today", queued: 0 };
   }
 
@@ -38,7 +41,7 @@ async function discoverPublicFunding(
     q: discoveryQueries[day % discoveryQueries.length],
     country: "ALL",
     freshness: "pm",
-    count: "20",
+    count: storeResults ? "20" : "1",
     text_decorations: "false",
   }).toString();
 
@@ -53,7 +56,8 @@ async function discoverPublicFunding(
     const payload = await response.json() as { web?: { results?: { url?: string; title?: string }[] } };
     const statements = [];
     const at = now.toISOString();
-    for (const candidate of (payload.web?.results ?? []).slice(0, 20)) {
+    const candidates = storeResults ? (payload.web?.results ?? []).slice(0, 20) : [];
+    for (const candidate of candidates) {
       if (typeof candidate.url !== "string" || typeof candidate.title !== "string") continue;
       const url = publicFundingCandidateUrl(candidate.url);
       const title = meaningfulText(candidate.title).slice(0, 240);
@@ -65,9 +69,9 @@ async function discoverPublicFunding(
     }
     statements.push(database.prepare(
       "INSERT INTO platform_settings(key,value_json,updated_by_email,updated_at) VALUES('funding:web-discovery',?,'funding-monitor',?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json,updated_at=excluded.updated_at",
-    ).bind(JSON.stringify({ date }), at));
+    ).bind(JSON.stringify({ date, mode }), at));
     const results = await database.batch(statements);
-    return { status: "completed", queued: results.slice(0, -1).reduce((sum, result) => sum + (result.meta.changes ?? 0), 0) };
+    return { status: storeResults ? "completed" : "connection_verified", queued: results.slice(0, -1).reduce((sum, result) => sum + (result.meta.changes ?? 0), 0) };
   } catch {
     return { status: "search_or_storage_error", queued: 0 };
   }
