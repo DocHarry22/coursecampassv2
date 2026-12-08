@@ -32,7 +32,7 @@ Reviewers can edit/import a schema-validated funding JSON record, retain unresol
 
 ### Public web discovery
 
-Set `FUNDING_SEARCH_API_KEY` as a private Worker binding to enable Brave Search discovery. Use a provider plan that permits retaining search result URLs and titles for review. The funding monitor runs one rotating South African funding query per Johannesburg calendar day after a successful discovery pass. It searches recently indexed pages across providers and queues up to 20 results per pass. The freshness filter is a discovery signal, not an application date.
+Set `FUNDING_SEARCH_API_KEY` as a private Worker binding to enable Brave Search discovery. With only the key configured, the monitor verifies the connection and discards search results. Set `FUNDING_SEARCH_STORE_RESULTS=true` only after confirming the plan permits persistent storage of result URLs and titles. The funding monitor runs one rotating South African funding query per Johannesburg calendar day after a successful discovery pass. It searches recently indexed pages across providers and queues up to 20 results per pass. The freshness filter is a discovery signal, not an application date.
 
 Candidates are pending discoveries attributed to `web-search`. Review the official provider, access conditions and application window before adding a URL to the monitored source bundle. Search results never trigger direct fetches to new domains, award edits or notifications. The saved run exposes the discovery status and number queued. A missing binding or a search failure leaves the registered source checks and alerts operational.
 
