@@ -45,6 +45,7 @@ async function discoverPublicFunding(
     text_decorations: "false",
   }).toString();
 
+  let stage = "request";
   try {
     const response = await fetcher(endpoint, {
       redirect: "error",
@@ -53,7 +54,9 @@ async function discoverPublicFunding(
     });
     if (!response.ok) return { status: "http_" + response.status, queued: 0 };
 
+    stage = "response";
     const payload = await response.json() as { web?: { results?: { url?: string; title?: string }[] } };
+    stage = "queue";
     const statements = [];
     const at = now.toISOString();
     const candidates = storeResults ? (payload.web?.results ?? []).slice(0, 20) : [];
@@ -72,8 +75,9 @@ async function discoverPublicFunding(
     ).bind(JSON.stringify({ date, mode }), at));
     const results = await database.batch(statements);
     return { status: storeResults ? "completed" : "connection_verified", queued: results.slice(0, -1).reduce((sum, result) => sum + (result.meta.changes ?? 0), 0) };
-  } catch {
-    return { status: "search_or_storage_error", queued: 0 };
+  } catch (error) {
+    const timedOut = error instanceof Error && /^(AbortError|TimeoutError)$/.test(error.name);
+    return { status: timedOut ? `search_${stage}_timeout` : `search_${stage}_error`, queued: 0 };
   }
 }
 
