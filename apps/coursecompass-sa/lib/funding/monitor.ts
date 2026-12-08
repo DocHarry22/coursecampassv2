@@ -1,5 +1,4 @@
-import { env } from "cloudflare:workers";
-import { getD1,parseJson } from "@/db/runtime";
+import { getD1,getRuntimeSetting,parseJson } from "@/db/runtime";
 import sources from "./sources.json";
 import { ensureFundingRelease,getFundingRecords } from "./server";
 import { filterFunding,saDate } from "./model";
@@ -22,8 +21,7 @@ async function discoverPublicFunding(
   fetcher: typeof fetch,
   now: Date,
 ) {
-  const settings = env as unknown as { FUNDING_SEARCH_API_KEY?: string };
-  const token = settings.FUNDING_SEARCH_API_KEY;
+  const token = getRuntimeSetting("FUNDING_SEARCH_API_KEY");
   if (!token) return { status: "not_configured", queued: 0 };
 
   const date = saDate(now);
@@ -38,7 +36,7 @@ async function discoverPublicFunding(
   const endpoint = new URL("https://api.search.brave.com/res/v1/web/search");
   endpoint.search = new URLSearchParams({
     q: discoveryQueries[day % discoveryQueries.length],
-    country: "za",
+    country: "ALL",
     freshness: "pm",
     count: "20",
     text_decorations: "false",
