@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">CourseCompass</string>
+    <string name="headline">Your next step starts here.</string>
+    <string name="introduction">Keep your study options, funding choices and application progress together.</string>
+    <string name="account_title">Your CourseCompass account</string>
+    <string name="account_detail">Use your existing account to access your saved profiles and study plan. Account features open securely in your browser.</string>
+    <string name="continue_chatgpt">Continue with ChatGPT</string>
+    <string name="open_dashboard">Open my dashboard</string>
+    <string name="browser_initial">Sign in and use your account in the browser.</string>
+    <string name="browser_opened">Continue signing in or viewing your account in the browser. You can reopen it here at any time.</string>
+    <string name="privacy_note">Your sign-in stays in your browser. This app does not receive your password or account details.</string>
+    <string name="sign_out">Sign out in browser</string>
+    <string name="browser_unavailable">We could not open a browser. Install or enable a browser, then try again.</string>
+    <string name="copy_link">Copy sign-in link</string>
+    <string name="link_copied">Sign-in link copied. Open it in your browser.</string>
+    <string name="choose_browser">Choose a browser</string>
+</resources>

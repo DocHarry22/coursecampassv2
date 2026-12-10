@@ -1,0 +1,63 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:layout_marginBottom="32dp"
+            android:text="@string/app_name" android:textSize="20sp" android:textStyle="bold"
+            android:textColor="@color/foreground" />
+        <TextView android:id="@+id/headline" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/headline" android:textSize="34sp" android:textStyle="bold"
+            android:textColor="@color/foreground" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:layout_marginBottom="28dp"
+            android:text="@string/introduction" android:textSize="17sp"
+            android:lineSpacingExtra="4dp" android:textColor="@color/secondary" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/card" android:padding="24dp" android:orientation="vertical">
+            <TextView android:id="@+id/account_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/account_title" android:textSize="23sp" android:textStyle="bold"
+                android:textColor="@color/foreground" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:layout_marginBottom="20dp"
+                android:text="@string/account_detail" android:textSize="16sp"
+                android:lineSpacingExtra="4dp" android:textColor="@color/secondary" />
+            <Button android:id="@+id/sign_in" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="56dp"
+                android:text="@string/continue_chatgpt" android:textAllCaps="false"
+                android:textSize="16sp" android:backgroundTint="@color/accent"
+                android:textColor="@color/on_accent" />
+            <Button android:id="@+id/dashboard" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="52dp"
+                android:layout_marginTop="8dp" android:text="@string/open_dashboard"
+                android:textAllCaps="false" android:textSize="16sp"
+                android:backgroundTint="@color/secondary_button" android:textColor="@color/foreground" />
+            <TextView android:id="@+id/browser_status" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:text="@string/browser_initial" android:textSize="14sp"
+                android:accessibilityLiveRegion="polite" android:textColor="@color/secondary" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/browser_error" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:orientation="vertical" android:padding="20dp" android:background="@drawable/card"
+            android:visibility="gone">
+            <TextView android:id="@+id/error_message" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/browser_unavailable"
+                android:textSize="16sp" android:textColor="@color/foreground"
+                android:accessibilityLiveRegion="polite" />
+            <Button android:id="@+id/copy_link" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="48dp"
+                android:text="@string/copy_link" android:textAllCaps="false"
+                android:backgroundTint="@color/secondary_button" android:textColor="@color/foreground" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="@string/privacy_note"
+            android:textSize="15sp" android:lineSpacingExtra="4dp" android:textColor="@color/secondary" />
+        <Button android:id="@+id/sign_out" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:minHeight="48dp"
+            android:text="@string/sign_out" android:textAllCaps="false"
+            android:textColor="@color/accent" />
+    </LinearLayout>
+</ScrollView>

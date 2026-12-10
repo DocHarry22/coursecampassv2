@@ -1,6 +1,8 @@
 # Native platform validation boundary
 
-The Android project is an offline AutofillService practice app restricted to its own fictional PracticeActivity. It has no network permission and cannot read a CourseCompass profile or fill a browser. Course and funding journeys have separate fields, consent before exposing fields to Android autofill, preservation of nonempty answers and manual final review. A browser link opens the real guided application workspace without sharing any profile.
+The Android `:app` module is an offline AutofillService practice app restricted to its own fictional PracticeActivity. It has no network permission and cannot read a CourseCompass profile or fill a browser. Course and funding journeys have separate fields, consent before exposing fields to Android autofill, preservation of nonempty answers and manual final review. A browser link opens the real guided application workspace without sharing any profile.
+
+The separate [`:login` module](android/login/README.md) opens the existing CourseCompass account flow in a system browser. It uses its own application ID and does not change the offline practice app, production authentication or student data. Personal account features stay in the browser; returning to the APK never establishes native identity.
 
 ## Build and verify
 
