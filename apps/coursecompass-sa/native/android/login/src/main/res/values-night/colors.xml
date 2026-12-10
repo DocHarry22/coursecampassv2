@@ -1,0 +1,9 @@
+<resources>
+    <color name="background">#071F2B</color>
+    <color name="surface">#123241</color>
+    <color name="foreground">#F5FBFC</color>
+    <color name="secondary">#B7CDD5</color>
+    <color name="accent">#5CE0BD</color>
+    <color name="on_accent">#0B2739</color>
+    <color name="secondary_button">#264757</color>
+</resources>

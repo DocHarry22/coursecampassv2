@@ -1,0 +1,36 @@
+name: CourseCompass Android checks
+on:
+  push:
+    paths: ['apps/coursecompass-sa/native/android/**', 'apps/coursecompass-sa/scripts/check-native-policy.py', '.github/workflows/coursecompass-android.yml']
+  pull_request:
+    paths: ['apps/coursecompass-sa/native/android/**', 'apps/coursecompass-sa/scripts/check-native-policy.py', '.github/workflows/coursecompass-android.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/coursecompass-sa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned Android SDK packages
+        run: "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;34.0.0'"
+      - name: Verify existing offline practice policy
+        run: python3 scripts/check-native-policy.py
+      - name: Test both Android apps and build browser login
+        run: native/android/gradlew -p native/android :app:testDebugUnitTest :login:testDebugUnitTest :login:assembleDebug :login:lintDebug --console=plain --max-workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coursecompass-android-browser-login
+          path: |
+            apps/coursecompass-sa/native/android/login/build/outputs/apk/debug/*.apk
+            apps/coursecompass-sa/native/android/login/build/reports/
+            apps/coursecompass-sa/native/android/login/build/test-results/
+            apps/coursecompass-sa/native/android/app/build/test-results/
+          if-no-files-found: warn

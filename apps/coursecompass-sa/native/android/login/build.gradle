@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'za.co.docheng.coursecompass.login'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'za.co.docheng.coursecompass.login'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                maxHeapSize = '768m'
+                ['https.proxyHost', 'https.proxyPort', 'http.proxyHost', 'http.proxyPort',
+                 'javax.net.ssl.trustStore'].each { key ->
+                    if (System.getProperty(key)) systemProperty key, System.getProperty(key)
+                }
+                systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+            }
+        }
+    }
+}
+
+dependencies {
+    // 1.8 is compatible with the existing compileSdk 35 / AGP 8.7 toolchain.
+    // Browser 1.9+ requires compileSdk 36 and AGP 8.9.1; upgrade separately.
+    //noinspection GradleDependency
+    implementation 'androidx.browser:browser:1.8.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+}

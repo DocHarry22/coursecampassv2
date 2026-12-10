@@ -1,0 +1,37 @@
+{
+  "applicationId": "za.co.docheng.coursecompass.login",
+  "versionName": "0.1.0",
+  "minSdk": 26,
+  "targetSdk": 35,
+  "artifact": "CourseCompass-Android-Browser-Login-0.1.0.apk",
+  "artifactOrigin": "Local verified testing build; CI rebuilds may differ",
+  "bytes": 1213569,
+  "sha256": "7cf95eff1514998c9d6260b0d74cafcb3c7988c3b9eae3f53d36e2cd909b8c58",
+  "signing": "Android debug certificate; testing only; v2 verification passed",
+  "mode": "Sites system-browser fallback; no native user session",
+  "frameworkTests": {
+    "login": 33,
+    "practice": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "sdkLevels": [
+      26,
+      28,
+      35
+    ],
+    "sdk26": "one minimum-version smoke test"
+  },
+  "offlinePolicyAssertions": 20,
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "versionPin": "Only the Browser 1.8.0 newer-version suggestion is intentionally suppressed; newer Browser needs SDK 36 and AGP 8.9.1"
+  },
+  "requestedPermissions": [],
+  "liveBrowserLogin": "Brave: exact sign-in route to /login, existing-account selection, signed-in confirmation passed",
+  "physicalDeviceTested": false,
+  "fullEmulatorTested": false,
+  "samsungInternetTested": false,
+  "productionAuthChanged": false
+}
