@@ -1,0 +1,198 @@
+{
+  "course_catalogue": [
+    "free",
+    "available"
+  ],
+  "institution_directory": [
+    "free",
+    "available"
+  ],
+  "career_explorer": [
+    "free",
+    "available"
+  ],
+  "career_interest_match": [
+    "free",
+    "available"
+  ],
+  "learner_guides": [
+    "free",
+    "available"
+  ],
+  "aps_calculator": [
+    "free",
+    "available"
+  ],
+  "individual_course_fit": [
+    "free",
+    "available"
+  ],
+  "indicative_course_matches": [
+    "free",
+    "available"
+  ],
+  "academic_profile": [
+    "free",
+    "available"
+  ],
+  "funding_directory": [
+    "free",
+    "available"
+  ],
+  "individual_funding_fit": [
+    "free",
+    "available"
+  ],
+  "published_fee_estimates": [
+    "free",
+    "available"
+  ],
+  "funding_gap_estimate": [
+    "free",
+    "available"
+  ],
+  "official_deadlines": [
+    "free",
+    "available"
+  ],
+  "official_apply": [
+    "free",
+    "available"
+  ],
+  "saved_choices": [
+    "free",
+    "available"
+  ],
+  "private_application_profile": [
+    "free",
+    "available"
+  ],
+  "guided_application": [
+    "free",
+    "available"
+  ],
+  "manual_application_tracker": [
+    "free",
+    "available"
+  ],
+  "funding_watch": [
+    "free",
+    "available"
+  ],
+  "practice_application": [
+    "free",
+    "available"
+  ],
+  "account_data_controls": [
+    "free",
+    "available"
+  ],
+  "source_corrections": [
+    "free",
+    "available"
+  ],
+  "course_comparison": [
+    "plus",
+    "available"
+  ],
+  "subject_scenarios": [
+    "plus",
+    "available"
+  ],
+  "pathway_alternatives": [
+    "plus",
+    "available"
+  ],
+  "intake_comparison": [
+    "plus",
+    "available"
+  ],
+  "funding_comparison": [
+    "plus",
+    "available"
+  ],
+  "total_cost_comparison": [
+    "plus",
+    "available"
+  ],
+  "residence_comparison": [
+    "plus",
+    "available"
+  ],
+  "planning_scenarios": [
+    "plus",
+    "available"
+  ],
+  "shortlist_change_monitor": [
+    "pro",
+    "preview"
+  ],
+  "personalised_reminders": [
+    "pro",
+    "preview"
+  ],
+  "saved_search_updates": [
+    "pro",
+    "preview"
+  ],
+  "change_digest": [
+    "pro",
+    "preview"
+  ],
+  "personal_deadline_calendar": [
+    "pro",
+    "available"
+  ],
+  "provider_document_checklists": [
+    "pro",
+    "available"
+  ],
+  "application_timeline": [
+    "pro",
+    "available"
+  ],
+  "calendar_export": [
+    "pro",
+    "available"
+  ],
+  "portal_assisted_fill": [
+    "ultra",
+    "planned"
+  ],
+  "reusable_preparation_packs": [
+    "ultra",
+    "preview"
+  ],
+  "editable_pdf_drafts": [
+    "ultra",
+    "preview"
+  ],
+  "paired_application_companion": [
+    "ultra",
+    "preview"
+  ],
+  "comparison_pack": [
+    "ultra",
+    "preview"
+  ],
+  "shared_study_plan": [
+    "ultra",
+    "preview"
+  ],
+  "application_readiness_check": [
+    "ultra",
+    "preview"
+  ],
+  "mobile_application_companion": [
+    "ultra",
+    "preview"
+  ],
+  "resource_library": [
+    "free",
+    "available"
+  ],
+  "study_pack": [
+    "free",
+    "available"
+  ]
+}

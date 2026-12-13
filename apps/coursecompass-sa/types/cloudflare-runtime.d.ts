@@ -36,9 +36,19 @@ interface D1Result<T = Record<string, unknown>> {
 declare module "cloudflare:workers" {
   export const env: {
     DB?: D1Database;
+    RESOURCE_PDF_ENABLED?: string;
+    BUCKET?: {
+      put(key: string, data: Uint8Array): Promise<unknown>;
+      get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null>;
+      delete(key: string): Promise<void>;
+    };
     COURSECOMPASS_ADMIN_EMAILS?: string;
     COURSECOMPASS_EDITOR_EMAILS?: string;
     COURSECOMPASS_ADMIN_SEED_DATA?: string;
     COURSECOMPASS_PROFILE_KEY?: string;
+    FUNDING_SEARCH_API_KEY?: string;
+    FUNDING_SEARCH_STORE_RESULTS?: string;
+    RESOURCE_CONTRIBUTION_DAILY_POINTS_CAP?: string;
+    RESOURCE_CONTRIBUTIONS_ENABLED?: string;
   };
 }

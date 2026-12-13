@@ -50,6 +50,13 @@ const schemaStatements = [
     UNIQUE (user_email, item_type, item_id)
   )`,
   `CREATE INDEX IF NOT EXISTS favourites_user_idx ON favourites(user_email)`,
+  `CREATE TABLE IF NOT EXISTS resource_bookmarks (
+    owner_id TEXT NOT NULL,
+    resource_id TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (owner_id, resource_id),
+    FOREIGN KEY (owner_id) REFERENCES user_accounts(id) ON DELETE CASCADE
+  )`,
   `CREATE TABLE IF NOT EXISTS application_records (
     id TEXT PRIMARY KEY NOT NULL,
     user_email TEXT NOT NULL,
@@ -285,6 +292,37 @@ const schemaStatements = [
     updated_by_email TEXT NOT NULL,
     updated_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS feature_grants (
+	id text PRIMARY KEY NOT NULL,
+	owner_id text NOT NULL,
+	feature text,
+	plan text,
+	source text NOT NULL,
+	expires_at text,
+	revoked_at text,
+	FOREIGN KEY (owner_id) REFERENCES user_accounts(id) ON UPDATE no action ON DELETE cascade
+)`,
+  `CREATE INDEX IF NOT EXISTS benefit_owner ON feature_grants (owner_id)`,
+  `CREATE TABLE IF NOT EXISTS plan_previews (
+	digest text PRIMARY KEY NOT NULL,
+	owner_id text NOT NULL,
+	mode text NOT NULL,
+	expires_at text NOT NULL,
+	FOREIGN KEY (owner_id) REFERENCES user_accounts(id) ON UPDATE no action ON DELETE cascade
+)`,
+  `CREATE TABLE IF NOT EXISTS subscription_events (
+	sequence integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	event_id text NOT NULL,
+	owner_id text NOT NULL,
+	plan text NOT NULL,
+	status text NOT NULL,
+	expires_at text,
+	created_at text NOT NULL,
+	revision text NOT NULL,
+	FOREIGN KEY (owner_id) REFERENCES user_accounts(id) ON UPDATE no action ON DELETE cascade
+)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS subscription_events_event_id_unique ON subscription_events (event_id)`,
+  `CREATE INDEX IF NOT EXISTS subscription_owner ON subscription_events (owner_id,sequence)`,
 ] as const;
 
 let schemaReady: Promise<void> | null = null;
@@ -316,7 +354,7 @@ export async function ensureDatabaseSchema(): Promise<void> {
   }
 }
 
-export function getRuntimeSetting(name: "COURSECOMPASS_ADMIN_EMAILS" | "COURSECOMPASS_EDITOR_EMAILS" | "COURSECOMPASS_ADMIN_SEED_DATA" | "COURSECOMPASS_PROFILE_KEY"): string {
+export function getRuntimeSetting(name: "COURSECOMPASS_ADMIN_EMAILS" | "COURSECOMPASS_EDITOR_EMAILS" | "COURSECOMPASS_ADMIN_SEED_DATA" | "COURSECOMPASS_PROFILE_KEY" | "FUNDING_SEARCH_API_KEY" | "FUNDING_SEARCH_STORE_RESULTS" | "RESOURCE_CONTRIBUTION_DAILY_POINTS_CAP" | "RESOURCE_CONTRIBUTIONS_ENABLED"): string {
   const value = env[name];
   return typeof value === "string" ? value : "";
 }

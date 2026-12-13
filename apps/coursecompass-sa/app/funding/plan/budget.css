@@ -1,0 +1,48 @@
+.budget{--ink:#112e54;--muted:#455e79;--blue:#1255ad;--line:#d8e3f0;color:var(--ink);max-width:1060px;width:calc(100% - 2rem);margin:clamp(18px,4vw,54px) auto;line-height:1.55;overflow-wrap:anywhere}
+.budget *{box-sizing:border-box;min-width:0}
+.budget h1,.budget h2,.budget h3,.budget p{color:inherit;margin:0;line-height:1.35;letter-spacing:normal}
+.budget h1{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em;margin:.5rem 0}
+.budget h2{font-size:1.45rem;scroll-margin-top:108px}
+.budget h3{font-size:1.2rem;margin-bottom:12px}
+.budget p{font-size:1rem;line-height:1.55;color:var(--muted);margin:.4rem 0}
+.budget a{color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.budget :is(a,button,input,select,summary,h2):focus-visible{outline:3px solid #0963cd;outline-offset:3px}
+.budget :is(button,select,input:not([type=checkbox])){min-height:44px;max-width:100%;background:white;color:var(--ink);border:1px solid #95acc8;border-radius:10px;font:inherit;padding:.5rem .72rem}
+.budget label{display:grid;align-content:start;gap:5px;font-weight:650;font-size:.93rem}
+.budget select,.budget input:not([type=checkbox]){width:100%;font-size:1rem;font-weight:450}
+.budget button,.budget summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:.94rem}
+.budget button[aria-pressed=true]{background:#124c99;border-color:#124c99;color:white}
+.budget button:hover:not([aria-pressed=true]){background:#edf5ff}
+.budget summary{padding:10px 0}
+.budget .bd-top,.budget nav,.bd-row,.bd-end,.bd-controls{display:flex;align-items:center;gap:8px 14px;justify-content:space-between;flex-wrap:wrap}
+.bd-top{font-size:.92rem;color:var(--muted);font-weight:650}
+.budget nav{justify-content:start;gap:8px;margin:18px 0}
+.bd-controls{margin:12px 0}
+.bd-controls label{display:flex;align-items:center;gap:12px}
+.bd-controls label select{width:auto}
+.bd-results,.bd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0;scroll-margin-top:100px}
+.bd-result,.bd-panel{border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2vw,26px);background:white;box-shadow:0 4px 16px #163a6810}
+.bd-result:only-child{grid-column:1/-1}
+.bd-result[data-active=true]{border-color:#437fd2;background:linear-gradient(145deg,#edf5ff,#fbfdff)}
+.bd-result small,.bd-amount small{display:block;font-size:.875rem;color:var(--muted);font-weight:550}
+.bd-result [aria-live]{margin-top:12px}
+.bd-gap{display:block;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#075949}
+.bd-result[data-complete=false] .bd-gap{color:var(--ink)}
+.budget .bd-warn{background:#fff3d9;color:#744300;padding:.7rem;border-radius:10px;font-size:.92rem}
+.bd-help{margin:0 0 20px}
+.bd-panel section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.bd-source,.budget .bd-delta{margin:14px 0;padding:14px;background:#ebf6f6;border-radius:12px;color:#144e4e}
+.bd-source p,.bd-result p{font-size:.915rem}
+.bd-charge,.bd-panel fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}
+.bd-panel fieldset{margin:18px 0}
+.bd-panel legend{font-weight:700;padding:0 6px}
+.bd-amount{display:flex;flex-wrap:wrap;align-items:start;gap:10px}
+.bd-amount label{flex:1 1 110px}
+.bd-amount label:first-child{flex:1.5 1 125px}
+.bd-amount label:nth-child(3){flex:1 1 76px}
+.bd-amount small{flex:1 0 100%}
+.budget .bd-check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:550}
+.bd-check input{flex-shrink:0;width:19px;height:19px;accent-color:var(--blue)}
+.bd-end{margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:740px){.bd-results,.bd-fields{grid-template-columns:minmax(0,1fr);gap:12px}.budget .bd-controls button{width:100%}.budget nav{display:grid;grid-template-columns:1fr 1fr}.budget nav a{grid-column:1/-1}.budget nav button{padding:.45rem}.bd-panel fieldset{padding:10px}.bd-amount label{flex-basis:100px}}
+@media(prefers-reduced-motion:reduce){.budget *{animation:none!important;transition:none!important;scroll-behavior:auto!important}html:has(.budget){scroll-behavior:auto!important}}

@@ -1,4 +1,8 @@
 "use client";
+import {LaunchLinks} from "@/app/funding/plan/LaunchLinks";
+import type {View as BudgetView} from "@/lib/funding/budget";
+import {AddChoice,TrayLinks} from "@/app/compare/Tray";
+import {learnerStorage} from "@/lib/access/storage";
 import { GuidedApplications } from "@/app/components/applications/GuidedApplications";
 
 import Link from "next/link";
@@ -6,52 +10,46 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-  Award, Bell, BookOpen, BriefcaseBusiness, Building2, CalendarDays, Check,
+  Award, Bell, BookOpen, ClipboardList, BriefcaseBusiness, Building2, CalendarDays, Check,
   ChevronDown, ChevronLeft, ChevronRight, CircleDollarSign, Compass, FileText,
   Globe2, GraduationCap, HeartHandshake, LayoutDashboard, MapPin, Menu,
   Moon, PanelLeftClose, Search,
   Settings, Sparkles, Sun, Target, UserRound, UsersRound, X, Zap,
 } from "lucide-react";
-import { programmes as legacyProgrammes, institutions } from "@/lib/coursecompass";
+import { programmes as legacyProgrammes, institutions, type SubjectMark } from "@/lib/coursecompass";
+import { summarizeRecordedMarks } from "@/lib/dashboard/recorded-marks";
 import { Badge, Button, Card, Input, Tooltip } from "@/app/components/ui/dashboard-primitives";
 import { DashboardSwitcher } from "@/app/components/DashboardSwitcher";
 
-type View = "overview" | "profiles" | "saved" | "applications" | "opportunities" | "calendar" | "account";
+type View = "overview" | "profiles" | "saved" | "applications" | "opportunities" | "account";
 interface FavouriteRecord { id: string; itemType: "programme" | "career"; itemId: string; createdAt: string }
 interface ApplicationRecord { id: string; institutionId: string; programmeId: string; status: string; updatedAt: string }
-interface ProfileRecord { id: string; label: string; grade: string; examStage: string; subjects: Array<{ mark: number }>; updatedAt: string }
+interface ProfileRecord { id: string; label: string; grade: string; examStage: string; subjects: SubjectMark[]; updatedAt: string }
+interface CatalogueChoice { id: string; name: string; institutionId: string; institutionName: string; qualificationType: string; province: string; slug: string }
 interface DashboardData {
-  catalogue?: { id: string; name: string; institutionId: string; slug: string }[]; user: { displayName: string; email: string; role: string; createdAt: string }; profiles: ProfileRecord[]; favourites: FavouriteRecord[]; applications: ApplicationRecord[] }
+  catalogue?: CatalogueChoice[];
+  counts?: { profiles: number; favourites: number; applications: number; resourceBookmarks: number } | null;
+  user: { displayName: string; email: string; role: string; createdAt: string };
+  profiles: ProfileRecord[];
+  favourites: FavouriteRecord[];
+  applications: ApplicationRecord[];
+}
 interface ApiEnvelope<T> { ok: boolean; data?: T; error?: { message?: string } }
 
-const courseRows = [
-  { title: "BSc Computer Science", school: "University of Cape Town", tag: "Popular", type: "Degree", score: "Explore", icon: "CS", tone: "blue", href: "/search?q=BSc+Computer+Science" },
-  { title: "BEng Electrical Engineering", school: "University of Pretoria", tag: "Engineering", type: "Degree", score: "Explore", icon: "EE", tone: "purple", href: "/search?q=Electrical+Engineering" },
-  { title: "Diploma in ICT", school: "Cape Peninsula University of Technology", tag: "Diploma", type: "Diploma", score: "Explore", icon: "IT", tone: "green", href: "/search?q=Diploma+ICT" },
-  { title: "NC(V) Engineering Studies", school: "Public TVET colleges", tag: "TVET route", type: "TVET", score: "Explore", icon: "TV", tone: "orange", href: "/programmes" },
-];
+const qualificationLabel = (type: string) => type === "bachelors-degree" ? "Bachelor’s degree" : type.replaceAll("-", " ");
 
 // No sample funding windows, events or tasks are attached to a real account.
 const opportunityRows: Array<{ title: string; org: string; value: string; deadline: string; kind: string; icon: LucideIcon; href: string }> = [];
-const tasks: Array<{ id: number; title: string; due: string; priority: "High" | "Medium" | "Low" }> = [];
-const events: Array<{ date: string; month: string; day: string; title: string; meta: string }> = [];
-
-const calendarDownload = `data:text/calendar;charset=utf-8,${encodeURIComponent([
-  "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CourseCompass SA//Student plan//EN", "CALSCALE:GREGORIAN",
-  ...events.flatMap((event) => ["BEGIN:VEVENT", `UID:${event.date}-${event.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}@coursecompass.co.za`, `DTSTART;VALUE=DATE:${event.date.replaceAll("-", "")}`, `SUMMARY:${event.title}`, `DESCRIPTION:${event.meta}`, "END:VEVENT"]),
-  "END:VCALENDAR",
-].join("\r\n"))}`;
-
-function localDateKey(date: Date) {
-  const pad = (value: number) => String(value).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
 const navGroups: Array<{ label: string; items: Array<{ label: string; icon: LucideIcon; view?: View; href?: string }> }> = [
   { label: "Discover", items: [
     { label: "Search", icon: Search, href: "/search" },
     { label: "Courses", icon: GraduationCap, href: "/courses" },
     { label: "Saved courses", icon: GraduationCap, view: "saved" },
+    { label: "All tools", icon: BookOpen, href: "/product" },
+    { label: "My plan & features", icon: BookOpen, href: "/account/plan" },
+    { label: "Build a study pack", icon: BookOpen, href: "/resources/study-pack" },
+    { label: "Saved resources", icon: BookOpen, href: "/resources/saved" },
+    { label: "My contributions", icon: BookOpen, href: "/resources/contributions" },
     { label: "Institutions", icon: Building2, href: "/institutions" },
     { label: "Compare APS", icon: Target, href: "/aps-calculator" },
   ] },
@@ -62,7 +60,11 @@ const navGroups: Array<{ label: string; items: Array<{ label: string; icon: Luci
     { label: "Funding gap", icon: CircleDollarSign, href: "/funding/plan" },
     { label: "Applications", icon: FileText, view: "applications" },
     { label: "Opportunities", icon: BriefcaseBusiness, view: "opportunities" },
-    { label: "Calendar", icon: CalendarDays, view: "calendar" },
+    { label: "Application practice and devices", icon: BookOpen, href: "/product?q=assistance" },
+    { label: "Review a plan together", icon: BookOpen, href: "/product?q=sharing" },
+    { label: "Application tools", icon: ClipboardList, href: "/product?goal=apply&q=applications" },
+    { label: "Manage alerts", icon: Bell, href: "/alerts" },
+    { label: "Calendar", icon: CalendarDays, href: "/calendar" },
   ] },
   { label: "Connect", items: [
     { label: "Career guidance", icon: HeartHandshake, href: "/career-matcher" },
@@ -90,7 +92,7 @@ function EmptyState({ text }: { text: string }) {
   return <div className="cc-empty"><Search size={25} /><strong>No results found</strong><span>{text}</span></div>;
 }
 
-export function DashboardClient({ signedInUser }: { signedInUser: { displayName: string; email: string; role: string; adminRole?: string | null } }) {
+export function DashboardClient({ signedInUser,revision,planSummary,views,scenarioTools }: { views:BudgetView[];scenarioTools:{id:string;title:string;href:string;accessLabel:string}[];revision:string;planSummary:string;signedInUser: { displayName: string; email: string; role: string; adminRole?: string | null } }) {
   const router = useRouter();
   const [view, setView] = useState<View>("overview");
   const [data, setData] = useState<DashboardData | null>(null);
@@ -105,22 +107,37 @@ export function DashboardClient({ signedInUser }: { signedInUser: { displayName:
   const [query, setQuery] = useState("");
   const [courseType, setCourseType] = useState("All");
   const [opportunityType, setOpportunityType] = useState("All");
-  const [checkedTasks, setCheckedTasks] = useState<number[]>([]);
-  const [selectedProvince, setSelectedProvince] = useState("Gauteng");
   const [newFavourite, setNewFavourite] = useState("");
   const [newApplication, setNewApplication] = useState("");
 
   const loadDashboard = useCallback(async () => {
-    try { const result = await apiRequest<DashboardData>("/api/v1/me"); setData(result); setNewFavourite((id) => id || result.catalogue?.[0]?.id || ""); setNewApplication((id) => id || result.catalogue?.[0]?.id || ""); setError(""); }
-    catch (requestError) { setError(requestError instanceof Error ? requestError.message : "Your private records could not be loaded."); }
-    finally { setLoading(false); }
+    const signal = AbortSignal.timeout(12000);
+    setLoading(true);
+    setError("");
+    try {
+      const result = await apiRequest<DashboardData>("/api/v1/me", { signal });
+      setData(result);
+      const firstCourse = result.catalogue?.[0]?.id ?? "";
+      setNewFavourite((id) => id || firstCourse);
+      setNewApplication((id) => id || firstCourse);
+    } catch (requestError) {
+      setError(signal.aborted
+        ? "Loading your dashboard took too long. Please try again."
+        : requestError instanceof Error && !(requestError instanceof SyntaxError)
+          ? requestError.message
+          : "Your private records could not be loaded.");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
       void loadDashboard();
-      setDark(window.localStorage.getItem("cc-theme") === "dark");
-      const savedLanguage = window.localStorage.getItem("cc-language");
+      const view = new URLSearchParams(location.search).get("view");
+      if(view==="saved"||view==="applications"||view==="account"||view==="profiles") setView(view);
+      setDark(learnerStorage().getItem("cc-theme") === "dark");
+      const savedLanguage = learnerStorage().getItem("cc-language");
       if (savedLanguage && ["en", "zu", "af", "st"].includes(savedLanguage)) {
         setLanguage(savedLanguage);
         document.documentElement.lang = savedLanguage;
@@ -130,18 +147,20 @@ export function DashboardClient({ signedInUser }: { signedInUser: { displayName:
   }, [loadDashboard]);
   useEffect(() => { if (!toast) return; const timer = window.setTimeout(() => setToast(""), 2600); return () => window.clearTimeout(timer); }, [toast]);
 
-  const filteredCourses = useMemo(() => (data?.catalogue ?? []).map((item) => ({ title: item.name, school: "North-West University", tag: "Source checked", type: "Degree", score: "Compare", icon: "NWU", tone: "blue", href: `/courses/${item.id}` })).filter((row) => (courseType === "All" || row.type === courseType) && `${row.title} ${row.school}`.toLowerCase().includes(query.toLowerCase())), [courseType, query, data?.catalogue]);
+  const filteredCourses = useMemo(() => (data?.catalogue ?? []).filter((item) =>
+    (courseType === "All" || item.qualificationType === courseType)
+    && `${item.name} ${item.institutionName}`.toLowerCase().includes(query.trim().toLowerCase()),
+  ), [courseType, query, data?.catalogue]);
   const filteredOpportunities = useMemo(() => opportunityRows.filter((row) => (opportunityType === "All" || row.kind === opportunityType) && `${row.title} ${row.org}`.toLowerCase().includes(query.toLowerCase())), [opportunityType, query]);
   const firstName = signedInUser.displayName.split(" ")[0] || "Student";
 
   function navigate(next: View) { setView(next); setMobileOpen(false); setQuery(""); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function toggleTheme() { setDark((current) => { window.localStorage.setItem("cc-theme", current ? "light" : "dark"); return !current; }); }
+  function toggleTheme() { setDark((current) => { learnerStorage().setItem("cc-theme", current ? "light" : "dark"); return !current; }); }
   function changeLanguage(nextLanguage: string) {
     setLanguage(nextLanguage);
-    window.localStorage.setItem("cc-language", nextLanguage);
+    learnerStorage().setItem("cc-language", nextLanguage);
     document.documentElement.lang = nextLanguage;
   }
-  function toggleTask(id: number) { setCheckedTasks((current) => current.includes(id) ? current.filter((task) => task !== id) : [...current, id]); }
 
   async function addFavourite() {
     try { await apiRequest("/api/v1/me/favourites", { method: "POST", body: JSON.stringify({ itemType: "programme", itemId: newFavourite }) }); setToast("Programme saved to your shortlist"); await loadDashboard(); }
@@ -164,9 +183,12 @@ export function DashboardClient({ signedInUser }: { signedInUser: { displayName:
           <summary><span>{group.label}</span><ChevronDown size={15} /></summary>
           <div>{group.items.map((item) => item.href ? <Link className="cc-nav-item" href={item.href} key={item.label} title={item.label}><item.icon size={18} /><span>{item.label}</span></Link> : <button className={`cc-nav-item ${item.view === view ? "is-active" : ""}`} key={item.label} onClick={() => navigate(item.view!)} title={item.label}><item.icon size={18} /><span>{item.label}</span></button>)}</div>
         </details>)}
+        <details className="cc-nav-group" open><summary><span>Study scenarios</span><ChevronDown size={15}/></summary>
+          <div>{scenarioTools.map(item=><a className="cc-nav-item" key={item.id} href={item.href} data-scenario-tool={item.id}><Target size={18}/><span>{item.title}<small style={{display:"block"}}>{item.accessLabel}</small></span></a>)}</div>
+        </details>
         <details className="cc-nav-group" open><summary><span>More</span><ChevronDown size={15} /></summary><div><button className={`cc-nav-item ${view === "account" ? "is-active" : ""}`} onClick={() => navigate("account")}><Settings size={18} /><span>Settings</span></button></div></details>
       </nav>
-      <div className="cc-sidebar-bottom"><div className="cc-upgrade"><Sparkles size={20} /><strong>Unlock your next step</strong><span>Explore verified matches and smarter planning tools.</span><Link href="/career-matcher">Start a new match</Link></div><button className="cc-collapse" onClick={() => setSidebarCollapsed((value) => !value)}><PanelLeftClose size={18} /><span>Collapse menu</span></button></div>
+      <div className="cc-sidebar-bottom"><div className="cc-upgrade" data-policy={revision}><Sparkles size={20} /><strong>My plan</strong><span>{planSummary}</span><a href="/account/plan">View my features</a><a href="/product?goal=apply&status=preview">Application tools</a></div><button className="cc-collapse" onClick={() => setSidebarCollapsed((value) => !value)}><PanelLeftClose size={18} /><span>Collapse menu</span></button></div>
     </aside>
 
     <div className="cc-main-shell">
@@ -177,42 +199,82 @@ export function DashboardClient({ signedInUser }: { signedInUser: { displayName:
       </header>
 
       <div className="cc-content">
-        {error ? <div className="cc-alert" role="alert">{error}</div> : null}
+        {error ? <div className="cc-alert" role="alert"><p>{error}</p><button className="button button-secondary" type="button" onClick={() => void loadDashboard()}>Retry dashboard</button></div> : null}
         {loading ? <div className="cc-loading" role="status"><span /><span /><span /><p>Preparing your dashboard…</p></div> : null}
-        {!loading && view === "overview" ? <Overview data={data} query={query} filteredCourses={filteredCourses} filteredOpportunities={filteredOpportunities} courseType={courseType} setCourseType={setCourseType} opportunityType={opportunityType} setOpportunityType={setOpportunityType} checkedTasks={checkedTasks} toggleTask={toggleTask} selectedProvince={selectedProvince} setSelectedProvince={setSelectedProvince} navigate={navigate} /> : null}
-        {!loading && view === "opportunities" ? <Directory title="Funding & work opportunities" description="Bursaries, scholarships, learnerships and internships selected for South African students." rows={filteredOpportunities} filter={opportunityType} setFilter={setOpportunityType} /> : null}
-        {!loading && view === "calendar" ? <CalendarView checkedTasks={checkedTasks} toggleTask={toggleTask} /> : null}
-        {!loading && view === "profiles" ? <ProfilesView data={data} /> : null}
-        {!loading && view === "saved" ? <SavedView data={data} value={newFavourite} setValue={setNewFavourite} onAdd={addFavourite} /> : null}
-        {!loading && view === "applications" ? <ApplicationsView data={data} value={newApplication} setValue={setNewApplication} onAdd={addApplication} /> : null}
-        {!loading && view === "account" ? <AccountView data={data} signedInUser={signedInUser} /> : null}
+        {data && (view==="overview"||view==="saved"||view==="opportunities") && <LaunchLinks views={views}/>}
+        {data && view === "overview" ? <Overview data={data} query={query} filteredCourses={filteredCourses} courseType={courseType} setCourseType={setCourseType} navigate={navigate} /> : null}
+        {data && view === "opportunities" ? <Directory title="Funding & work opportunities" description="Bursaries, scholarships, learnerships and internships selected for South African students." rows={filteredOpportunities} filter={opportunityType} setFilter={setOpportunityType} /> : null}
+        {data && view === "profiles" ? <ProfilesView data={data} /> : null}
+        {data && view === "saved" ? <SavedView data={data} value={newFavourite} setValue={setNewFavourite} onAdd={addFavourite} /> : null}
+        {data && view === "applications" ? <ApplicationsView data={data} value={newApplication} setValue={setNewApplication} onAdd={addApplication} /> : null}
+        {data && view === "account" ? <AccountView data={data} signedInUser={signedInUser} /> : null}
       </div>
     </div>
     {toast ? <div className="cc-toast" role="status"><Check size={17} />{toast}</div> : null}
   </div>;
 }
 
-function Overview({ data, query, filteredCourses, filteredOpportunities, courseType, setCourseType, opportunityType, setOpportunityType, checkedTasks, toggleTask, selectedProvince, setSelectedProvince, navigate }: { data: DashboardData | null; query: string; filteredCourses: typeof courseRows; filteredOpportunities: typeof opportunityRows; courseType: string; setCourseType: (value: string) => void; opportunityType: string; setOpportunityType: (value: string) => void; checkedTasks: number[]; toggleTask: (id: number) => void; selectedProvince: string; setSelectedProvince: (value: string) => void; navigate: (view: View) => void }) {
+function Overview({ data, query, filteredCourses, courseType, setCourseType, navigate }: {
+  data: DashboardData; query: string; filteredCourses: CatalogueChoice[]; courseType: string;
+  setCourseType: (value: string) => void;
+  navigate: (view: View) => void;
+}) {
+  const catalogue = data.catalogue ?? [];
+  const latestProfile = data.profiles[0];
+  const marks = summarizeRecordedMarks(latestProfile?.subjects);
+  const qualificationTypes = Array.from(new Set(catalogue.map(({ qualificationType }) => qualificationType))).sort();
+  const institutionsByProvince = new Map<string, Set<string>>();
+  for (const { province, institutionId } of catalogue) {
+    const ids = institutionsByProvince.get(province) ?? new Set<string>();
+    ids.add(institutionId);
+    institutionsByProvince.set(province, ids);
+  }
   const summaries = [
-    { label: "Saved choices", value: data?.favourites.length ?? 0, sub: "Programmes & careers", icon: GraduationCap, tone: "blue", delta: "Live" },
-    { label: "Profiles", value: data?.profiles.length ?? 0, sub: "Academic profiles", icon: UserRound, tone: "green", delta: "Live" },
-    { label: "Applications", value: data?.applications.length ?? 0, sub: "Tracked choices", icon: FileText, tone: "hero", delta: "Live" },
-    { label: "Tasks", value: tasks.length - checkedTasks.length, sub: "Still to complete", icon: Check, tone: "purple", delta: `${checkedTasks.length} done` },
-    { label: "Opportunities", value: opportunityRows.length, sub: "Featured now", icon: BriefcaseBusiness, tone: "orange", delta: "Browse" },
+    { label: "Saved choices", value: data.counts?.favourites ?? data.favourites.length, sub: "Programmes & careers", icon: GraduationCap, tone: "blue" },
+    { label: "Profiles", value: data.counts?.profiles ?? data.profiles.length, sub: "Academic profiles", icon: UserRound, tone: "green" },
+    { label: "Applications", value: data.counts?.applications ?? data.applications.length, sub: "Tracked choices", icon: FileText, tone: "hero" },
+    { label: "Saved resources", value: data.counts?.resourceBookmarks ?? 0, sub: "Bookmarks including study packs", icon: BookOpen, tone: "purple" },
+    { label: "Published courses", value: catalogue.length, sub: "CourseCompass catalogue", icon: BriefcaseBusiness, tone: "orange" },
   ];
   return <>
     <section className="cc-summary-grid" aria-label="Summary">
-      {summaries.map((item) => <Card className={`cc-summary cc-summary-${item.tone}`} key={item.label}><span className="cc-summary-icon"><item.icon size={25} /></span><div><span>{item.label}</span><strong>{item.value}</strong><small>{item.sub}</small></div><Badge tone={item.tone === "hero" ? "blue" : item.tone as "blue" | "green" | "orange" | "purple"}>{item.delta}</Badge>{item.tone === "hero" ? <span className="cc-sparkline">⌁╱╲╱⌁╱</span> : null}</Card>)}
+      {summaries.map((item) => <Card className={`cc-summary cc-summary-${item.tone}`} key={item.label}><span className="cc-summary-icon"><item.icon size={25} /></span><div><span>{item.label}</span><strong>{item.value}</strong><small>{item.sub}</small></div></Card>)}
     </section>
+    <Link className="cc-primary-link cc-metric-help" href="/resources/methodology#dashboard">How these figures are calculated</Link>
     <section className="cc-dashboard-grid cc-dashboard-grid-top">
-      <Card className="cc-progress-card"><PanelTitle title="Academic progress" icon={Target} action={<select aria-label="Progress period"><option>This term</option><option>This year</option></select>} /><div className="cc-progress-body"><div className="cc-progress-ring" style={{ "--progress": "68%" } as React.CSSProperties}><strong>68%</strong><span>Overall progress</span></div><div className="cc-subjects">{[["Mathematics",75,"blue"],["Physical Sciences",62,"green"],["English HL",80,"purple"],["Life Sciences",55,"orange"]].map(([name, value, tone]) => <div className="cc-subject" key={name}><div><span>{name}</span><strong>{value}%</strong></div><div className="cc-bar"><i className={`cc-bar-${tone}`} style={{ width: `${value}%` }} /></div></div>)}</div></div></Card>
-      <Card><PanelTitle title="Application checklist" icon={FileText} action={<button onClick={() => navigate("calendar")}>View all</button>} /><div className="cc-task-list">{!tasks.length ? <p>Your application records contain your document checklist. No tasks have been scheduled.</p> : null}{tasks.map((task) => <label className={checkedTasks.includes(task.id) ? "is-done" : ""} key={task.id}><input checked={checkedTasks.includes(task.id)} onChange={() => toggleTask(task.id)} type="checkbox" /><span className="cc-check">{checkedTasks.includes(task.id) ? <Check size={13} /> : null}</span><span><strong>{task.title}</strong><small>{task.due}</small></span><Badge tone={task.priority === "High" ? "red" : task.priority === "Medium" ? "orange" : "green"}>{task.priority}</Badge></label>)}</div></Card>
-      <Card><PanelTitle title="Verified events" icon={CalendarDays} action={<button onClick={() => navigate("calendar")}>View calendar</button>} /><div className="cc-event-list">{!events.length ? <p>No verified upcoming events are attached to this account.</p> : null}{events.map((event) => <button key={event.title} onClick={() => navigate("calendar")}><span className="cc-event-date"><small>{event.month}</small><strong>{event.day}</strong></span><span><strong>{event.title}</strong><small>{event.meta}</small></span><ChevronRight size={18} /></button>)}</div></Card>
+      <Card className="cc-progress-card">
+        <TrayLinks/><PanelTitle title="Latest saved marks" icon={Target} action={<Link href="/resources/methodology#recorded-marks">How it’s calculated</Link>} />
+        {marks.average === null ? <p>Your latest academic profile has no recorded marks. <Link href="/aps-calculator">Add marks with the APS calculator</Link>.</p> : <>
+          <p className="cc-mark-profile">{latestProfile.label} · {latestProfile.grade}</p>
+          <div className="cc-progress-body">
+            <div className="cc-progress-ring" style={{ "--progress": `${marks.average}%` } as React.CSSProperties}><strong>{marks.average}%</strong><span>Recorded average</span></div>
+            <div className="cc-subjects">{marks.subjects.map(({ subjectId, name, mark }, index) => <div className="cc-subject" key={`${subjectId}-${index}`}>
+              <div><span>{name}</span><strong>{mark}%</strong></div><div className="cc-bar" aria-hidden="true"><i className="cc-bar-blue" style={{ width: `${mark}%` }} /></div>
+            </div>)}</div>
+          </div>
+        </>}
+      </Card>
+      <Card><PanelTitle title="My tasks" icon={FileText} action={<a href="/calendar?view=tasks">Manage tasks</a>} /><p>Keep your own next actions, due dates and priorities on Free.</p></Card>
+      <Card><PanelTitle title="Application dates" icon={CalendarDays} action={<a href="/calendar">Open calendar</a>} /><p><Link href="/application-deadlines">Browse free public dates</Link> or plan individual deadlines with Pro.</p></Card>
     </section>
     <section className="cc-dashboard-grid cc-dashboard-grid-bottom">
-      <Card><PanelTitle title="Popular study options" icon={GraduationCap} action={<Link href="/search">Search all</Link>} /><div className="cc-filter-row">{["All","Degree","Diploma","TVET"].map((type) => <button className={courseType === type ? "is-active" : ""} key={type} onClick={() => setCourseType(type)}>{type}</button>)}</div>{filteredCourses.length ? <div className="cc-course-list">{filteredCourses.map((course) => <Link href={course.href} key={course.title}><span className={`cc-course-avatar cc-tone-${course.tone}`}>{course.icon}</span><span><strong>{course.title}</strong><small>{course.school}</small></span><Badge tone={course.tone as "blue" | "green" | "orange" | "purple"}>{course.tag}</Badge><span className="cc-match">{course.score}</span></Link>)}</div> : <EmptyState text={query ? `Try a broader search than “${query}”.` : "Choose another course type."} />}</Card>
-      <Card><PanelTitle title="Featured opportunities" icon={Award} action={<button onClick={() => navigate("opportunities")}>View all</button>} /><div className="cc-filter-row">{["All","Bursary","Scholarship","Learnership","Internship"].map((type) => <button className={opportunityType === type ? "is-active" : ""} key={type} onClick={() => setOpportunityType(type)}>{type}</button>)}</div>{filteredOpportunities.length ? <div className="cc-opportunity-list">{filteredOpportunities.map((item) => <Link href={item.href} key={item.title}><span><item.icon size={19} /></span><span><strong>{item.title}</strong><small>{item.org} · {item.kind}</small></span><span><strong>{item.value}</strong><small>{item.deadline}</small></span></Link>)}</div> : <EmptyState text="Clear the search or choose another opportunity type." />}</Card>
-      <Card className="cc-map-card"><PanelTitle title="Institution distribution" icon={MapPin} action={<Link href="/institutions">View schools</Link>} /><div className="cc-map"><div className="cc-sa-shape"><button className="pin pin-gp" aria-label="Gauteng: 12 institutions" onClick={() => setSelectedProvince("Gauteng")}><span /></button><button className="pin pin-wc" aria-label="Western Cape: 8 institutions" onClick={() => setSelectedProvince("Western Cape")}><span /></button><button className="pin pin-kzn" aria-label="KwaZulu-Natal: 9 institutions" onClick={() => setSelectedProvince("KwaZulu-Natal")}><span /></button><button className="pin pin-ec" aria-label="Eastern Cape: 6 institutions" onClick={() => setSelectedProvince("Eastern Cape")}><span /></button></div><div className="cc-map-stat"><span>Selected province</span><strong>{selectedProvince}</strong><small>{selectedProvince === "Gauteng" ? "12" : selectedProvince === "KwaZulu-Natal" ? "9" : selectedProvince === "Western Cape" ? "8" : "6"} public institutions</small></div></div><div className="cc-map-legend"><span><i className="lg-dark" />10+ institutions</span><span><i className="lg-mid" />5–9 institutions</span><span><i className="lg-light" />1–4 institutions</span></div></Card>
+      <Card><PanelTitle title="Published study options" icon={GraduationCap} action={<Link href="/courses">Browse courses</Link>} />
+        {qualificationTypes.length > 1 ? <div className="cc-filter-row">{["All", ...qualificationTypes].map((type) => <button className={courseType === type ? "is-active" : ""} key={type} onClick={() => setCourseType(type)}>{qualificationLabel(type)}</button>)}</div> : null}
+        {filteredCourses.length ? <div className="cc-course-list">{filteredCourses.slice(0, 6).map((course) => <Link href={`/courses/${course.id}`} key={course.id}>
+          <span className="cc-course-avatar cc-tone-blue"><GraduationCap size={17} aria-hidden="true" /></span>
+          <span><strong>{course.name}</strong><small>{course.institutionName}</small></span><Badge tone="blue">{qualificationLabel(course.qualificationType)}</Badge><span className="cc-match">View</span>
+        </Link>)}</div> : <EmptyState text={query ? `Try a broader search than “${query}”.` : "Browse the course directory for more options."} />}
+      </Card>
+      <Card><PanelTitle title="Funding and bursaries" icon={Award} action={<Link href="/bursaries">View funding</Link>} />
+        <p>See published opportunities and check which application route applies to you.</p>
+        <Link className="cc-primary-link" href="/resources?collection=funding">Funding guides and checklists</Link>
+      </Card>
+      <Card><PanelTitle title="Catalogue by province" icon={MapPin} action={<Link href="/resources/methodology#dashboard">See coverage</Link>} />
+        <p>Institutions represented by published course offerings.</p>
+        <dl className="cc-province-counts">{[...institutionsByProvince].sort(([a], [b]) => a.localeCompare(b)).map(([province, ids]) => (
+          <div key={province}><dt>{province}</dt><dd>{ids.size} {ids.size === 1 ? "institution" : "institutions"}</dd></div>
+        ))}</dl>
+      </Card>
     </section>
     <Card className="cc-quick-card"><PanelTitle title="Quick actions" icon={Zap} /><div className="cc-quick-grid">{[
       [Search,"Search courses","/search","blue"],[Target,"Compare APS","/aps-calculator","purple"],[CircleDollarSign,"Find bursaries","/bursaries","green"],[CalendarDays,"Application dates","/application-deadlines","green"],[BriefcaseBusiness,"Explore careers","/careers","orange"],[Building2,"Explore institutions","/institutions","blue"],
@@ -224,33 +286,31 @@ function Directory({ title, description, rows, filter, setFilter }: { title: str
   return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Discover</span><h2>{title}</h2><p>{description}</p></div><Link className="cc-primary-link" href="/bursaries">Browse funding directory <ChevronRight size={17} /></Link></div><div className="cc-big-filter"><Search size={18} /><span>Filter by type</span>{["All","Bursary","Scholarship","Learnership","Internship"].map((type) => <button className={filter === type ? "is-active" : ""} key={type} onClick={() => setFilter(type)}>{type}</button>)}</div><div className="cc-directory-grid">{rows.map((item) => <Card key={item.title}><span className="cc-directory-icon"><item.icon size={24} /></span><Badge tone="purple">{item.kind}</Badge><h3>{item.title}</h3><p>{item.org}</p><strong>{item.value}</strong><small>Closes {item.deadline}</small><Link href={item.href}>View details <ChevronRight size={15} /></Link></Card>)}</div></div>;
 }
 
-function CalendarView({ checkedTasks, toggleTask }: { checkedTasks: number[]; toggleTask: (id: number) => void }) {
-  const [visibleMonth, setVisibleMonth] = useState(() => { const now = new Date(); return new Date(now.getFullYear(), now.getMonth(), 1); });
-  const year = visibleMonth.getFullYear();
-  const month = visibleMonth.getMonth();
-  const leadingDays = (new Date(year, month, 1).getDay() + 6) % 7;
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const cells = Array.from({ length: 42 }, (_, index) => { const day = index - leadingDays + 1; return day >= 1 && day <= daysInMonth ? day : null; });
-  const todayKey = localDateKey(new Date());
-  const monthTitle = visibleMonth.toLocaleDateString("en-ZA", { month: "long", year: "numeric" });
-  const changeMonth = (amount: number) => setVisibleMonth((current) => new Date(current.getFullYear(), current.getMonth() + amount, 1));
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Plan</span><h2>Calendar & deadlines</h2><p>Keep application tasks, events and funding deadlines in one place.</p></div>{events.length ? <a className="cc-primary-link" href={calendarDownload} download="course-compass.ics">Export calendar <CalendarDays size={17} /></a> : <span>No verified events to export yet</span>}</div><div className="cc-calendar-layout"><Card><PanelTitle title={monthTitle} action={<div className="cc-month-nav"><Button variant="ghost" aria-label="Previous month" onClick={() => changeMonth(-1)}><ChevronLeft size={18} /></Button><Button variant="ghost" aria-label="Next month" onClick={() => changeMonth(1)}><ChevronRight size={18} /></Button></div>} /><div className="cc-month-grid">{["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((day) => <strong key={day}>{day}</strong>)}{cells.map((day, index) => { const date = day ? new Date(year, month, day) : null; const key = date ? localDateKey(date) : `empty-${index}`; const hasEvent = date ? events.some((event) => event.date === key) : false; return day ? <button aria-label={date!.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" })} className={`${hasEvent ? "has-event" : ""} ${key === todayKey ? "is-today" : ""}`} key={key} type="button">{day}</button> : <span aria-hidden="true" key={key} />; })}</div></Card><Card><PanelTitle title="Your checklist" /><div className="cc-task-list">{!tasks.length ? <p>Your application records contain your document checklist. No tasks have been scheduled.</p> : null}{tasks.map((task) => <label className={checkedTasks.includes(task.id) ? "is-done" : ""} key={task.id}><input checked={checkedTasks.includes(task.id)} onChange={() => toggleTask(task.id)} type="checkbox" /><span className="cc-check">{checkedTasks.includes(task.id) ? <Check size={13} /> : null}</span><span><strong>{task.title}</strong><small>{task.due}</small></span><Badge tone={task.priority === "High" ? "red" : task.priority === "Medium" ? "orange" : "green"}>{task.priority}</Badge></label>)}</div></Card></div></div>;
-}
-
 function ProfilesView({ data }: { data: DashboardData | null }) {
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Grow</span><h2>Academic profiles</h2><p>Review saved marks and recalculate your latest APS.</p></div><Link className="cc-primary-link" href="/aps-calculator">Create or update profile <ChevronRight size={17} /></Link></div><div className="cc-directory-grid">{data?.profiles.length ? data.profiles.map((profile) => <Card key={profile.id}><Badge tone="green">{profile.examStage}</Badge><h3>{profile.label}</h3><p>{profile.grade} · {profile.subjects.length} subjects</p><strong>{Math.round(profile.subjects.reduce((sum, subject) => sum + subject.mark, 0) / Math.max(1, profile.subjects.length))}% average</strong><small>Updated {new Date(profile.updatedAt).toLocaleDateString("en-ZA")}</small><Link href="/aps-calculator">Recalculate APS <ChevronRight size={15} /></Link></Card>) : <Card><EmptyState text="Calculate your APS to create your first academic profile." /></Card>}</div></div>;
+  return <div className="cc-page-view">
+    <div className="cc-view-heading"><div><span>Grow</span><h2>Academic profiles</h2><p>Review saved marks and recalculate your APS.</p></div>
+      <Link className="cc-primary-link" href="/aps-calculator">Save new results <ChevronRight size={17} /></Link>
+    </div>
+    <div className="cc-directory-grid">{data?.profiles.length ? data.profiles.map((profile) => {
+      const { average, subjects } = summarizeRecordedMarks(profile.subjects);
+      return <Card key={profile.id}><Badge tone="green">{profile.examStage}</Badge><h3>{profile.label}</h3>
+        <p>{profile.grade} · {subjects.length} subjects</p><strong>{average === null ? "No marks recorded" : `${average}% recorded average`}</strong>
+        <small>Updated {new Date(profile.updatedAt).toLocaleDateString("en-ZA")}</small><Link onClick={()=>learnerStorage(true).setItem("coursecompass:profile-prefill",JSON.stringify({subjects:profile.subjects,examStage:profile.examStage}))} href="/aps-calculator">Recalculate APS <ChevronRight size={15} /></Link>
+      </Card>;
+    }) : <Card><EmptyState text="Calculate your APS to create your first academic profile." /></Card>}</div>
+  </div>;
 }
 
 function SavedView({ data, value, setValue, onAdd }: { data: DashboardData | null; value: string; setValue: (value: string) => void; onAdd: () => void }) {
   const programmes = data?.catalogue ?? [];
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Discover</span><h2>Saved courses</h2><p>Keep a focused shortlist of programmes and career paths.</p></div></div><Card className="cc-inline-action"><select aria-label="Programme to save" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Save programme</Button></Card><div className="cc-directory-grid">{data?.favourites.length ? data.favourites.map((record) => { const programme = programmes.find((item) => item.id === record.itemId) ?? legacyProgrammes.find((item) => item.id === record.itemId); return <Card key={record.id}><Badge tone="blue">{record.itemType}</Badge><h3>{programme?.name ?? record.itemId}</h3><p>Saved {new Date(record.createdAt).toLocaleDateString("en-ZA")}</p><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/programmes"}>Compare requirements <ChevronRight size={15} /></Link></Card>; }) : <Card><EmptyState text="Choose a programme above to begin your shortlist." /></Card>}</div></div>;
+  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Discover</span><h2>Saved courses</h2><p>Keep a focused shortlist of programmes and career paths.</p></div></div><TrayLinks/><Card className="cc-inline-action"><select aria-label="Programme to save" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Save programme</Button></Card><div className="cc-directory-grid">{data?.favourites.length ? data.favourites.map((record) => { const programme = programmes.find((item) => item.id === record.itemId) ?? legacyProgrammes.find((item) => item.id === record.itemId); return <Card key={record.id}><Badge tone="blue">{record.itemType}</Badge><h3>{programme?.name ?? record.itemId}</h3><p>Saved {new Date(record.createdAt).toLocaleDateString("en-ZA")}</p><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/programmes"}>Compare requirements <ChevronRight size={15} /></Link>{programme?.id.startsWith("cc-") && <AddChoice id={programme.id} name={programme.name}/>}</Card>; }) : <Card><EmptyState text="Choose a programme above to begin your shortlist." /></Card>}</div></div>;
 }
 
 function ApplicationsView({ data, value, setValue, onAdd }: { data: DashboardData | null; value: string; setValue: (value: string) => void; onAdd: () => void }) {
   const programmes = data?.catalogue ?? [];
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Plan</span><h2>Application tracker</h2><p>Track every choice from consideration to registration.</p></div></div><GuidedApplications/><Card className="cc-inline-action"><select aria-label="Programme to track" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Track programme</Button></Card><div className="cc-application-list">{data?.applications.length ? data.applications.map((record) => { const programme = programmes.find((item) => item.id === record.programmeId) ?? legacyProgrammes.find((item) => item.id === record.programmeId); const institution = institutions.find((item) => item.id === record.institutionId); return <Card key={record.id}><span className="cc-app-school">{institution?.abbreviation ?? "Institution"}</span><div><h3>{programme?.name ?? record.programmeId}</h3><p>Updated {new Date(record.updatedAt).toLocaleDateString("en-ZA")}</p></div><Badge tone="orange">{record.status.replaceAll("_", " ")}</Badge><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/application-deadlines"}>{programme ? "View programme" : "Check deadlines"}</Link></Card>; }) : <Card><EmptyState text="Add a programme above to start tracking it." /></Card>}</div></div>;
+  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>Plan</span><h2>Application tracker</h2><p>Update your progress manually. <a href="/calendar?view=tasks">Free manual tasks</a> · <a href="/calendar?view=timeline">Timeline</a> · <Link href="/application-deadlines">Check application dates</Link></p></div></div><GuidedApplications/><Card className="cc-inline-action"><select aria-label="Programme to track" value={value} onChange={(event) => setValue(event.target.value)}>{programmes.map((programme) => <option key={programme.id} value={programme.id}>{programme.name}</option>)}</select><Button onClick={onAdd}>Track programme</Button></Card><div className="cc-application-list">{data?.applications.length ? data.applications.map((record) => { const programme = programmes.find((item) => item.id === record.programmeId) ?? legacyProgrammes.find((item) => item.id === record.programmeId); const institution = institutions.find((item) => item.id === record.institutionId); return <Card key={record.id}><span className="cc-app-school">{institution?.abbreviation ?? "Institution"}</span><div><h3>{programme?.name ?? record.programmeId}</h3><p>Updated {new Date(record.updatedAt).toLocaleDateString("en-ZA")}</p></div><Badge tone="orange">{record.status.replaceAll("_", " ")}</Badge><Link href={programme ? programme.id.startsWith("cc-") ? `/courses/${programme.id}` : `/programmes/${programme.slug}` : "/application-deadlines"}>{programme ? "View programme" : "Check deadlines"}</Link></Card>; }) : <Card><EmptyState text="Add a programme above to start tracking it." /></Card>}</div></div>;
 }
 
 function AccountView({ data, signedInUser }: { data: DashboardData | null; signedInUser: { displayName: string; email: string; role: string } }) {
-  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>More</span><h2>Account & privacy</h2><p>Your private Course Compass profile and data controls.</p></div></div><div className="cc-account-grid"><Card><span className="cc-account-avatar">{signedInUser.displayName.slice(0, 1)}</span><h3>{signedInUser.displayName}</h3><p>{signedInUser.email}</p><Badge tone="blue">{signedInUser.role}</Badge></Card><Card><h3>Application profile</h3><p>Keep your legal details and application contacts ready.</p><Link href="/application-profile">Edit my application profile</Link></Card><Card><h3>Your data</h3><p>{data?.profiles.length ?? 0} academic profiles · {data?.favourites.length ?? 0} saved choices · {data?.applications.length ?? 0} applications</p><a className="cc-primary-link" href="/api/v1/me/export">Export my data <ChevronRight size={16} /></a></Card><Card><h3>Session</h3><p>Sign out securely when using a shared device.</p><Link className="cc-primary-link" href="/signout-with-chatgpt?return_to=%2F">Sign out <ChevronRight size={16} /></Link></Card></div></div>;
+  return <div className="cc-page-view"><div className="cc-view-heading"><div><span>More</span><h2>Account & privacy</h2><a className="pa-link" href="/account/plan">My plan and features</a><p>Your private Course Compass profile and data controls.</p></div></div><div className="cc-account-grid"><Card><span className="cc-account-avatar">{signedInUser.displayName.slice(0, 1)}</span><h3>{signedInUser.displayName}</h3><p>{signedInUser.email}</p><Badge tone="blue">{signedInUser.role}</Badge></Card><Card><h3>Application profile</h3><p>Keep your legal details and application contacts ready.</p><Link href="/application-profile">Edit my application profile</Link></Card><Card><h3>Your data</h3><p>{data?.profiles.length ?? 0} academic profiles · {data?.favourites.length ?? 0} saved choices · {data?.applications.length ?? 0} applications</p><a className="cc-primary-link" href="/api/v1/me/export">Export my data <ChevronRight size={16} /></a><a className="pa-link" href="/account/plan#privacy">Manage privacy and deletion</a></Card><Card><h3>Session</h3><p>Sign out securely when using a shared device.</p><Link className="cc-primary-link" href="/signout-with-chatgpt?return_to=%2F">Sign out <ChevronRight size={16} /></Link></Card></div></div>;
 }

@@ -1,6 +1,6 @@
 import type { CatalogueOffering } from "../catalogue/model";
 export type CourseStatus = "Top Match" | "Popular" | "New" | "Applications Open" | "Closing Soon" | "Online" | "Planning example" | "Source checked";
-export type CourseStudyMode = "Full-time" | "Part-time" | "Online" | "Distance Learning" | "Hybrid";
+export type CourseStudyMode = "Full-time" | "Part-time" | "Online" | "Apprenticeship" | "Distance Learning" | "Hybrid";
 export type CourseView = "grid" | "list";
 
 export interface Course {
@@ -18,9 +18,9 @@ export interface Course {
   province: string;
   studyField: string;
   qualificationType: string;
-  durationYears: number;
+  durationYears: number | null;
   studyMode: CourseStudyMode;
-  apsRequired: number;
+  apsRequired: number | null;
   annualFees: number | null;
   applicationDeadline: string | null;
   applicationsOpen: boolean;
@@ -61,6 +61,9 @@ export interface CourseStatistics {
 }
 
 export interface CourseSearchParams {
+  province: string;
+  campus: string;
+  intake: string;
   institution: string;
   query: string;
   field: string;

@@ -1,4 +1,8 @@
 "use client";
+import {LaunchLinks} from "@/app/funding/plan/LaunchLinks";
+import type {View as BudgetView} from "@/lib/funding/budget";
+import {TrayLinks} from "@/app/compare/Tray";
+import {learnerStorage} from "@/lib/access/storage";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -6,8 +10,10 @@ import { QueryClient, QueryClientProvider, useMutation, useQuery, useQueryClient
 import { WifiOff, X } from "lucide-react";
 import { StudentSearchShell } from "@/app/search/components/StudentSearchShell";
 import { fetchCatalogue, toCourse } from "@/lib/catalogue/client";
-import { buildCoursesUrl, courseQueryKeys, defaultCourseSearchParams, getCourseStatistics, getCourseSuggestions, getCourses, getRecommendedCourseFields, getSavedCourseRecords, getTopCourseInstitutions, mapCourseServiceError, parseCourseSearchParams, removeSavedCourse, sanitizeCourseSearch, saveCourse } from "@/lib/courses/course-service";
+import { buildCoursesUrl, courseQueryKeys, defaultCourseSearchParams, courseStatistics, getCourseSuggestions, getCourses, courseFields, getSavedCourseRecords, courseProviders, mapCourseServiceError, parseCourseSearchParams, removeSavedCourse, sanitizeCourseSearch, saveCourse } from "@/lib/courses/course-service";
 import type { Course, CourseSearchParams, CourseView } from "@/lib/courses/course-types";
+import { discoveryRow } from "@/lib/catalogue/discovery";
+import { publishedFilters } from "./components/course-options";
 import { CourseSearchPanel } from "./components/CourseSearchPanel";
 import { CourseCardSkeleton, CoursePagination, CourseResults, CourseResultsToolbar, CourseStatisticsSkeleton, CoursesEmptyState, CoursesErrorState, ResultsOfflineNotice } from "./components/CourseResults";
 import { CourseSideCardsSkeleton, CourseStatisticsGrid, RecentlyViewedCoursesCard, RecommendedFieldsCard, TopCourseInstitutionsCard } from "./components/CourseSupportingCards";
@@ -16,10 +22,10 @@ const storageKeys = { saved: "coursecompass:course-bookmarks", recent: "courseco
 type SavedRecord = { id: string; itemId: string };
 
 function readStoredIds(key: string): string[] {
-  try { const value = window.localStorage.getItem(key); return value ? JSON.parse(value) as string[] : []; } catch { return []; }
+  try { const value = learnerStorage().getItem(key); return value ? JSON.parse(value) as string[] : []; } catch { return []; }
 }
 
-function CoursesExperience({ signedInUser }: { signedInUser: { displayName: string; email: string; role: string } }) {
+function CoursesExperience({ signedInUser,views }: { views:BudgetView[]; signedInUser: { displayName: string; email: string; role: string } }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
@@ -38,8 +44,8 @@ function CoursesExperience({ signedInUser }: { signedInUser: { displayName: stri
     setParams(next);
     router.replace(buildCoursesUrl(next), { scroll: false });
     if (patch.query !== undefined) setQueryInput(patch.query);
-    if (patch.view) window.localStorage.setItem(storageKeys.view, patch.view);
-    if (scroll) window.setTimeout(() => resultsAnchor.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+    if (patch.view) learnerStorage().setItem(storageKeys.view, patch.view);
+    if (scroll) window.setTimeout(() => resultsAnchor.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth", block: "start" }), 0);
   }
 
   useEffect(() => { const timer = window.setTimeout(() => setDebouncedInput(queryInput), 260); return () => window.clearTimeout(timer); }, [queryInput]);
@@ -51,7 +57,7 @@ function CoursesExperience({ signedInUser }: { signedInUser: { displayName: stri
   useEffect(() => {
     if (viewRestored.current || searchParams.has("view")) return;
     viewRestored.current = true;
-    const stored = window.localStorage.getItem(storageKeys.view);
+    const stored = learnerStorage().getItem(storageKeys.view);
     const timer = window.setTimeout(() => {
       if (stored !== "list") return;
       const next = { ...params, view: "list" as const };
@@ -66,13 +72,17 @@ function CoursesExperience({ signedInUser }: { signedInUser: { displayName: stri
   const resolvedUser = identityQuery.data ?? signedInUser;
   const authenticated = Boolean(resolvedUser.email);
   const savedKey = [...courseQueryKeys.saved, authenticated] as const;
-  const resultsQuery = useQuery({ queryKey: courseQueryKeys.list(params), queryFn: ({ signal }) => getCourses(params, signal), enabled: hydrated, staleTime: 60_000, placeholderData: (previous) => previous });
+  const resultsQuery = useQuery({ queryKey: courseQueryKeys.list(params), queryFn: ({ signal }) => getCourses(params, signal), enabled: hydrated, staleTime: 60_000, refetchOnMount:"always" });
   const suggestionsQuery = useQuery({ queryKey: courseQueryKeys.suggestions(debouncedInput), queryFn: ({ signal }) => getCourseSuggestions(debouncedInput, signal), enabled: hydrated && debouncedInput.trim().length >= 2, staleTime: 5 * 60_000 });
   const savedQuery = useQuery({ queryKey: savedKey, queryFn: async (): Promise<SavedRecord[]> => authenticated ? getSavedCourseRecords() : readStoredIds(storageKeys.saved).map((itemId) => ({ id: `local-${itemId}`, itemId })), enabled: hydrated && !identityQuery.isPending, staleTime: 30_000 });
-  const statisticsQuery = useQuery({ queryKey: [...courseQueryKeys.statistics, savedQuery.data?.length ?? "loading"], queryFn: ({ signal }) => getCourseStatistics(savedQuery.data?.length ?? 0, signal), enabled: hydrated && savedQuery.data !== undefined, staleTime: 60_000 });
-  const fieldsQuery = useQuery({ queryKey: courseQueryKeys.fields, queryFn: ({ signal }) => getRecommendedCourseFields(signal), enabled: hydrated, staleTime: 5 * 60_000 });
-  const institutionsQuery = useQuery({ queryKey: courseQueryKeys.institutions, queryFn: ({ signal }) => getTopCourseInstitutions(signal), enabled: hydrated, staleTime: 5 * 60_000 });
-  const recentQuery = useQuery({ queryKey: ["courses", "recently-viewed"], queryFn: async () => { const ids = readStoredIds(storageKeys.recent); const records = (await fetchCatalogue()).map(toCourse); const selected = ids.map((id) => records.find((course) => course.id === id)).filter(Boolean) as Course[]; return selected.slice(0, 3); }, enabled: hydrated, staleTime: Infinity });
+  const coverage = useQuery({queryKey:["courses","coverage"],queryFn:({signal})=>fetchCatalogue(signal), enabled:hydrated,staleTime:60_000});
+  const filters = publishedFilters((coverage.data??[]).map(discoveryRow),params);
+  const catalogue = coverage.data??[];
+  const stats = courseStatistics(catalogue,savedQuery.data?.length??0);
+  const recent = hydrated ? readStoredIds(storageKeys.recent).flatMap(id=>{
+    const item=catalogue.find(row=>row.id===id);
+    return item?[toCourse(item)]:[];
+  }).slice(0,3) : [];
 
   const bookmarkMutation = useMutation({
     mutationFn: async ({ course, wasSaved, favouriteId }: { course: Course; wasSaved: boolean; favouriteId?: string }) => {
@@ -82,7 +92,7 @@ function CoursesExperience({ signedInUser }: { signedInUser: { displayName: stri
       }
       const ids = new Set(readStoredIds(storageKeys.saved));
       if (wasSaved) ids.delete(course.id); else ids.add(course.id);
-      window.localStorage.setItem(storageKeys.saved, JSON.stringify([...ids]));
+      learnerStorage().setItem(storageKeys.saved, JSON.stringify([...ids]));
       return { id: `local-${course.id}`, itemId: course.id, removed: wasSaved };
     },
     onMutate: async ({ course, wasSaved }) => {
@@ -116,22 +126,24 @@ function CoursesExperience({ signedInUser }: { signedInUser: { displayName: stri
 
   return <StudentSearchShell activeHref="/courses" greetingDescription="Explore study routes and confirm current details with each institution." greetingTitle={authenticated ? `Welcome, ${resolvedUser.displayName.split(" ")[0] || "Student"}` : "Explore your study options"} showGlobalSearch signedInUser={resolvedUser}>
     {!online ? <ResultsOfflineNotice /> : null}
-    <header className="courses-page-heading"><h1>Explore Courses</h1><p>Browse degree programmes, diplomas, short courses and certifications that match your goals.</p></header>
-    <CourseSearchPanel mobileOpen={mobileFiltersOpen} onChange={(patch) => updateParams(patch)} onClear={clearFilters} onMobileOpenChange={setMobileFiltersOpen} onQueryInput={setQueryInput} onSearch={submitSearch} params={params} queryInput={queryInput} suggestions={suggestionsQuery.data ?? []} suggestionsLoading={suggestionsQuery.isFetching} />
-    {statisticsQuery.isPending ? <CourseStatisticsSkeleton /> : statisticsQuery.data ? <CourseStatisticsGrid statistics={statisticsQuery.data} onApplications={() => router.push("/dashboard")} onRecommended={() => router.push("/career-matcher")} onSaved={() => router.push("/dashboard")} onTotal={clearFilters} /> : null}
+    <header className="courses-page-heading"><h1>Explore Courses</h1><p>Search published intakes. A listing can stay visible after applications close.</p></header>
+    <TrayLinks/><LaunchLinks views={views}/>
+    {coverage.isError && <p role="alert">Filter options unavailable. <button onClick={()=>void coverage.refetch()}>Retry filters</button></p>}
+    <CourseSearchPanel filters={filters} mobileOpen={mobileFiltersOpen} onChange={(patch) => updateParams(patch)} onClear={clearFilters} onMobileOpenChange={setMobileFiltersOpen} onQueryInput={setQueryInput} onSearch={submitSearch} params={params} queryInput={queryInput} suggestions={suggestionsQuery.data ?? []} suggestionsLoading={suggestionsQuery.isFetching} />
+    {coverage.isPending ? <CourseStatisticsSkeleton /> : coverage.data ? <CourseStatisticsGrid statistics={stats} onApplications={() => router.push("/dashboard")} onRecommended={() => router.push("/career-matcher")} onSaved={() => router.push("/dashboard")} onTotal={clearFilters} /> : null}
     <div className="courses-workspace" ref={resultsAnchor}>
       <main className="courses-results-column">
         <CourseResultsToolbar loading={resultsQuery.isFetching && !results} onViewChange={changeView} response={results} view={params.view} />
-        {resultsQuery.isError ? <CoursesErrorState onRetry={() => void resultsQuery.refetch()} /> : !results ? <CourseCardSkeleton count={params.pageSize === 12 ? 6 : 9} /> : results.total === 0 ? <CoursesEmptyState onClear={clearFilters} /> : <><CourseResults onToggle={toggleBookmark} response={results} savedIds={savedIds} savingId={bookmarkMutation.isPending ? bookmarkMutation.variables.course.id : ""} view={params.view} /><CoursePagination onPage={(page) => updateParams({ page }, true)} onPageSize={(pageSize) => updateParams({ pageSize, page: 1 }, true)} page={results.page} pageSize={results.pageSize} totalPages={results.totalPages} /></>}
+        {resultsQuery.isError ? <CoursesErrorState onRetry={() => void resultsQuery.refetch()} /> : !results ? <CourseCardSkeleton count={params.pageSize === 12 ? 6 : 9} /> : results.total === 0 ? <CoursesEmptyState onClear={clearFilters} /> : <><CourseResults returnTo={buildCoursesUrl(params)} onToggle={toggleBookmark} response={results} savedIds={savedIds} savingId={bookmarkMutation.isPending ? bookmarkMutation.variables.course.id : ""} view={params.view} /><CoursePagination onPage={(page) => updateParams({ page }, true)} onPageSize={(pageSize) => updateParams({ pageSize, page: 1 }, true)} page={results.page} pageSize={results.pageSize} totalPages={results.totalPages} /></>}
       </main>
-      {fieldsQuery.isPending || institutionsQuery.isPending ? <CourseSideCardsSkeleton /> : <aside className="course-side-column" aria-label="Course recommendations"><RecommendedFieldsCard fields={fieldsQuery.data ?? []} onSelect={(field) => updateParams({ field, page: 1 }, true)} /><TopCourseInstitutionsCard institutions={institutionsQuery.data ?? []} /><RecentlyViewedCoursesCard courses={recentQuery.data ?? []} onToggle={toggleBookmark} savedIds={savedIds} /></aside>}
+      {coverage.isPending ? <CourseSideCardsSkeleton /> : <aside className="course-side-column" aria-label="Course recommendations"><RecommendedFieldsCard fields={courseFields(catalogue)} onSelect={(field) => updateParams({ ...defaultCourseSearchParams,view:params.view,field, page: 1 }, true)} /><TopCourseInstitutionsCard institutions={courseProviders(catalogue)} /><RecentlyViewedCoursesCard courses={recent} onToggle={toggleBookmark} savedIds={savedIds} /></aside>}
     </div>
     {toast ? <div className={`courses-toast courses-toast-${toast.tone}`} role="status"><span>{toast.message}</span><button aria-label="Dismiss notification" onClick={() => setToast(null)}><X size={16} /></button></div> : null}
     {!online ? <span className="sr-only"><WifiOff />Offline mode</span> : null}
   </StudentSearchShell>;
 }
 
-export function CoursesClient({ signedInUser }: { signedInUser: { displayName: string; email: string; role: string } }) {
-  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false, gcTime: 10 * 60_000 } } }));
-  return <QueryClientProvider client={queryClient}><CoursesExperience signedInUser={signedInUser} /></QueryClientProvider>;
+export function CoursesClient({ signedInUser,views }: { views:BudgetView[]; signedInUser: { displayName: string; email: string; role: string } }) {
+  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false, gcTime: typeof window === "undefined" ? Infinity : 10 * 60_000 } } }));
+  return <QueryClientProvider client={queryClient}><CoursesExperience views={views} signedInUser={signedInUser} /></QueryClientProvider>;
 }

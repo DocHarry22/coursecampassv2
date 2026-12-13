@@ -29,6 +29,12 @@ export default function PrivacyPage() {
             <span>This notice describes the current product, but it has not yet been reviewed as a final POPIA policy.</span>
           </div>
 
+          <h2>Fictional application practice</h2>
+          <p>Free practice keeps your answers in the page. For optional test pairing, CourseCompass records a random session ID, a device label, a key digest and expiry information. A pairing lasts 10 minutes. A separate one-use approval covers selected fictional fields for up to 5 minutes. Real provider forms stay manual.</p>
+          <p>Only test details are available to the helper. You can <a href="/applications/assistant?view=pair">cancel approvals or revoke sessions</a> and remove saved fictional examples in <a href="/applications/assistant">preparation tools</a>. Revocation stops future transfers. It cannot recall a value already copied.</p>
+          <h2>Optional study plan sharing</h2>
+          <p>Sharing requires a current adult profile, a saved plan, your separate confirmation and a code created by one signed-in reader. A code lasts 15 minutes. The recipient sees only the selected courses, institutions and any optional details you approve. The plan name, marks, application references, personal details, finances, notes and files stay private.</p>
+          <p>CourseCompass keeps the selected copy, account connections and consent record for your sharing history. Access expires after your chosen period or when revoked. Remove the original plan or profile to remove its shares. Closing either account removes the connection. You can <a href="/sharing/manage">revoke future access</a> even if your subscription ends. Any copies the recipient already saved remain with them.</p>
           <h2>The short version</h2>
           <p>
             You can use the public guidance tools as a guest. Subject marks and
@@ -82,6 +88,13 @@ export default function PrivacyPage() {
             <li>No ChatGPT password.</li>
             <li>No learner marks or matcher answers in analytics events.</li>
           </ul>
+
+          <h2>Resource library contributions</h2>
+          <p>When a library search finds nothing, we count selected subject and language topics in a 30-day report. The report stores daily totals without account identifiers or free-text searches.</p>
+          <p>The adult contribution pilot stores publisher links, descriptions, private reports and editorial decisions against your account. Published entries show the resource and its publisher. Contribution points and reviewer feedback appear in your private contribution history.</p>
+          <p>When you choose a study PDF, your browser converts it to greyscale page images. We receive those pages and the details you submit. The original PDF and filename stay on your device. We store a rebuilt copy privately for editorial review. If approved, anyone can view and download it. Please remove names, signatures, student numbers and other personal information from visible pages.</p>
+          <p>Contributor withdrawals close public access immediately. Declined copies, contributor withdrawals and unpublished copies from deleted accounts enter the next cleanup cycle. Editor withdrawals have a 30-day recovery period. Published copies can remain available after account deletion. Withdraw your copy before deleting your account if you want it removed.</p>
+          <p>You can withdraw your contribution and export your records from your account. Account deletion removes unpublished submissions and separates your account from the editorial history of published actions. Use the resource’s private report action to raise a copyright, privacy, accuracy or assessment concern.</p>
           <p>
             Do not put identity numbers, medical information or other sensitive
             information into free-text labels or application notes.

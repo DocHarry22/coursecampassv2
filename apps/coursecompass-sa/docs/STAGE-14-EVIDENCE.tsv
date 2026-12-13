@@ -1,0 +1,50 @@
+Feature ID	Data source	Prerequisites and limits	Action or endpoint relative to /api/v1/	Representative test under tests/
+course_catalogue	Catalogue publication records	Published provider and intake. Search may return no matches.	catalogue/programmes	study-routes.test.mjs
+institution_directory	Reviewed institution profiles and admin directory	Check campus and intake separately.	Public /institutions and published detail	product-finder.test.mjs
+career_explorer	Published career records and guidance	A career page provides guidance only.	Public /careers	product-finder.test.mjs
+career_interest_match	Interest answers and exploratory career rules	Marks and preference answers. Interpret as exploratory.	matches/careers	product-finder.test.mjs
+learner_guides	Editorial guides and published articles	Use current provider notices for applications.	Public /guides	rendered-html.test.mjs
+aps_calculator	NSC points and institution-specific rules	Check subject count, qualification, English and LO policy. Partial scores require completion.	aps/calculate	release-journey.test.mjs
+individual_course_fit	Intake requirements and supplied marks	Check subject minima, qualification and missing evidence. A match cannot guarantee entry.	eligibility/check	course-fit-form.test.mjs
+indicative_course_matches	Marks, preferences and programme matching rules	Interpret suggestions separately from published admissions requirements.	matches/programmes	product-finder.test.mjs
+academic_profile	Private academic records	Sign in and save a labelled profile.	me/profiles	product-finder.test.mjs
+funding_directory	Published funding directory and sponsor links	Check the applicable application year and applicant group.	Public /bursaries	funding.test.mjs
+individual_funding_fit	Listing criteria and supplied funding profile	Unknown criteria stay unresolved. No award follows a match.	funding/matches	release-journey.test.mjs
+published_fee_estimates	Programme fee evidence and labelled scenarios	Check year, currency and scope. Missing fees stay unknown.	catalogue/programmes	release-journey.test.mjs
+funding_gap_estimate	Learner costs and confirmed awards	Enter relevant budget lines. Pending aid cannot reduce the confirmed gap.	funding/budget/budget	affordability.test.mjs
+official_deadlines	Reviewed dates, catalogue and funding records	Check provider, cycle, applicant group and verification. Exclude unsupported cut-offs.	Public /application-deadlines	deadlines.test.mjs
+official_apply	Provider destinations from published records	Verify the application window. Learner submits at the provider.	applications/open → official destination	guided-applications.test.mjs
+saved_choices	Device bookmarks and account favourites	Use a completed profile for the dashboard. Guests use device bookmarks.	me/favourites	product-finder.test.mjs
+private_application_profile	Encrypted application profile	Signed in, explicit storage consent and configured encryption key.	me/application-profile	guided-applications.test.mjs
+guided_application	Private preparation records and approved targets	Complete the profile and confirm destination. No automatic submission.	me/guided-applications	release-journey.test.mjs
+manual_application_tracker	Account applications, funding records and tasks	Profile for dashboard. Manual tasks require sign-in only.	me/applications and me/calendar/tasks	calendar.test.mjs
+funding_watch	Opt-in watch filters and reviewed event records	Sign in, opt in and choose a supported group. In-app updates only.	me/funding-watches	deadlines.test.mjs
+practice_application	Fictional course and funding forms	Practise with invented details. No real submission.	Public /applications/simulation	assistance.test.mjs
+account_data_controls	Account export and private share records	Owner authentication. Export only the current account.	me/export and me/sharing/manage	sharing.test.mjs
+source_corrections	Moderated correction queue	Sign in and supply the affected record and source. Review required.	corrections	product-finder.test.mjs
+course_comparison	Intake rules and comparable course records	Corresponding courses, usable marks and published requirements.	compare/courses	comparisons.test.mjs
+subject_scenarios	Copied marks and programme requirements	Apply a hypothetical change on a copy. Keep original marks intact.	scenarios/marks	scenario-calculations.test.mjs
+pathway_alternatives	Published study routes and fit rules	Use a published reference. Unknown costs or articulation require verification.	scenarios/routes	release-journey.test.mjs
+intake_comparison	Published campus, mode and cycle records	Comparable intakes required. Gaps are explicit.	compare/intakes	comparisons.test.mjs
+funding_comparison	Funding records and award categories	Apply coverage rules to a common budget. Separate loans and awards.	funding/budget/funding	affordability.test.mjs
+total_cost_comparison	Course costs, durations and entered estimates	Align academic years. Keep estimates distinct from confirmed prices.	funding/budget/costs	affordability.test.mjs
+residence_comparison	Entered rent, deposits, meals and support	Compare like periods and meal coverage.	funding/budget/residence	affordability.test.mjs
+planning_scenarios	Owner-specific planning scenarios	Save a plan based on published choices and recheck changed records.	me/planning-scenarios	planning-scenarios.test.mjs
+shortlist_change_monitor	Saved choices and reviewed events	Explicit preference and eligible changes. No scheduled Pro dispatch.	me/alerts/shortlist	alerts.test.mjs
+personalised_reminders	Personal deadlines, preferences and quiet hours	Dated supported event and opt-in. Automatic delivery pending.	me/alerts/reminders	alerts.test.mjs
+saved_search_updates	Saved criteria and reviewed funding changes	Matching criteria and opt-in. Automatic delivery pending.	me/alerts/searches	alerts.test.mjs
+change_digest	Reviewed events and in-app digest state	Requires the shortlist monitor. Dispatch remains unscheduled.	me/alerts/digest	alerts.test.mjs
+personal_deadline_calendar	Pinned source dates and private plan	Use applicable published dates. Manual tasks remain Free.	me/calendar/agenda	calendar.test.mjs
+provider_document_checklists	Provider guidance and checked items	Provider-specific document evidence required. Confirm conditional items.	me/calendar/checklists	calendar.test.mjs
+application_timeline	Application history and learner tasks	Signed-in records. Self-reported progress cannot establish acceptance.	me/calendar/timeline	calendar.test.mjs
+calendar_export	Selected calendar events	Eligible dated items for an ICS file. No live sync.	me/calendar/export	calendar.test.mjs
+portal_assisted_fill	No approved external adapters	No supported real portal. All audiences denied.	Planned feature gate only	assistance.test.mjs
+reusable_preparation_packs	Private approved answers and preparation records	Complete profile and confirm fields for a supported target.	me/application-companion	application-review.test.mjs
+editable_pdf_drafts	Compatible PDF fields and approved answers	Use supported forms only. Check every draft before reuse.	me/application-review?view=pdf	application-review.test.mjs
+paired_application_companion	Pairing and short-lived permissions	Fictional practice only. Pair with consent and revoke after use.	me/application-companion	assistance-extension.test.mjs
+comparison_pack	Selected course and funding comparison data	Both comparison permissions and comparable data required.	me/comparison-report	application-review.test.mjs
+shared_study_plan	Fixed, approved snapshot and recipient permission	Adult profile, one signed-in recipient, expiry and revocation.	me/sharing/create	sharing.test.mjs
+application_readiness_check	Required fields and saved preparation	Consent and source coverage required. Institution makes the decision.	me/application-review?view=readiness	application-review.test.mjs
+mobile_application_companion	Same-tab fictional forms and permissions	Eligible paired practice. Physical mobile compatibility remains unverified.	me/application-companion	assistance-client.test.mjs
+resource_library	Published library catalogue and asset links	Publisher availability varies. Saving bookmarks requires sign-in.	Public /resources and me/resource-bookmarks	library-render.test.mjs
+study_pack	Published papers, matching assets and private progress	Supported grade, subject, session, language and paper. Sign in to resume.	Public /resources/study-pack and me/resource-bookmarks/{id}	study-pack.test.mjs

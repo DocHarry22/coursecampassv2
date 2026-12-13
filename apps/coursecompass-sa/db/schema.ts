@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { check, foreignKey, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { adminRoleValues, type AdminRole } from "@/lib/admin-permissions";
 
 // New application data is owned by the authenticated account ID. Sensitive
@@ -46,6 +46,101 @@ export const userAccounts = sqliteTable(
     check("user_accounts_status_check", sql`${table.status} IN ('active','suspended')`),
   ],
 );
+
+export const resourceBookmarks = sqliteTable("resource_bookmarks", {
+  ownerId: text("owner_id").notNull().references(() => userAccounts.id, { onDelete: "cascade" }),
+  resourceId: text("resource_id").notNull(),
+  createdAt: text("created_at").notNull(),
+}, (table) => [primaryKey({ columns: [table.ownerId, table.resourceId] })]);
+
+// Hypothetical plans keep their own snapshots; they never update real marks or favourites.
+export const planningScenarios = sqliteTable("planning_scenarios", {
+  id: text("id").primaryKey(),
+  ownerId: text("owner_id").notNull().references(() => userAccounts.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  kind: text("kind", { enum: ["preferred", "backup", "lower-cost"] }).notNull(),
+  revision: integer("revision").notNull().default(1),
+  choicesJson: text("choices_json").notNull(),
+  baselineJson: text("baseline_json"),
+  scenarioJson: text("scenario_json"),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [
+  index("planning_scenarios_owner_idx").on(table.ownerId, table.updatedAt),
+  check("planning_scenarios_kind_check", sql`${table.kind} IN ('preferred','backup','lower-cost')`),
+  check("planning_scenarios_revision_check", sql`${table.revision} >= 1`),
+]);
+
+export const libraryPackProgress = sqliteTable("library_pack_progress", {
+  ownerId: text("owner_id").notNull(),
+  resourceId: text("resource_id").notNull(),
+  language: text("language").notNull(),
+  completed: text("completed_json").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [
+  primaryKey({ columns: [table.ownerId, table.resourceId, table.language] }),
+  foreignKey({
+    columns: [table.ownerId, table.resourceId],
+    foreignColumns: [resourceBookmarks.ownerId, resourceBookmarks.resourceId],
+  }).onDelete("cascade"),
+]);
+
+export const resourceContributions = sqliteTable("resource_contributions", {
+  id: text("id").primaryKey(),
+  ownerId: text("owner_id").references(() => userAccounts.id, { onDelete: "set null" }),
+  kind: text("kind").notNull(),
+  status: text("status").notNull(),
+  resourceId: text("resource_id"),
+  payload: text("payload_json").notNull(),
+  sourceKey: text("source_key"),
+  revision: integer("revision").notNull(),
+  lastEventId: text("last_event_id").notNull(),
+  feedback: text("feedback").notNull(),
+  consentVersion: text("consent_version"),
+  createdAt: text("created_at").notNull(),
+  submittedAt: text("submitted_at"),
+  updatedAt: text("updated_at").notNull(),
+}, (table) => [
+  index("resource_contribution_owner_idx").on(table.ownerId, table.updatedAt),
+  index("resource_contribution_status_idx").on(table.status, table.updatedAt),
+  index("resource_contribution_source_idx").on(table.sourceKey),
+  index("resource_contribution_target_idx").on(table.resourceId),
+  uniqueIndex("resource_contribution_published_link_idx").on(table.sourceKey)
+    .where(sql`${table.kind} = 'link' AND ${table.status} = 'published'`),
+  check("resource_contribution_kind_check", sql`${table.kind} IN ('link','correction','request','report')`),
+  check("resource_contribution_status_check", sql`${table.status} IN ('draft','submitted','in_review','changes_requested','published','declined','withdrawn','resolved')`),
+]);
+
+export const resourceContributionEvents = sqliteTable("resource_contribution_events", {
+  id: text("id").primaryKey(),
+  contributionId: text("contribution_id").notNull().references(() => resourceContributions.id, { onDelete: "cascade" }),
+  actorId: text("actor_id").references(() => userAccounts.id, { onDelete: "set null" }),
+  action: text("action").notNull(),
+  status: text("status").notNull(),
+  detail: text("detail_json").notNull(),
+  createdAt: text("created_at").notNull(),
+}, (table) => [index("resource_contribution_events_idx").on(table.contributionId, table.createdAt)]);
+
+export const resourceContributionEditions = sqliteTable("resource_contribution_editions", {
+  contributionId: text("contribution_id").primaryKey().references(() => resourceContributions.id, { onDelete: "cascade" }),
+  resourceId: text("resource_id").notNull(),
+  publicData: text("public_json").notNull(),
+  publishedAt: text("published_at").notNull(),
+}, (table) => [index("resource_contribution_editions_idx").on(table.resourceId, table.publishedAt)]);
+
+export const resourceContributionLedger = sqliteTable("resource_contribution_ledger", {
+  id: text("id").primaryKey(),
+  contributionId: text("contribution_id").notNull().references(() => resourceContributions.id, { onDelete: "cascade" }),
+  ownerId: text("owner_id").references(() => userAccounts.id, { onDelete: "set null" }),
+  points: integer("points").notNull(),
+  reason: text("reason").notNull(),
+  day: text("day").notNull(),
+  createdAt: text("created_at").notNull(),
+}, (table) => [
+  index("resource_contribution_ledger_owner_idx").on(table.ownerId, table.day),
+  index("resource_contribution_ledger_event_idx").on(table.contributionId),
+  check("resource_contribution_ledger_nonzero", sql`${table.points} != 0`),
+]);
 
 export const adminPermissions = sqliteTable(
   "admin_permissions",
@@ -452,3 +547,139 @@ export const companionDevices=sqliteTable("companion_devices",{
 export const companionGrants=sqliteTable("companion_grants",{
  id:text("id").primaryKey(),ownerId:text("owner_id").notNull().references(()=>userAccounts.id,{onDelete:"cascade"}),planId:text("plan_id").notNull().references(()=>companionPlans.id,{onDelete:"cascade"}),deviceId:text("device_id").notNull().references(()=>companionDevices.id,{onDelete:"cascade"}),tokenHash:text("token_hash").notNull(),adapterJson:text("adapter_json").notNull(),keysJson:text("keys_json").notNull(),consentVersion:text("consent_version").notNull(),expiresAt:text("expires_at").notNull(),createdAt:text("created_at").notNull(),consumedAt:text("consumed_at")
 },t=>[uniqueIndex("companion_grant_token_idx").on(t.tokenHash),index("companion_grant_owner_idx").on(t.ownerId)]);
+
+// Only confirmed changes enter this ledger. The last sequence is authoritative.
+const accountOwner = () => text("owner_id").notNull().references(() => userAccounts.id, { onDelete: "cascade" });
+export const subscriptionEvents = sqliteTable("subscription_events", {
+  sequence: integer("sequence").primaryKey({ autoIncrement: true }),
+  eventId: text("event_id").notNull().unique(), owner: accountOwner(),
+  plan: text("plan").notNull(), status: text("status").notNull(),
+  expires: text("expires_at"), created: text("created_at").notNull(),
+  revision: text("revision").notNull(),
+}, t => [index("subscription_owner").on(t.owner, t.sequence)]);
+export const featureGrants = sqliteTable("feature_grants", {
+  id: text("id").primaryKey(), owner: accountOwner(), feature: text("feature"),
+  plan: text("plan"), source: text("source").notNull(),
+  expires: text("expires_at"), revoked: text("revoked_at"),
+}, t => [index("benefit_owner").on(t.owner)]);
+export const planPreviews = sqliteTable("plan_previews", {
+  digest: text("digest").primaryKey(), owner: accountOwner(),
+  mode: text("mode").notNull(), expires: text("expires_at").notNull(),
+});
+
+// Each check keeps its own result and the last accepted fingerprint.
+// Publisher locks bound concurrent requests across Worker instances.
+export const librarySourceChecks = sqliteTable("library_source_checks", {
+  id: text("id").primaryKey(),
+  url: text("url").notNull(),
+  host: text("host").notNull(),
+  status: text("status").notNull(),
+  code: integer("http_code"),
+  fingerprint: text("fingerprint"),
+  baseline: text("baseline"),
+  started: text("started_at").notNull(),
+  retryAt: text("retry_at").notNull(),
+  actor: text("actor_id").references(() => userAccounts.id, { onDelete: "set null" }),
+  reviewedAt: text("reviewed_at"),
+  reviewer: text("reviewer_id").references(() => userAccounts.id, { onDelete: "set null" }),
+  note: text("review_note"),
+}, t => [
+  index("library_checks_url").on(t.url, t.started),
+  index("library_checks_host").on(t.host, t.started),
+]);
+
+export const libraryDemand = sqliteTable("library_demand", {
+  day: text("day").notNull(),
+  topic: text("topic").notNull(),
+  count: integer("count").notNull(),
+}, t => [primaryKey({ columns: [t.day, t.topic] })]);
+
+// Track staged objects independently so an interrupted write or account removal
+// leaves a deletion job even after its contribution row disappears.
+export const libraryDocuments = sqliteTable("library_documents", {
+  id: text("id").primaryKey(),
+  objectKey: text("object_key").notNull().unique(),
+  ownerId: text("owner_id").references(() => userAccounts.id, { onDelete: "set null" }),
+  contentHash: text("content_hash").notNull(),
+  fileHash: text("file_hash"),
+  pages: integer("pages").notNull(),
+  state: text("state").notNull(),
+  createdAt: text("created_at").notNull(),
+}, (t) => [
+  uniqueIndex("library_documents_hash").on(t.contentHash),
+  index("library_documents_owner").on(t.ownerId, t.createdAt),
+]);
+
+// Append-only staff journal. Publication is the newest publish/restore row.
+// A draft's sequence is also the optimistic concurrency token.
+export const planRevisions = sqliteTable("plan_revisions", {
+  sequence: integer("sequence").primaryKey({autoIncrement:true}),
+  token: text("token").notNull().unique(),
+  action: text("action").notNull(),
+  base: integer("base").notNull(),
+  source: integer("source"),
+  actor: text("actor").notNull(),
+  reason: text("reason").notNull(),
+  created: text("created_at").notNull(),
+  policy: text("policy").notNull(),
+}, t => [index("plan_action_sequence").on(t.action,t.sequence)]);
+export const planPreviewPins = sqliteTable("plan_preview_pins", {
+  digest: text("digest").primaryKey().references(()=>planPreviews.digest,{onDelete:"cascade"}),
+  revision: integer("revision").notNull().references(()=>planRevisions.sequence),
+});
+// Private continuity rights are separate from staff-visible audit data.
+export const retainedFeatures = sqliteTable("retained_features", {
+  owner: accountOwner(), revision: integer("revision").notNull().references(()=>planRevisions.sequence),
+  feature: text("feature").notNull(), minimum: text("minimum").notNull(),
+  basis: text("basis").notNull(), expires: text("expires_at"),
+}, t=>[primaryKey({columns:[t.owner,t.revision,t.feature,t.basis]})]);
+
+// One versioned workspace per owner. Tracker rows remain authoritative for application status.
+export const applicationPlans=sqliteTable("application_plans",{
+  owner:accountOwner().primaryKey(),
+  revision:integer("revision").notNull(),
+  data:text("data_json").notNull(),
+  updated:text("updated_at").notNull(),
+});
+
+// Only opt-in rules hold baselines. Evidence is attached to the existing private inbox.
+export const alertRules=sqliteTable("alert_rules",{
+  id:text("id").primaryKey(),owner:accountOwner(),kind:text("kind").notNull(),
+  selector:text("selector").notNull(),enabled:integer("enabled").notNull().default(1),
+  baseline:text("baseline").notNull(),revision:integer("revision").notNull().default(1),
+  created:text("created_at").notNull(),checked:text("checked_at"),
+},t=>[uniqueIndex("alert_rule_scope").on(t.owner,t.kind,t.selector)]);
+export const alertHours=sqliteTable("alert_hours",{
+  owner:accountOwner().primaryKey(),start:integer("start_hour").notNull(),end:integer("end_hour").notNull(),
+});
+export const alertDetails=sqliteTable("alert_details",{
+  id:text("notification_id").primaryKey().references(()=>fundingNotifications.id,{onDelete:"cascade"}),
+  evidence:text("evidence").notNull(),dismissed:text("dismissed_at"),
+});
+
+// A code identifies a willing reader. It is never an access credential.
+export const studyReviewCodes = sqliteTable("study_review_codes", {
+  recipientId:text("recipient_id").primaryKey().references(()=>userAccounts.id,{onDelete:"cascade"}),
+  codeHash:text("code_hash").notNull().unique(),
+  expiresAt:text("expires_at").notNull(),
+});
+
+export const studyShares = sqliteTable("study_shares", {
+  id:text("id").primaryKey(),
+  ownerId:text("owner_id").notNull().references(()=>userAccounts.id,{onDelete:"cascade"}),
+  planId:text("plan_id").notNull().references(()=>planningScenarios.id,{onDelete:"cascade"}),
+  recipientId:text("recipient_id").notNull().references(()=>userAccounts.id,{onDelete:"cascade"}),
+  codeHash:text("code_hash").notNull().unique(),
+  codeEnd:text("code_end").notNull(),
+  snapshot:text("snapshot").notNull(),
+  permission:text("permission").notNull(),
+  consentVersion:text("consent_version").notNull(),
+  createdAt:text("created_at").notNull(),
+  expiresAt:text("expires_at").notNull(),
+  revokedAt:text("revoked_at"),
+}, t=>[
+  index("study_share_sender_idx").on(t.ownerId,t.expiresAt),
+  index("study_share_reader_idx").on(t.recipientId,t.expiresAt),
+  check("study_share_different_accounts",sql`${t.ownerId} <> ${t.recipientId}`),
+  check("study_share_end",sql`${t.expiresAt} > ${t.createdAt}`),
+]);

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { admissionScoreRules, officialProgrammeRequirements } from "@/lib/admission-rules";
 import { contentText, getPublishedContent } from "@/lib/managed-content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/aps-methods" },
   title: "How South African universities calculate APS",
   description: "Compare official, source-linked APS, AP, FPS, Applicant Score and faculty selection methods for South African universities and TVET colleges.",
 };
@@ -26,6 +26,7 @@ export default async function ApsMethodsPage() {
       </section>
       <section className="section-shell content-section">
         <div className="preview-notice"><strong>Important distinction</strong><span>Minimum requirements make an application eligible for consideration; they rarely guarantee admission. Faculty selection, capacity, ranking and current final results still matter.</span></div>
+        <p><Link className="text-link" href="/resources/methodology#admission-scores">See the worked APS calculation and applicable versions</Link></p>
         <div className="section-heading-row" style={{ marginTop: "4rem", marginBottom: "2rem" }}><div><span className="section-number">VERIFIED METHODS</span><h2>Score systems we can <em>show our work for.</em></h2></div><p>Every verified card names the academic year, official source and exact section used.</p></div>
         <div className="directory-grid">
           {verified.map((rule) => (

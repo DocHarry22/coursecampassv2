@@ -1,0 +1,17 @@
+.share-pages .page-picker, .share-pages .page-proof {
+  min-width: 0;
+  padding: clamp(.8rem, 3vw, 1.5rem);
+  display: grid;
+  gap: .8rem;
+  justify-items: center;
+  background: #eff6ff;
+  color: #15335a;
+  border: 1px dashed #7895b6;
+  border-radius: 1rem;
+}
+.share-pages .page-picker label { width: min(100%, 26rem); min-width: 0; }
+.share-pages .page-picker input { max-width: 100%; }
+.share-pages .page-proof canvas { width: min(100%, 34rem); height: auto; box-shadow: 0 2px 10px #152c4626; }
+.share-pages .resource-actions { align-items: center; }
+.share-pages .button:disabled { opacity: .55; cursor: default; }
+.share-pages form, .share-pages .page-proof { grid-template-columns: minmax(0,1fr); }

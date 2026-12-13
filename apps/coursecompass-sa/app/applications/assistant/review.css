@@ -1,0 +1,20 @@
+.companion {overflow-wrap:anywhere}
+.companion :is(fieldset,.guided-panel,label,.guided-grid,.guided-actions){min-width:0;max-width:100%}
+.companion :is(select,input,button,.button){max-width:100%;min-width:0}
+.companion :is(button,.button){white-space:normal;height:auto;min-height:44px}
+.companion :is(.guided-actions,.breadcrumb){display:flex;flex-wrap:wrap;gap:.8rem}
+.companion .guided-actions{margin-block:1rem}
+.companion summary{cursor:pointer;padding-block:1rem;font-weight:700}
+.companion dd{margin:0 0 .6rem}
+.companion dt{font-weight:700}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.review-grid section{padding:1rem;border:1px solid #879bac66;border-radius:14px;border-top:4px solid #c6652f}
+.review-grid section+section{border-top-color:#7287b2}
+.review-grid section:last-child{border-top-color:#198476}
+.review-grid h3{margin:0 0 1rem;font-size:1.08rem}
+.review-grid a,.companion .guided-actions a{text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.review-grid ul{padding-left:1.15rem}
+.review-grid li{margin:.5rem 0}
+.companion :focus-visible{outline:3px solid #3183dc;outline-offset:3px}
+@media(max-width:800px){.review-grid,.companion .guided-grid{grid-template-columns:minmax(0,1fr)}.companion fieldset{margin-inline:0}}
+@media(prefers-reduced-motion:reduce){.companion *{transition:none!important;animation:none!important}}

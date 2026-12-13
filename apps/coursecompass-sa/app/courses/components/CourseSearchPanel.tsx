@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Filter, Search, SlidersHorizontal, X } from "lucide-react";
 import type { CourseSearchParams, CourseSuggestion } from "@/lib/courses/course-types";
-import { filterDefinitions, optionLabel, sortOptions } from "./course-options";
+import { type Filters, sortOptions } from "./course-options";
 
 interface SearchPanelProps {
+  filters: Filters;
   params: CourseSearchParams;
   queryInput: string;
   suggestions: CourseSuggestion[];
@@ -18,9 +19,9 @@ interface SearchPanelProps {
   onMobileOpenChange: (open: boolean) => void;
 }
 
-function FilterControls({ params, onChange, includeSort = true }: { params: CourseSearchParams; onChange: (patch: Partial<CourseSearchParams>) => void; includeSort?: boolean }) {
+function FilterControls({ filters:filterDefinitions, params, onChange, includeSort = true }: { filters:Filters; params: CourseSearchParams; onChange: (patch: Partial<CourseSearchParams>) => void; includeSort?: boolean }) {
   return <div className="courses-filter-grid">
-    {filterDefinitions.map((filter) => <label className={filter.key === "institution" ? "course-institution-filter" : undefined} key={filter.key}><span>{filter.label}</span><select disabled={filter.key === "aps" && !params.institution} value={params[filter.key]} onChange={(event) => onChange({ [filter.key]: event.target.value, ...(filter.key === "institution" ? {aps:""} : {}), page: 1 })}>{filter.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
+    {filterDefinitions.map((filter) => <label className={filter.key === "institution" ? "course-institution-filter" : undefined} key={filter.key}><span>{filter.label}</span><select disabled={filter.disabled} value={params[filter.key]} onChange={(event) => onChange({ [filter.key]: event.target.value, ...(filter.key === "institution" ? {aps:""} : {}), page: 1 })}>{filter.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
     {includeSort ? <label><span>Sort By</span><select value={params.sort} onChange={(event) => onChange({ sort: event.target.value, page: 1 })}>{sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label> : null}
   </div>;
 }
@@ -31,7 +32,7 @@ export function CourseSearchPanel(props: SearchPanelProps) {
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const activeCount = [params.institution, params.query, params.field, params.qualification, params.aps, params.studyMode, params.duration].filter(Boolean).length;
+  const activeCount = [params.query,...props.filters.map(f=>params[f.key])].filter(Boolean).length;
 
   useEffect(() => {
     const listener = (event: MouseEvent) => { if (!rootRef.current?.contains(event.target as Node)) setSuggestionsOpen(false); };
@@ -69,7 +70,7 @@ export function CourseSearchPanel(props: SearchPanelProps) {
 
   return <section className="courses-search-card cc-card" aria-label="Search and filter courses">
     <div className="courses-search-row" ref={rootRef}>
-      <form role="search" onSubmit={(event) => { event.preventDefault(); onSearch(); }}>
+      <form role="search" onSubmit={(event) => { event.preventDefault(); setSuggestionsOpen(false); onSearch(); }}>
         <Search size={18} />
         <label className="sr-only" htmlFor="course-search">Search courses</label>
         <input id="course-search" role="combobox" autoComplete="off" placeholder="Search for courses, keywords or institutions..." value={queryInput} onChange={(event) => { onQueryInput(event.target.value); setSuggestionsOpen(event.target.value.trim().length >= 2); setActiveSuggestion(-1); }} onFocus={() => setSuggestionsOpen(queryInput.trim().length >= 2)} onKeyDown={handleKeyDown} aria-autocomplete="list" aria-controls="course-suggestions" aria-expanded={suggestionsOpen} />
@@ -79,21 +80,21 @@ export function CourseSearchPanel(props: SearchPanelProps) {
       {suggestionsOpen ? <div className="courses-suggestions" id="course-suggestions" role="listbox" aria-label="Course search suggestions">{suggestionsLoading ? <div className="courses-suggestion-loading">Finding suggestions…</div> : suggestions.length ? [...grouped.entries()].map(([group, items]) => <div key={group}><strong>{group}</strong>{items.map((item) => { const index = suggestions.indexOf(item); return <button className={index === activeSuggestion ? "is-active" : ""} key={item.id} role="option" aria-selected={index === activeSuggestion} onMouseDown={(event) => event.preventDefault()} onClick={() => chooseSuggestion(item)}><Search size={14} />{item.label}</button>; })}</div>) : <div className="courses-suggestion-loading">No suggestions yet</div>}</div> : null}
       <button className="courses-mobile-filter-button" onClick={() => onMobileOpenChange(true)} type="button"><SlidersHorizontal size={18} /> Filters {activeCount ? <span>{activeCount}</span> : null}</button>
     </div>
-    <div className="courses-desktop-filters"><FilterControls params={params} onChange={onChange} /></div>
-    <p className="helper-text">APS scales differ. Choose one institution to filter by its score; use the marks checker to compare institutions.</p><ActiveCourseFilters params={params} onChange={onChange} onClear={onClear} />
+    <div className="courses-desktop-filters"><FilterControls filters={props.filters} params={params} onChange={onChange} /></div>
+    <p className="helper-text">Choose an institution to filter by its APS. Trades use provider entry rules.</p><ActiveCourseFilters filters={props.filters} params={params} onChange={onChange} onClear={onClear} />
     <dialog className="courses-filter-dialog" ref={dialogRef} onCancel={(event) => { event.preventDefault(); onMobileOpenChange(false); }} onClose={() => onMobileOpenChange(false)} aria-labelledby="mobile-course-filters-title">
       <div className="courses-dialog-heading"><div><Filter size={19} /><h2 id="mobile-course-filters-title">Filter courses</h2></div><button aria-label="Close filters" onClick={() => onMobileOpenChange(false)}><X size={20} /></button></div>
-      <FilterControls params={params} onChange={onChange} />
+      <FilterControls filters={props.filters} params={params} onChange={onChange} />
       <div className="courses-dialog-actions"><button type="button" onClick={onClear}>Clear all</button><button type="button" onClick={() => onMobileOpenChange(false)}>Show results</button></div>
     </dialog>
   </section>;
 }
 
-export function ActiveCourseFilters({ params, onChange, onClear }: { params: CourseSearchParams; onChange: (patch: Partial<CourseSearchParams>) => void; onClear: () => void }) {
+export function ActiveCourseFilters({ filters:filterDefinitions, params, onChange, onClear }: { filters:Filters; params: CourseSearchParams; onChange: (patch: Partial<CourseSearchParams>) => void; onClear: () => void }) {
   const filters = [
     params.query ? { key: "query", label: `“${params.query}”` } : null,
-    ...filterDefinitions.map((item) => params[item.key] ? { key: item.key, label: optionLabel(item.key, params[item.key]) } : null),
+    ...filterDefinitions.map((item) => params[item.key] ? { key: item.key, label: item.options.find(([v])=>v===params[item.key])?.[1] ?? params[item.key] } : null),
   ].filter(Boolean) as Array<{ key: keyof CourseSearchParams; label: string }>;
   if (!filters.length) return null;
-  return <div className="courses-active-filters" aria-label={`${filters.length} active filters`}><span>{filters.length} active</span>{filters.map((filter) => <button key={filter.key} onClick={() => onChange({ [filter.key]: "", page: 1 })}>{filter.label}<X size={13} aria-hidden="true" /></button>)}<button className="courses-clear-all" onClick={onClear}>Clear all filters</button></div>;
+  return <div className="courses-active-filters" aria-label={`${filters.length} active filters`}><span>{filters.length} active</span>{filters.map((filter) => <button key={filter.key} onClick={() => onChange({ [filter.key]: "", ...(filter.key==="institution"?{aps:""}:{}), page: 1 })}>{filter.label}<X size={13} aria-hidden="true" /></button>)}<button className="courses-clear-all" onClick={onClear}>Clear all filters</button></div>;
 }

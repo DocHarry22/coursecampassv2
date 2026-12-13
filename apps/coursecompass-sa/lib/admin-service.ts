@@ -1,3 +1,6 @@
+import { offeringKeys, offeringSchema } from "@/lib/catalogue/model";
+import { existingKeys } from "@/lib/catalogue/server";
+import { reviewBatch } from "@/lib/catalogue/study-routes";
 import { ensureDatabaseSchema, getD1, parseJson } from "@/db/runtime";
 import { adminSeedEnabled, ensureAdminDevelopmentSeedData } from "@/db/admin-seed";
 import {
@@ -199,6 +202,20 @@ export async function verifyAdminResource(resource: AdminResourceName, id: strin
   const sourceUrl = cleanString(input.sourceUrl ?? (existing.payload as Record<string, unknown>).officialSourceUrl ?? (existing.payload as Record<string, unknown>).officialCourseUrl, 500);
   const academicYear = cleanString(input.academicYear ?? (existing.payload as Record<string, unknown>).academicYear, 12);
   if (!/^https:\/\//i.test(sourceUrl) || !/^20\d{2}$/.test(academicYear)) throw new AdminServiceError(422, "VERIFICATION_SOURCE_REQUIRED", "Verification requires an official HTTPS source and academic year.");
+  if (resource==="courses" && existing.payload.catalogueVersion===1) {
+    const parsed=offeringSchema.safeParse(existing.payload);
+    if (!parsed.success || parsed.data.id!==id || academicYear!==String(parsed.data.intakeYear) ||
+        !parsed.data.sources.some(s=>s.kind==="requirements" && s.year===parsed.data.intakeYear &&
+          (s.url===sourceUrl || parsed.data.officialCourseUrl===sourceUrl)))
+      throw new AdminServiceError(422,"CATALOGUE_SOURCE_REQUIRED","Check the offering, intake and official requirements URL.");
+    if (parsed.data.confidence) {
+      try { reviewBatch([parsed.data]); }
+      catch { throw new AdminServiceError(422,"CATALOGUE_REVIEW_REQUIRED","Recheck source details, dates and field confidence."); }
+    }
+    const keys=await existingKeys(getD1(),parsed.data.intakeYear,id);
+    if (offeringKeys(parsed.data).some(k=>keys.has(k)))
+      throw new AdminServiceError(409,"DUPLICATE_OFFERING","Review the existing programme for this intake, campus and study mode.");
+  }
   const now = new Date().toISOString();
   const verificationId = crypto.randomUUID();
   await getD1().prepare(

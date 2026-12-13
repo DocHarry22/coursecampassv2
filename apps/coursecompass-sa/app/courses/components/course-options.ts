@@ -1,25 +1,34 @@
-export const fieldOptions = [
-  ["", "All Fields"], ["information-technology", "Information Technology"], ["engineering", "Engineering"], ["business-and-management", "Business and Management"], ["health-sciences", "Health Sciences"], ["education", "Education"], ["law", "Law"], ["natural-sciences", "Natural Sciences"], ["humanities", "Humanities"], ["agriculture", "Agriculture"], ["built-environment", "Built Environment"],
-] as const;
-export const qualificationOptions = [
-  ["", "All Qualifications"], ["bachelors-degree", "Bachelor’s Degree"], ["diploma", "Diploma"], ["higher-certificate", "Higher Certificate"], ["advanced-diploma", "Advanced Diploma"], ["honours-degree", "Honours Degree"], ["masters-degree", "Master’s Degree"], ["doctorate", "Doctorate"], ["short-course", "Short Course"], ["professional-certification", "Professional Certification"],
-] as const;
-export const institutionOptions = [["", "All published institutions"],["nwu","North-West University"],["up","University of Pretoria"],["uj","University of Johannesburg"],["wits","University of the Witwatersrand"]] as const;
-export const apsOptions = [["", "All Scores"], ["20", "Up to APS 20"], ["25", "Up to APS 25"], ["28", "Up to APS 28"], ["30", "Up to APS 30"], ["32", "Up to APS 32"], ["34", "Up to APS 34"], ["36", "Up to APS 36"], ["35","Up to APS 35"], ["40", "Up to APS 40"], ["42","Up to APS 42"], ["50","Up to APS 50"], ["56","Up to APS 56"]] as const;
-export const modeOptions = [["", "All Modes"], ["full-time", "Full-time"], ["part-time", "Part-time"], ["online", "Online"], ["distance-learning", "Distance Learning"], ["hybrid", "Hybrid"]] as const;
-export const durationOptions = [["", "Any Duration"], ["under-1", "Less than 1 year"], ["1", "1 year"], ["2", "2 years"], ["3", "3 years"], ["4", "4 years"], ["5-plus", "5 years or more"]] as const;
+import { fieldLabel, type DiscoveryRow } from "@/lib/catalogue/discovery";
+import type { CourseSearchParams } from "@/lib/courses/course-types";
 export const sortOptions = [["best-match", "Course Name A–Z"], ["lowest-aps", "Lowest listed APS (scales differ)"], ["lowest-fees", "Lowest fee scenario"], ["institution-name", "Institution Name A–Z"]] as const;
+type Option = [string,string];
+type Key = "institution"|"field"|"province"|"campus"|"qualification"|"intake"|"studyMode"|"duration"|"aps";
+export type Filters = {key:Key;label:string;options:Option[];disabled?:boolean}[];
 
-export const filterDefinitions = [
-  { key: "institution", label: "Institution", options: institutionOptions },
-  { key: "field", label: "Field", options: fieldOptions },
-  { key: "qualification", label: "Qualification", options: qualificationOptions },
-  { key: "aps", label: "APS Score", options: apsOptions },
-  { key: "studyMode", label: "Study Mode", options: modeOptions },
-  { key: "duration", label: "Duration", options: durationOptions },
-] as const;
-
-export function optionLabel(key: string, value: string): string {
-  const definition = filterDefinitions.find((item) => item.key === key);
-  return definition?.options.find(([option]) => option === value)?.[1] ?? value;
+export function publishedFilters(rows:DiscoveryRow[],params:CourseSearchParams):Filters {
+  const options = (key:Exclude<Key,"aps"|"duration">,all:string):Option[]=>{
+    const values = new Map(rows.map(row=>[row[key],key==="institution"?row.provider:
+      ["field","qualification"].includes(key)?fieldLabel(row[key]):key==="studyMode"?row.studyMode.replace(/^./,c=>c.toUpperCase()):row[key]]));
+    return [["",all], ...[...values].sort((a,b)=>a[1].localeCompare(b[1]))];
+  };
+  const scores = rows.filter(row=>row.institution===params.institution && row.aps!==null).map(row=>row.aps!);
+  const durations = [...new Set(rows.flatMap(r=>r.duration===null?[]:[r.duration<1?0:Math.min(5,r.duration)]))].sort((a,b)=>a-b);
+  const filters:Filters = [
+    {key:"institution",label:"Institution",options:options("institution","All published institutions")},
+    {key:"field",label:"Field",options:options("field","All fields")},
+    {key:"province",label:"Province",options:options("province","All provinces")},
+    {key:"campus",label:"Campus",options:options("campus","All campuses")},
+    {key:"qualification",label:"Qualification",options:options("qualification","All qualifications")},
+    {key:"intake",label:"Intake",options:options("intake","All intakes")},
+    {key:"studyMode",label:"Study mode",options:options("studyMode","All modes")},
+    {key:"duration",label:"Duration",options:[["","Any duration"],...durations.map((n):Option=>n===0?["under-1","Under 1 year"]:n===5?["5-plus","5 years or more"]:[String(n),n===1?"1 year":n+" years"])]},
+    {key:"aps",label:"Maximum listed APS",disabled:!scores.length,options:[["",!params.institution?"Select institution":scores.length?"All scores":"No APS recorded"],
+      ...[...new Set([...scores,...(scores.length?[20,25,28,30,32,34,35,36,40,42,50,56]:[])])].sort((a,b)=>a-b).map((n):Option=>[String(n),"Up to APS "+n])]}
+  ];
+  // Keep a stale deep link visible and removable, even after a withdrawal.
+  for (const f of filters) if(params[f.key] && !f.options.some(([v])=>v===params[f.key]))
+    f.options.push([params[f.key],fieldLabel(params[f.key])+" (check filter)"]);
+  const aps = filters.find(f=>f.key==="aps");
+  if (aps) aps.options.sort(([a],[b])=>Number(a)-Number(b));
+  return filters;
 }

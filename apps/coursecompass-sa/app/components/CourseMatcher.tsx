@@ -1,5 +1,7 @@
 "use client";
+import {learnerStorage} from "@/lib/access/storage";
 
+import { SaveMarks } from "./SaveMarks";
 import { CatalogueMatches } from "./catalogue/CatalogueEligibility";
 
 import Link from "next/link";
@@ -161,9 +163,9 @@ export function CourseMatcher({ mode = "full" }: CourseMatcherProps) {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const raw = window.sessionStorage.getItem("coursecompass:profile-prefill");
+      const raw = learnerStorage(true).getItem("coursecompass:profile-prefill");
       if (!raw) return;
-      window.sessionStorage.removeItem("coursecompass:profile-prefill");
+      learnerStorage(true).removeItem("coursecompass:profile-prefill");
       try {
         const saved = JSON.parse(raw) as { examStage?: unknown; subjects?: unknown };
         if (!isSubjectMarks(saved.subjects)) return;
@@ -352,6 +354,7 @@ export function CourseMatcher({ mode = "full" }: CourseMatcherProps) {
           <p>{mode === "aps" ? "Build an academic profile, compare source-linked institution methods and see every included subject." : "Add your latest marks, answer ten quick interest prompts and see ranked career and study-path examples with every gap explained."}</p>
         </div>
         <div className="matcher-trust">
+          {mode!=="aps" && <a href="/product/career-guidance#route-advice">Explore published routes without marks</a>}
           <strong>Private by default</strong>
           <span>No name, ID number, email or account. Your answers stay in this page and disappear when you close or refresh it.</span>
         </div>
@@ -433,7 +436,7 @@ export function CourseMatcher({ mode = "full" }: CourseMatcherProps) {
               <div className="panel-header"><span className="section-number">STEP 04 / REVIEW</span><h2>Ready for your route map?</h2><p>Review the summary, then generate your CourseCompass estimate and matches.</p></div>
               <div className="panel-body">
                 <div className="review-list"><div className="review-row"><span>Marks stage</span><strong>{formatLabel(examStage)}</strong></div><div className="review-row"><span>English result</span><strong>{englishSubjectId === "home-language" ? "Home Language" : englishSubjectId === "first-additional-language" ? "First Additional Language" : "Not identified"}</strong></div><div className="review-row"><span>Subjects added</span><strong>{subjectRows.length}</strong></div><div className="review-row"><span>Preferred route</span><strong>{preferredRoute === "either" ? "Any suitable route" : formatLabel(preferredRoute)}</strong></div><div className="review-row"><span>Province</span><strong>{preferredProvince || "No preference"}</strong></div><div className="review-row"><span>Relocation</span><strong>{formatLabel(relocation)}</strong></div></div>
-                <div className="privacy-confirm"><span aria-hidden="true">◇</span><div><strong>Your answers are not uploaded or saved.</strong><p className="helper-text">The page calculates cited institution methods locally and keeps exploratory catalogue records clearly labelled. This is guidance, not an admission decision.</p></div></div>
+                <div className="privacy-confirm"><span aria-hidden="true">◇</span><div><strong>Your answers stay here until you choose to save marks.</strong><p className="helper-text">The page calculates cited institution methods locally and keeps exploratory catalogue records clearly labelled. This is guidance, not an admission decision.</p></div></div>
                 <div className="preview-notice"><strong>Before you continue</strong><span>{DEMONSTRATION_DATA_NOTICE}</span></div>
               </div>
             </>
@@ -485,7 +488,7 @@ function MatcherResultsView({ results, examStage, onEdit, onStartOver }: { resul
             {results.institutionScores.map((result) => (
               <article className={`institution-score-card ${result.rule.confidence === "verified" ? "is-verified" : "is-pending"}`} key={result.rule.id}>
                 <div><span className="card-kicker">{result.rule.abbreviation} · {result.rule.source.academicYear ?? "Policy"}</span><span className="data-chip">{result.rule.confidence !== "verified" ? "Pending verification" : admissionSourceStatus(result.rule.source) === "review_due" ? "Source review due" : "Source checked"}</span></div>
-                <h3>{result.rule.scoreName}</h3>
+                <h3>{result.rule.scoreName}</h3><Link className="text-link no-print" href={`/resources/methodology#${result.rule.id}`}>How this score is calculated</Link>
                 {result.score === null ? <strong className="institution-score-value">—</strong> : <strong className="institution-score-value">{result.score}<small>{result.maximumScore ? ` / ${result.maximumScore}` : ""}</small></strong>}
                 <p>{result.score === null ? result.explanation : result.isComplete ? "Complete calculation for the subjects supplied." : "Partial calculation — add the required subjects before using it for comparison."}</p>
                 <p className="helper-text">Last checked {result.rule.source.lastVerifiedAt}. {admissionSourceStatus(result.rule.source) === "review_due" ? "Confirm the current formula with the institution." : "Verify the latest admissions notice before applying."}</p><a href={result.rule.source.url} rel="noreferrer" target="_blank">Official source ↗</a>
@@ -525,10 +528,10 @@ function MatcherResultsView({ results, examStage, onEdit, onStartOver }: { resul
         <div className="detail-grid">
           <section className="results-section"><span className="section-number">FUNDING TO VERIFY</span><h2>Possible funding routes</h2>{funding.map((item) => <div key={item.id} style={{ paddingBlock: "0.8rem", borderBottom: "1px solid var(--line)" }}><strong>{item.name}</strong><p className="helper-text">{item.provider} · {formatLabel(item.listingStatus)}</p></div>)}</section>
           <section className="results-section"><span className="section-number">DATES TO VERIFY</span><h2>Example deadline records</h2>{deadlines.map((item) => <div key={item.id} style={{ paddingBlock: "0.8rem", borderBottom: "1px solid var(--line)" }}><strong>{item.title}</strong><p className="helper-text">Stored example only · {formatLabel(item.status)}</p></div>)}</section>
-          <section className="results-section"><span className="section-number">YOUR DATA</span><h2>Anonymous &amp; temporary</h2><p>No name, account or identity number is attached. This page has not sent or saved your marks.</p></section>
+          <SaveMarks subjects={results.subjects} stage={examStage}/>
         </div>
 
-        <section className="results-section"><span className="section-number">REPORT NOTES</span><h2>Method and disclaimer</h2><p>{results.aps.methodName}. {results.aps.calculationExplanation}</p><p>{ADMISSION_GUIDANCE_NOTICE}</p><p className="helper-text">Generated for an anonymous learner on {results.generatedAt}. Data status: institution methods verified for their cited scope/year; exploratory catalogue records pending review.</p></section>
+        <section className="results-section"><span className="section-number">REPORT NOTES</span><h2>Method and disclaimer</h2><p>{results.aps.methodName}. {results.aps.calculationExplanation}</p><Link className="text-link no-print" href="/resources/methodology#general-aps">How the general estimate works</Link><p>{ADMISSION_GUIDANCE_NOTICE}</p><p className="helper-text">Generated for an anonymous learner on {results.generatedAt}. Data status: institution methods verified for their cited scope/year; exploratory catalogue records pending review.</p></section>
 
         <div className="results-actions no-print"><button className="button button-primary" onClick={() => window.print()} type="button">Print my report ↗</button><button className="button button-outline" onClick={onEdit} type="button">Edit my marks</button><button className="button button-ghost" onClick={onStartOver} type="button">Start over</button><Link className="button button-ghost" href="/programmes">Explore programmes</Link></div>
       </div>

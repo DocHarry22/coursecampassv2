@@ -1,0 +1,153 @@
+{
+  "as_of_SAST": "2026-12-13",
+  "status": "HOLD",
+  "sites_candidate": "db5dd542ec0f9ee009b72752b7585a6eb3c34501",
+  "app_tree": "2c4e75c5684a26860b113bd46f501c9373d6d440",
+  "app_files": 561,
+  "lockfile_sha256": "c8b952b729116052dbe80c69fd9e02747d1c505628aa507a615aff6e33e128a2",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "isolated": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "tests_passed": 374,
+    "failed": 0,
+    "skipped": 0,
+    "workers": 2,
+    "access_cases": 294,
+    "allowed_by_mode": {
+      "guest": 17,
+      "free": 25,
+      "plus": 33,
+      "pro": 41,
+      "ultra": 48,
+      "inspection": 48
+    },
+    "journeys": [
+      {
+        "test": "Guest discovery",
+        "status": "PASS"
+      },
+      {
+        "test": "Full marks",
+        "status": "PASS"
+      },
+      {
+        "test": "Missing marks",
+        "status": "PASS"
+      },
+      {
+        "test": "No published match",
+        "status": "PASS"
+      },
+      {
+        "test": "Alternative \u00b7 7 marks",
+        "status": "PASS"
+      },
+      {
+        "test": "Alternative \u00b7 2 marks",
+        "status": "PASS"
+      },
+      {
+        "test": "Study pack",
+        "status": "PASS"
+      },
+      {
+        "test": "Fee evidence",
+        "status": "PASS"
+      },
+      {
+        "test": "Funding",
+        "status": "PASS"
+      },
+      {
+        "test": "Saved application and handoff",
+        "status": "PASS"
+      },
+      {
+        "test": "Return and downgrade",
+        "status": "PASS"
+      },
+      {
+        "test": "Repeat \u00b7 two marks",
+        "status": "PASS"
+      },
+      {
+        "test": "Repeat \u00b7 no published route",
+        "status": "PASS"
+      },
+      {
+        "test": "Slow response",
+        "status": "PASS"
+      }
+    ],
+    "crawl": {
+      "destinations": 546,
+      "failures": 0,
+      "metadata": 35,
+      "fragments": 106
+    },
+    "migration_files": [
+      {
+        "file": "0012_study_pack.sql",
+        "sha256": "949854d8a7007698d54ef000674725f60ceab3454b9f1e71d6d239e325eb462f",
+        "new_tables": 1,
+        "result": "PASS"
+      },
+      {
+        "file": "0013_plan_registry.sql",
+        "sha256": "f9d5919661e7f2717238ab4b5fb63c585fa36c07ee2108af08980e838706034b",
+        "new_tables": 3,
+        "result": "PASS"
+      },
+      {
+        "file": "0014_confused_maelstrom.sql",
+        "sha256": "782a23c8b53992b902bc666ed82e289a1dc5e4633a9eb445a78bc05925adbb72",
+        "new_tables": 1,
+        "result": "PASS"
+      },
+      {
+        "file": "0015_colossal_diamondback.sql",
+        "sha256": "dd90074dbc666870928178da073d2ea685069a0fbdb86dcda142a2528f1ddf40",
+        "new_tables": 1,
+        "result": "PASS"
+      },
+      {
+        "file": "0016_alerts.sql",
+        "sha256": "4ab828ac2281f5dbd347089de74f8dc928d4862fce35f5a72fe1d390f7137eda",
+        "new_tables": 3,
+        "result": "PASS"
+      },
+      {
+        "file": "0017_study_shares.sql",
+        "sha256": "1307ec77dcc894b63bfbacc51d9eb7133ce602d5af12ee516081ff399193c337",
+        "new_tables": 2,
+        "result": "PASS"
+      }
+    ],
+    "synthetic_restore": "PASS",
+    "app_switch": "PASS for scoped synthetic records"
+  },
+  "external_retrieval": {
+    "resource_formats": {
+      "text/html": 44,
+      "application/pdf": 65,
+      "unconfirmed": 15
+    },
+    "funding_formats": {
+      "text/html": 26,
+      "unconfirmed": 25,
+      "application/pdf": 4,
+      "excluded": 4
+    }
+  },
+  "production": {
+    "schema_parity": "BLOCKED",
+    "recovery": "BLOCKED",
+    "hosted_auth": "BLOCKED",
+    "desktop_and_physical_phones": "BLOCKED",
+    "source_freshness": "BLOCKED",
+    "publication": "NOT RUN",
+    "live_smoke": "NOT RUN"
+  }
+}

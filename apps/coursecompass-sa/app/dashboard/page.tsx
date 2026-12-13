@@ -1,7 +1,15 @@
+import {availableViews} from "@/lib/funding/budget-server";
+import {Tray} from "@/app/compare/Tray";
+import {trayForPage} from "@/lib/catalogue/comparison-server";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { requireAppUser } from "@/lib/server-auth";
 import { requireApplicationProfile } from "@/lib/applications/onboarding";
+import {toolAction} from "@/lib/access/tool-actions";
+import {releaseText} from "@/lib/access/directory";
+import {learnerFeatures} from "@/lib/learner-features";
+import {getUserEntitlements} from "@/lib/access/server";
+import {getFeatureAccess,ids,planInfo} from "@/lib/access/policy";
 import { DashboardClient } from "./DashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -17,12 +25,18 @@ export const metadata: Metadata = {
   },
 };
 
-async function ProtectedDashboard() {
-  const user = await requireAppUser("/dashboard");
-  await requireApplicationProfile(user.id, "/dashboard");
-  return <DashboardClient signedInUser={{ displayName: user.displayName, email: user.email, role: user.role, adminRole: user.adminRole }} />;
-}
-
-export default function DashboardPage() {
-  return <Suspense fallback={<section className="section-shell dashboard-loading" role="status">Preparing your private dashboard…</section>}><ProtectedDashboard /></Suspense>;
+export default async function DashboardPage({searchParams}:{searchParams:Promise<{view?:string}>}) {
+  // Vinext's redirect probe may omit searchParams before the page is rendered.
+  const view = (await searchParams).view ?? (await headers()).get("x-cc-dashboard-view");
+  const returnTo=view&&["profiles","applications","account","saved"].includes(view)?"/dashboard?view="+view:"/dashboard";
+  const user = await requireAppUser(returnTo);
+  await requireApplicationProfile(user.id, returnTo);
+  const a=await getUserEntitlements(user);
+  const previews=ids.filter(id=>a.policy.rules[id].status==="preview" && getFeatureAccess(a,id).allowed);
+  const scenarioTools=(["subject_scenarios","pathway_alternatives","planning_scenarios"] as const).map(id=>{
+    const action=toolAction(a,id),title=learnerFeatures[id].title;
+    return {id,title,href:action.action==="open"?action.href!:"/product?q="+encodeURIComponent(title.toLowerCase()),
+      accessLabel:action.action==="open"?"Included":action.action==="locked"?planInfo(action.minimumPlan).name+" access required":action.action==="retry"?"Recheck access":releaseText[action.status]};
+  });
+  return <Tray access={await trayForPage()}><DashboardClient views={await availableViews()} scenarioTools={scenarioTools} revision={a.policy.version} planSummary={planInfo(a.plan).name+" · "+(a.degraded?"Recheck access":previews.length+(previews.length===1?" limited preview":" limited previews"))} signedInUser={{ displayName: user.displayName, email: user.email, role: user.role, adminRole: user.adminRole }} /></Tray>;
 }

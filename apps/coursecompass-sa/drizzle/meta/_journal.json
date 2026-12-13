@@ -50,6 +50,83 @@
       "when": 1796403094029,
       "tag": "0006_hot_tinkerer",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797016465148,
+      "tag": "0007_resource_bookmarks",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797045966609,
+      "tag": "0008_resource_contributions",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797047359521,
+      "tag": "0009_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797050134740,
+      "tag": "0010_library_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1797056162666,
+      "tag": "0011_library_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1797106656813,
+      "tag": "0012_study_pack",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1797108262732,
+      "tag": "0013_plan_registry",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1797164428377,
+      "tag": "0014_confused_maelstrom",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1797166318584,
+      "tag": "0015_colossal_diamondback",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1797166988748,
+      "tag": "0016_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1797170488694,
+      "tag": "0017_study_shares",
+      "breakpoints": true
     }
   ]
 }

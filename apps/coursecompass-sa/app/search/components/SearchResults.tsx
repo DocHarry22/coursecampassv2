@@ -21,7 +21,7 @@ export function CourseResultCard({ course, bookmarked, onBookmark }: { course: C
     <div className="course-result-thumb"><Image alt="" fill loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} sizes="83px" src={course.thumbnail} /><span>{course.institutionName.split(" ").map((part) => part[0]).slice(0, 3).join("")}</span></div>
     <div className="course-result-copy"><div className="course-result-title"><div><h3>{course.title}</h3><Link href={`/institutions/${course.institutionId}`}>{course.institutionName}</Link></div><span className="course-match">{course.catalogue ? "Source checked" : "Planning example"}</span></div>
       <div className="course-result-meta"><span><MapPin size={13} />{course.location}</span><span><Clock3 size={13} />{course.duration}</span><span><Wifi size={13} />{course.studyMode}</span></div>
-      <div className="course-result-stats"><span><small>APS required</small><strong>{course.apsRequired}</strong></span><span><small>Est. annual fees</small><strong>{course.catalogue ? feeLabel(course.catalogue) : "Verify with institution"}</strong></span><span><small>Apply by</small><strong>{course.catalogue ? `${course.catalogue.application.status} when checked ${course.catalogue.application.checkedOn}` : "Check official dates"}</strong></span></div>
+      <div className="course-result-stats"><span><small>APS required</small><strong>{course.apsRequired??"Not listed"}</strong></span><span><small>Est. annual fees</small><strong>{course.catalogue ? feeLabel(course.catalogue) : "Verify with institution"}</strong></span><span><small>Application status</small><strong>{course.catalogue ? `${course.catalogue.application.status} when checked ${course.catalogue.application.checkedOn}` : "Check official dates"}</strong></span></div>
     </div>
     <div className="course-result-actions"><BookmarkButton active={bookmarked} label={course.title} onClick={onBookmark} /><Link href={`/courses/${course.id}`}>View Details <ChevronRight size={14} /></Link></div>
   </article>;
@@ -32,7 +32,7 @@ export function ResultsSkeleton() {
 }
 
 export function EmptySearchState({ onClear }: { onClear: () => void }) {
-  return <div className="search-results-state"><span><Search size={27} /></span><h3>No course matches yet</h3><p>Try a broader search or remove one or more filters to see more South African study options.</p><button onClick={onClear} type="button">Clear filters</button></div>;
+  return <div className="search-results-state"><span><Search size={27} /></span><h3>No course matches yet</h3><p>Try a broader search or remove one or more filters to see more South African study options.</p><button onClick={onClear} type="button">Reset search</button><p><Link href="/product/career-guidance#study-routes">Explore other routes and official sources</Link></p></div>;
 }
 
 export function SearchErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {

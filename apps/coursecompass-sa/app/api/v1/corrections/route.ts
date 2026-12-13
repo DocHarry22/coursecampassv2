@@ -1,3 +1,4 @@
+import { requireFeatureAccess } from "@/lib/access/server";
 import { ensureDatabaseSchema, getD1 } from "@/db/runtime";
 import { apiError, apiSuccess, cleanText, readJsonObject } from "@/lib/api-response";
 import { getApiUser } from "@/lib/server-auth";
@@ -21,6 +22,8 @@ export async function POST(request: Request): Promise<Response> {
   const user = await getApiUser();
   if (!user) return apiError(401, "AUTHENTICATION_REQUIRED", "Sign in before submitting a data correction.");
 
+  const denial = await requireFeatureAccess(user, "source_corrections");
+  if (denial) return denial;
   const body = await readJsonObject(request);
   if (!body.ok) return body.response;
   const recordType = cleanText(body.value.recordType, 40);
@@ -34,14 +37,18 @@ export async function POST(request: Request): Promise<Response> {
     return apiError(422, "VALIDATION_ERROR", "Supporting links must use HTTPS.");
   }
 
-  await ensureDatabaseSchema();
-  const id = crypto.randomUUID();
-  const now = new Date().toISOString();
-  await getD1().prepare(
-    `INSERT INTO correction_requests
-      (id, requester_email, record_type, record_id, message, source_url, status, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?)`,
-  ).bind(id, user.email, recordType, recordId, message, sourceUrl || null, now, now).run();
+  try {
+    await ensureDatabaseSchema();
+    const id = crypto.randomUUID();
+    const now = new Date().toISOString();
+    await getD1().prepare(
+      `INSERT INTO correction_requests
+        (id, requester_email, record_type, record_id, message, source_url, status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?)`,
+    ).bind(id, user.email, recordType, recordId, message, sourceUrl || null, now, now).run();
 
-  return apiSuccess({ id, status: "open", submittedAt: now }, 201);
+    return apiSuccess({ id, status: "open", submittedAt: now }, 201);
+  } catch {
+    return apiError(503, "CORRECTION_UNAVAILABLE", "The review queue is temporarily unavailable. Please try again.");
+  }
 }

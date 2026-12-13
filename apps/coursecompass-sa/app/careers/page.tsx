@@ -1,9 +1,10 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { careers } from "@/lib/coursecompass";
 import { contentTags, contentText, getPublishedContent } from "@/lib/managed-content";
 import { DirectoryExplorer } from "../components/DirectoryExplorer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/careers" },
   title: "Engineering, science and technical careers",
   description: "Explore practical career routes across engineering, science, computing, mining, water and artisan trades.",
 };
@@ -45,8 +46,8 @@ export default async function CareersPage() {
       </section>
       <section className="section-shell content-section">
         <div className="preview-notice">
-          <strong>Preview data</strong>
-          <span>Career pathway content is editorial guidance pending occupational and provider review. Confirm accredited routes with the relevant official body.</span>
+          <strong>Career examples</strong>
+          <span>Career pathway content is editorial guidance pending occupational and provider review. Confirm accredited routes with the relevant official body. <Link href="/product/career-guidance#route-advice">Match an interest to published routes</Link></span>
         </div>
         <div style={{ marginTop: "2rem" }}>
           <DirectoryExplorer

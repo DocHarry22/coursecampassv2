@@ -1,7 +1,11 @@
 const api=globalThis.browser??globalThis.chrome;
-// First-party approval bridge only; never listens on external institutions.
-window.addEventListener('message',event=>{
+window.addEventListener("message",async event=>{
  if(event.source!==window||event.origin!==location.origin||location.origin!=="https://coursecompass-sa.thletsholo2.chatgpt.site"||location.pathname!=="/applications/assistant")return;
- if(!['CC_COMPANION_PAIRED','CC_COMPANION_GRANT'].includes(event.data?.type))return;
- api.runtime.sendMessage(event.data).catch(()=>{});
+ const m=event.data;
+ if(!["CC_PAIR_REQUEST","CC_COMPANION_PAIRED","CC_COMPANION_GRANT"].includes(m?.type))return;
+ try{
+   const response=await api.runtime.sendMessage(m);
+   if(m.type==="CC_PAIR_REQUEST"&&response?.ok)window.postMessage({type:"CC_PAIR_READY",deviceId:m.deviceId,deviceKey:response.deviceKey,until:response.until},location.origin);
+   if(m.type==="CC_COMPANION_GRANT"&&response?.ok)window.postMessage({type:"CC_GRANT_RECEIVED",id:m.payload.id},location.origin);
+ }catch{/* An unavailable helper leaves the first-party manual option intact. */}
 });

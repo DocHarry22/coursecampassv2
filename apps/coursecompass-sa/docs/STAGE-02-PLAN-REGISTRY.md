@@ -1,0 +1,27 @@
+# Stage 02 of 14 · Controlled plan editing
+
+Live v44, commit `31fbec4311cc2fdbc355f1e7dccd5143c4e80d97`, is the audit baseline. The candidate builds directly on saved v46 `9f9dc1ca0c6405a358015b554199a029b34bf952` including both new protected Free Study tools and migration 0012. It preserves the changes in v45 `432bc685c55ae1cbf2923b1ce27b5e8e61665e53` and retains its Stage 01 tool finder, private search filters, sign-in return paths and navigation. The plan access work in v41 and the Resource Hub work through migration 0011 are retained. Policy numbers such as v44.2 are database revisions in a fixture, separate from Site versions.
+
+## Staff workflow
+
+Open /admin/plans from Plans & features. Analyst can view. Support Admin can also simulate. Admin can also edit. Super Admin has the separate publish and restore permissions. All handlers check the effective staff role on the server. No learner plan confers staff permissions.
+
+1. Review Overview. Direct and inherited counts include planned entries. Release counts show which are operational. The historical check covers the original catalogue.
+2. In Feature library, select the plan of interest, search by name or ID and open Details and checks. Use Change plan, Include, Remove, drag onto a tier, or select several rows and change together. The sheet shows the effect on every tier. Removing from an inherited tier raises the minimum above it. Removing from Ultra takes the feature off the catalogue. Restore supported release can only return to the code-defined ceiling.
+3. Apply to draft. Supply a staff reason without learner data. A valid draft autosaves after two seconds or use Save draft. Staff share one draft. Undo and redo are local to this tab. Discard clears the saved draft and records the action. A conflict requires a fresh review of the latest revision.
+4. In Test access select the saved draft or publication and a fictional identity. Open Products or Pricing. The preview applies across tabs, expires after 15 minutes and has a visible exit. It cannot exercise protected writes. A new draft save invalidates a stale selection before entry. An existing preview stays pinned to its selected immutable draft.
+5. Review and publish shows the saved difference. Confirm only in the authorised environment. Use History to compare revisions. Restore writes a new publication, preserving the intervening record. Finish a draft first. Audit rows identify the author, time, source, base, reason and full rules. Publishing is independent of the Site release process.
+
+## Storage and operation
+
+Apply additive migration 0013 after 0012 through the normal migration mechanism. No learner seed or table replacement is required. With no publication the validated source rules are v44.0. The latest valid publish or restore row is the active policy. Reads check the head each time and cache only the validated catalogue by revision and content. Personal decisions stay request scoped. If the latest stored snapshot is invalid, the resolver attempts the previous publication. On storage failure the built-in Free tools remain available and new restricted processing is denied. Full account data and writes still require their storage.
+
+Each change conditionally appends one journal record against the expected sequence. Repeated or concurrent writes cannot advance an obsolete head. Assignment losses generate private continuity rows in the same D1 batch, joined to that unique new record. Before an existing benefit is honoured the resolver checks expiry, revocation and qualifying uninterrupted subscription history. Expired or cancelled rights, interrupted coverage and downgrades below the old minimum are excluded. A pause supersedes commercial entitlement. Specific grants are independent. No plan edit changes a subscription, benefit ledger, learner record or paid enquiry.
+
+The registry supports code-reviewed IDs only. Add new ID expectations separately in tests/reviewed-plans.mjs before expanding the catalogue. Keep the historical five-audience fixture in lib/access/reference-v44.json. The independent 49-ID comparison covers the updated lib/access/reference.json and both Study additions. Update dependency and release rules deliberately, migrate prior snapshots for any new mandatory fields or IDs and verify all supported actions before release. No plan editor can configure scripts, prices, arbitrary routes, data coverage or portal automation.
+
+## Verification and rollback
+
+Run npm run typecheck, npm run build and npm test against the isolated fixtures. The suite loads the compiled Worker, uses an in-memory SQLite D1 adapter and requires no production connection. Set CC_RESULTS to a local directory to record continuity evidence. Tests cover user-facing decisions, grants, publication races, interrupted retention, read-only previews, invalid snapshots, restore, expiry and downgrade.
+
+For a mistaken policy, compare the last good release and restore it in History. Confirm Products, Pricing, account, dashboard, companion and the decision route under a fresh identity and one with retained access. For this save-only Site candidate, keeping v44 live is sufficient. If application code must later be reverted, preserve the D1 binding, journal, pins, retained features and prior subscription/grant records. Clear or end active staff previews, freeze editing and reconcile rights before returning to v44, whose code cannot read the newer continuity rows. Reverse DDL is tested only on disposable databases.

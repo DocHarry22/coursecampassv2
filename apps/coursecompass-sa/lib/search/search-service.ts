@@ -1,3 +1,4 @@
+import { discoveryRow,fieldLabel } from "../catalogue/discovery";
 import { fetchCatalogue } from "../catalogue/client";
 import { featuredOpportunitiesData, searchCoursesData, suggestionData, topInstitutionsData, trendingSearches } from "./search-data";
 import type { Institution, Opportunity, SearchRequest, SearchResponse, SearchSuggestion } from "./search-types";
@@ -8,9 +9,10 @@ function pause(milliseconds = 180): Promise<void> {
 }
 
 export async function getSearchResults(request: SearchRequest): Promise<SearchResponse> {
-  const records = (await fetchCatalogue()).map((item) => ({ id: item.id, title: item.name, institutionId: item.institutionId, institutionName: item.institutionName, institutionLogo: "", thumbnail: "/og-public.png", location: `${item.city}, ${item.province}`, province: item.province, duration: `${item.durationYears} years`, studyMode: item.studyMode, qualificationLevel: "Undergraduate" as const, qualificationType: "Bachelor’s Degree", apsRequired: item.requirements.minimumAps, annualFees: item.fees.scenario ? item.fees.scenario.maxCents / 100 : null, deadline: item.application.closingDate ?? "", matchPercentage: 0, fields: ["Engineering"], isBookmarked: false, catalogue: item }));
+  const offerings = await fetchCatalogue();
+  const records = offerings.map((item) => ({ id: item.id, title: item.name, institutionId: item.institutionId, institutionName: item.institutionName, institutionLogo: "", thumbnail: "/og-public.png", location: `${item.city}, ${item.province}`, province: item.province, duration: item.durationYears===null?"Duration unconfirmed":`${item.durationYears} years`, studyMode: item.studyMode, qualificationLevel: item.studyMode==="Apprenticeship"?"Vocational" as const:"Undergraduate" as const, qualificationType: fieldLabel(item.qualificationType), apsRequired: item.requirements.minimumAps, annualFees: item.fees.scenario ? item.fees.scenario.maxCents / 100 : null, deadline: item.application.closingDate ?? "", matchPercentage: 0, fields: [fieldLabel(item.studyField)], isBookmarked: false, catalogue: item }));
   const courses = filterAndSortCourses(records, request.query, request.filters, request.sort);
-  return { courses, total: courses.length };
+  return { courses, total: courses.length, coverage:offerings.map(discoveryRow) };
 }
 
 export async function getSearchSuggestions(query: string): Promise<SearchSuggestion[]> {

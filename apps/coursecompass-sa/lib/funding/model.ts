@@ -1,3 +1,4 @@
+import reviews from "../deadlines/funding-review.json" with {type:"json"};
 import { z } from "zod";
 
 export const fundingTypes = ["bursary", "scholarship", "sponsored_bursary", "service_linked_bursary", "student_loan", "fee_reduction", "financial_assistance", "registration_assistance", "residence_support"] as const;
@@ -44,8 +45,24 @@ export function windowStatus(f: Funding, w: FundingWindow, now = new Date(), sou
   if (!w.closesOn && !w.closesAt) return "date_unconfirmed";
   return w.closesOn && Date.parse(w.closesOn) - Date.parse(today) <= 7 * 86400000 ? "closing_soon" : "open";
 }
+export function dateReviews(f: Funding,w:FundingWindow,now:Date) {
+  const today=saDate(now);
+  const matching=reviews.filter(x=>x.id===f.id && x.window===w.id && x.group===w.applicantGroup
+    && x.intake===f.fundingYear && x.checked<=today);
+  // A record-level edit (e.g. contact details) cannot reconcile two provider notices.
+  // Keep both until an editor retires the obsolete evidence for this specific intake.
+  const disputed=new Set(matching.map(x=>x.closingDate).filter(Boolean)).size>1 ||
+    new Set(matching.map(x=>x.openingDate).filter(Boolean)).size>1;
+  return disputed ? matching : matching.filter(x=>x.checked>=f.checkedOn);
+}
 export function fundingView(f: Funding, now = new Date(), sourceChanged = false) {
-  return { ...f, windowStates: f.windows.map(w => ({ ...w, status: windowStatus(f, w, now, sourceChanged) })), sourceChanged, reviewDue: sourceChanged || Date.parse(saDate(now)) - Date.parse(f.checkedOn) > f.reviewAfterDays * 86400000 };
+  return { ...f, windowStates: f.windows.map(w => {
+    const dates=dateReviews(f,w,now);
+    const conflict=[w,...dates.map(x=>({opensOn:x.openingDate,closesOn:x.closingDate}))];
+    const disputed=["opensOn","closesOn"].some(key=>new Set(conflict.map(x=>x[key as "opensOn"|"closesOn"]).filter(Boolean)).size>1);
+    const status:FundingStatus=disputed?"review_due":windowStatus(f,w,now,sourceChanged);
+    return {...w,disputed,status};
+  }), sourceChanged, reviewDue: sourceChanged || Date.parse(saDate(now)) - Date.parse(f.checkedOn) > f.reviewAfterDays * 86400000 };
 }
 export type FundingView = ReturnType<typeof fundingView>;
 export function filterFunding(rows: FundingView[], params: URLSearchParams) {
