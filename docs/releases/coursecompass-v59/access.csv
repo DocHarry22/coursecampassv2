@@ -1,0 +1,295 @@
+stage,id,tier,availability,role,expected_http,observed_http,expected_action,observed_action,gate
+03,course_catalogue,free,Available,guest,200,200,open,open,PASS
+03,institution_directory,free,Available,guest,200,200,open,open,PASS
+03,career_explorer,free,Available,guest,200,200,open,open,PASS
+03,career_interest_match,free,Available,guest,200,200,open,open,PASS
+03,learner_guides,free,Available,guest,200,200,open,open,PASS
+06,aps_calculator,free,Available,guest,200,200,open,open,PASS
+06,individual_course_fit,free,Available,guest,200,200,open,open,PASS
+06,indicative_course_matches,free,Available,guest,200,200,open,open,PASS
+06,academic_profile,free,Available,guest,401,401,signin,signin,PASS
+08,funding_directory,free,Available,guest,200,200,open,open,PASS
+08,individual_funding_fit,free,Available,guest,200,200,open,open,PASS
+08,published_fee_estimates,free,Available,guest,200,200,open,open,PASS
+08,funding_gap_estimate,free,Available,guest,200,200,open,open,PASS
+05,official_deadlines,free,Available,guest,200,200,open,open,PASS
+05,official_apply,free,Available,guest,200,200,open,open,PASS
+06,saved_choices,free,Available,guest,401,401,signin,signin,PASS
+09,private_application_profile,free,Available,guest,401,401,signin,signin,PASS
+09,guided_application,free,Available,guest,401,401,signin,signin,PASS
+09,manual_application_tracker,free,Available,guest,401,401,signin,signin,PASS
+05,funding_watch,free,Available,guest,401,401,signin,signin,PASS
+09,practice_application,free,Available,guest,200,200,open,open,PASS
+12,account_data_controls,free,Available,guest,401,401,signin,signin,PASS
+05,source_corrections,free,Available,guest,401,401,signin,signin,PASS
+06,course_comparison,plus,Available,guest,401,401,locked,locked,PASS
+07,subject_scenarios,plus,Available,guest,401,401,locked,locked,PASS
+07,pathway_alternatives,plus,Available,guest,401,401,locked,locked,PASS
+06,intake_comparison,plus,Available,guest,401,401,locked,locked,PASS
+08,funding_comparison,plus,Available,guest,401,401,locked,locked,PASS
+08,total_cost_comparison,plus,Available,guest,401,401,locked,locked,PASS
+08,residence_comparison,plus,Available,guest,401,401,locked,locked,PASS
+07,planning_scenarios,plus,Available,guest,401,401,locked,locked,PASS
+10,shortlist_change_monitor,pro,Limited Preview,guest,401,401,locked,locked,PASS
+10,personalised_reminders,pro,Limited Preview,guest,401,401,locked,locked,PASS
+10,saved_search_updates,pro,Limited Preview,guest,401,401,locked,locked,PASS
+10,change_digest,pro,Limited Preview,guest,401,401,locked,locked,PASS
+09,personal_deadline_calendar,pro,Available,guest,401,401,locked,locked,PASS
+09,provider_document_checklists,pro,Available,guest,401,401,locked,locked,PASS
+09,application_timeline,pro,Available,guest,401,401,locked,locked,PASS
+09,calendar_export,pro,Available,guest,401,401,locked,locked,PASS
+13,portal_assisted_fill,ultra,Planned,guest,403,403,planned,planned,PASS
+11,reusable_preparation_packs,ultra,Limited Preview,guest,401,401,locked,locked,PASS
+11,editable_pdf_drafts,ultra,Limited Preview,guest,401,401,locked,locked,PASS
+13,paired_application_companion,ultra,Limited Preview,guest,401,401,locked,locked,PASS
+11,comparison_pack,ultra,Limited Preview,guest,401,401,locked,locked,PASS
+12,shared_study_plan,ultra,Limited Preview,guest,401,401,locked,locked,PASS
+11,application_readiness_check,ultra,Limited Preview,guest,401,401,locked,locked,PASS
+13,mobile_application_companion,ultra,Limited Preview,guest,401,401,locked,locked,PASS
+04,resource_library,free,Available,guest,200,200,open,open,PASS
+04,study_pack,free,Available,guest,200,200,open,open,PASS
+03,course_catalogue,free,Available,free,200,200,open,open,PASS
+03,institution_directory,free,Available,free,200,200,open,open,PASS
+03,career_explorer,free,Available,free,200,200,open,open,PASS
+03,career_interest_match,free,Available,free,200,200,open,open,PASS
+03,learner_guides,free,Available,free,200,200,open,open,PASS
+06,aps_calculator,free,Available,free,200,200,open,open,PASS
+06,individual_course_fit,free,Available,free,200,200,open,open,PASS
+06,indicative_course_matches,free,Available,free,200,200,open,open,PASS
+06,academic_profile,free,Available,free,200,200,open,open,PASS
+08,funding_directory,free,Available,free,200,200,open,open,PASS
+08,individual_funding_fit,free,Available,free,200,200,open,open,PASS
+08,published_fee_estimates,free,Available,free,200,200,open,open,PASS
+08,funding_gap_estimate,free,Available,free,200,200,open,open,PASS
+05,official_deadlines,free,Available,free,200,200,open,open,PASS
+05,official_apply,free,Available,free,200,200,open,open,PASS
+06,saved_choices,free,Available,free,200,200,open,open,PASS
+09,private_application_profile,free,Available,free,200,200,open,open,PASS
+09,guided_application,free,Available,free,200,200,open,open,PASS
+09,manual_application_tracker,free,Available,free,200,200,open,open,PASS
+05,funding_watch,free,Available,free,200,200,open,open,PASS
+09,practice_application,free,Available,free,200,200,open,open,PASS
+12,account_data_controls,free,Available,free,200,200,open,open,PASS
+05,source_corrections,free,Available,free,200,200,open,open,PASS
+06,course_comparison,plus,Available,free,403,403,locked,locked,PASS
+07,subject_scenarios,plus,Available,free,403,403,locked,locked,PASS
+07,pathway_alternatives,plus,Available,free,403,403,locked,locked,PASS
+06,intake_comparison,plus,Available,free,403,403,locked,locked,PASS
+08,funding_comparison,plus,Available,free,403,403,locked,locked,PASS
+08,total_cost_comparison,plus,Available,free,403,403,locked,locked,PASS
+08,residence_comparison,plus,Available,free,403,403,locked,locked,PASS
+07,planning_scenarios,plus,Available,free,403,403,locked,locked,PASS
+10,shortlist_change_monitor,pro,Limited Preview,free,403,403,locked,locked,PASS
+10,personalised_reminders,pro,Limited Preview,free,403,403,locked,locked,PASS
+10,saved_search_updates,pro,Limited Preview,free,403,403,locked,locked,PASS
+10,change_digest,pro,Limited Preview,free,403,403,locked,locked,PASS
+09,personal_deadline_calendar,pro,Available,free,403,403,locked,locked,PASS
+09,provider_document_checklists,pro,Available,free,403,403,locked,locked,PASS
+09,application_timeline,pro,Available,free,403,403,locked,locked,PASS
+09,calendar_export,pro,Available,free,403,403,locked,locked,PASS
+13,portal_assisted_fill,ultra,Planned,free,403,403,planned,planned,PASS
+11,reusable_preparation_packs,ultra,Limited Preview,free,403,403,locked,locked,PASS
+11,editable_pdf_drafts,ultra,Limited Preview,free,403,403,locked,locked,PASS
+13,paired_application_companion,ultra,Limited Preview,free,403,403,locked,locked,PASS
+11,comparison_pack,ultra,Limited Preview,free,403,403,locked,locked,PASS
+12,shared_study_plan,ultra,Limited Preview,free,403,403,locked,locked,PASS
+11,application_readiness_check,ultra,Limited Preview,free,403,403,locked,locked,PASS
+13,mobile_application_companion,ultra,Limited Preview,free,403,403,locked,locked,PASS
+04,resource_library,free,Available,free,200,200,open,open,PASS
+04,study_pack,free,Available,free,200,200,open,open,PASS
+03,course_catalogue,free,Available,plus,200,200,open,open,PASS
+03,institution_directory,free,Available,plus,200,200,open,open,PASS
+03,career_explorer,free,Available,plus,200,200,open,open,PASS
+03,career_interest_match,free,Available,plus,200,200,open,open,PASS
+03,learner_guides,free,Available,plus,200,200,open,open,PASS
+06,aps_calculator,free,Available,plus,200,200,open,open,PASS
+06,individual_course_fit,free,Available,plus,200,200,open,open,PASS
+06,indicative_course_matches,free,Available,plus,200,200,open,open,PASS
+06,academic_profile,free,Available,plus,200,200,open,open,PASS
+08,funding_directory,free,Available,plus,200,200,open,open,PASS
+08,individual_funding_fit,free,Available,plus,200,200,open,open,PASS
+08,published_fee_estimates,free,Available,plus,200,200,open,open,PASS
+08,funding_gap_estimate,free,Available,plus,200,200,open,open,PASS
+05,official_deadlines,free,Available,plus,200,200,open,open,PASS
+05,official_apply,free,Available,plus,200,200,open,open,PASS
+06,saved_choices,free,Available,plus,200,200,open,open,PASS
+09,private_application_profile,free,Available,plus,200,200,open,open,PASS
+09,guided_application,free,Available,plus,200,200,open,open,PASS
+09,manual_application_tracker,free,Available,plus,200,200,open,open,PASS
+05,funding_watch,free,Available,plus,200,200,open,open,PASS
+09,practice_application,free,Available,plus,200,200,open,open,PASS
+12,account_data_controls,free,Available,plus,200,200,open,open,PASS
+05,source_corrections,free,Available,plus,200,200,open,open,PASS
+06,course_comparison,plus,Available,plus,200,200,open,open,PASS
+07,subject_scenarios,plus,Available,plus,200,200,open,open,PASS
+07,pathway_alternatives,plus,Available,plus,200,200,open,open,PASS
+06,intake_comparison,plus,Available,plus,200,200,open,open,PASS
+08,funding_comparison,plus,Available,plus,200,200,open,open,PASS
+08,total_cost_comparison,plus,Available,plus,200,200,open,open,PASS
+08,residence_comparison,plus,Available,plus,200,200,open,open,PASS
+07,planning_scenarios,plus,Available,plus,200,200,open,open,PASS
+10,shortlist_change_monitor,pro,Limited Preview,plus,403,403,locked,locked,PASS
+10,personalised_reminders,pro,Limited Preview,plus,403,403,locked,locked,PASS
+10,saved_search_updates,pro,Limited Preview,plus,403,403,locked,locked,PASS
+10,change_digest,pro,Limited Preview,plus,403,403,locked,locked,PASS
+09,personal_deadline_calendar,pro,Available,plus,403,403,locked,locked,PASS
+09,provider_document_checklists,pro,Available,plus,403,403,locked,locked,PASS
+09,application_timeline,pro,Available,plus,403,403,locked,locked,PASS
+09,calendar_export,pro,Available,plus,403,403,locked,locked,PASS
+13,portal_assisted_fill,ultra,Planned,plus,403,403,planned,planned,PASS
+11,reusable_preparation_packs,ultra,Limited Preview,plus,403,403,locked,locked,PASS
+11,editable_pdf_drafts,ultra,Limited Preview,plus,403,403,locked,locked,PASS
+13,paired_application_companion,ultra,Limited Preview,plus,403,403,locked,locked,PASS
+11,comparison_pack,ultra,Limited Preview,plus,403,403,locked,locked,PASS
+12,shared_study_plan,ultra,Limited Preview,plus,403,403,locked,locked,PASS
+11,application_readiness_check,ultra,Limited Preview,plus,403,403,locked,locked,PASS
+13,mobile_application_companion,ultra,Limited Preview,plus,403,403,locked,locked,PASS
+04,resource_library,free,Available,plus,200,200,open,open,PASS
+04,study_pack,free,Available,plus,200,200,open,open,PASS
+03,course_catalogue,free,Available,pro,200,200,open,open,PASS
+03,institution_directory,free,Available,pro,200,200,open,open,PASS
+03,career_explorer,free,Available,pro,200,200,open,open,PASS
+03,career_interest_match,free,Available,pro,200,200,open,open,PASS
+03,learner_guides,free,Available,pro,200,200,open,open,PASS
+06,aps_calculator,free,Available,pro,200,200,open,open,PASS
+06,individual_course_fit,free,Available,pro,200,200,open,open,PASS
+06,indicative_course_matches,free,Available,pro,200,200,open,open,PASS
+06,academic_profile,free,Available,pro,200,200,open,open,PASS
+08,funding_directory,free,Available,pro,200,200,open,open,PASS
+08,individual_funding_fit,free,Available,pro,200,200,open,open,PASS
+08,published_fee_estimates,free,Available,pro,200,200,open,open,PASS
+08,funding_gap_estimate,free,Available,pro,200,200,open,open,PASS
+05,official_deadlines,free,Available,pro,200,200,open,open,PASS
+05,official_apply,free,Available,pro,200,200,open,open,PASS
+06,saved_choices,free,Available,pro,200,200,open,open,PASS
+09,private_application_profile,free,Available,pro,200,200,open,open,PASS
+09,guided_application,free,Available,pro,200,200,open,open,PASS
+09,manual_application_tracker,free,Available,pro,200,200,open,open,PASS
+05,funding_watch,free,Available,pro,200,200,open,open,PASS
+09,practice_application,free,Available,pro,200,200,open,open,PASS
+12,account_data_controls,free,Available,pro,200,200,open,open,PASS
+05,source_corrections,free,Available,pro,200,200,open,open,PASS
+06,course_comparison,plus,Available,pro,200,200,open,open,PASS
+07,subject_scenarios,plus,Available,pro,200,200,open,open,PASS
+07,pathway_alternatives,plus,Available,pro,200,200,open,open,PASS
+06,intake_comparison,plus,Available,pro,200,200,open,open,PASS
+08,funding_comparison,plus,Available,pro,200,200,open,open,PASS
+08,total_cost_comparison,plus,Available,pro,200,200,open,open,PASS
+08,residence_comparison,plus,Available,pro,200,200,open,open,PASS
+07,planning_scenarios,plus,Available,pro,200,200,open,open,PASS
+10,shortlist_change_monitor,pro,Limited Preview,pro,200,200,open,open,PASS
+10,personalised_reminders,pro,Limited Preview,pro,200,200,open,open,PASS
+10,saved_search_updates,pro,Limited Preview,pro,200,200,open,open,PASS
+10,change_digest,pro,Limited Preview,pro,200,200,open,open,PASS
+09,personal_deadline_calendar,pro,Available,pro,200,200,open,open,PASS
+09,provider_document_checklists,pro,Available,pro,200,200,open,open,PASS
+09,application_timeline,pro,Available,pro,200,200,open,open,PASS
+09,calendar_export,pro,Available,pro,200,200,open,open,PASS
+13,portal_assisted_fill,ultra,Planned,pro,403,403,planned,planned,PASS
+11,reusable_preparation_packs,ultra,Limited Preview,pro,403,403,locked,locked,PASS
+11,editable_pdf_drafts,ultra,Limited Preview,pro,403,403,locked,locked,PASS
+13,paired_application_companion,ultra,Limited Preview,pro,403,403,locked,locked,PASS
+11,comparison_pack,ultra,Limited Preview,pro,403,403,locked,locked,PASS
+12,shared_study_plan,ultra,Limited Preview,pro,403,403,locked,locked,PASS
+11,application_readiness_check,ultra,Limited Preview,pro,403,403,locked,locked,PASS
+13,mobile_application_companion,ultra,Limited Preview,pro,403,403,locked,locked,PASS
+04,resource_library,free,Available,pro,200,200,open,open,PASS
+04,study_pack,free,Available,pro,200,200,open,open,PASS
+03,course_catalogue,free,Available,ultra,200,200,open,open,PASS
+03,institution_directory,free,Available,ultra,200,200,open,open,PASS
+03,career_explorer,free,Available,ultra,200,200,open,open,PASS
+03,career_interest_match,free,Available,ultra,200,200,open,open,PASS
+03,learner_guides,free,Available,ultra,200,200,open,open,PASS
+06,aps_calculator,free,Available,ultra,200,200,open,open,PASS
+06,individual_course_fit,free,Available,ultra,200,200,open,open,PASS
+06,indicative_course_matches,free,Available,ultra,200,200,open,open,PASS
+06,academic_profile,free,Available,ultra,200,200,open,open,PASS
+08,funding_directory,free,Available,ultra,200,200,open,open,PASS
+08,individual_funding_fit,free,Available,ultra,200,200,open,open,PASS
+08,published_fee_estimates,free,Available,ultra,200,200,open,open,PASS
+08,funding_gap_estimate,free,Available,ultra,200,200,open,open,PASS
+05,official_deadlines,free,Available,ultra,200,200,open,open,PASS
+05,official_apply,free,Available,ultra,200,200,open,open,PASS
+06,saved_choices,free,Available,ultra,200,200,open,open,PASS
+09,private_application_profile,free,Available,ultra,200,200,open,open,PASS
+09,guided_application,free,Available,ultra,200,200,open,open,PASS
+09,manual_application_tracker,free,Available,ultra,200,200,open,open,PASS
+05,funding_watch,free,Available,ultra,200,200,open,open,PASS
+09,practice_application,free,Available,ultra,200,200,open,open,PASS
+12,account_data_controls,free,Available,ultra,200,200,open,open,PASS
+05,source_corrections,free,Available,ultra,200,200,open,open,PASS
+06,course_comparison,plus,Available,ultra,200,200,open,open,PASS
+07,subject_scenarios,plus,Available,ultra,200,200,open,open,PASS
+07,pathway_alternatives,plus,Available,ultra,200,200,open,open,PASS
+06,intake_comparison,plus,Available,ultra,200,200,open,open,PASS
+08,funding_comparison,plus,Available,ultra,200,200,open,open,PASS
+08,total_cost_comparison,plus,Available,ultra,200,200,open,open,PASS
+08,residence_comparison,plus,Available,ultra,200,200,open,open,PASS
+07,planning_scenarios,plus,Available,ultra,200,200,open,open,PASS
+10,shortlist_change_monitor,pro,Limited Preview,ultra,200,200,open,open,PASS
+10,personalised_reminders,pro,Limited Preview,ultra,200,200,open,open,PASS
+10,saved_search_updates,pro,Limited Preview,ultra,200,200,open,open,PASS
+10,change_digest,pro,Limited Preview,ultra,200,200,open,open,PASS
+09,personal_deadline_calendar,pro,Available,ultra,200,200,open,open,PASS
+09,provider_document_checklists,pro,Available,ultra,200,200,open,open,PASS
+09,application_timeline,pro,Available,ultra,200,200,open,open,PASS
+09,calendar_export,pro,Available,ultra,200,200,open,open,PASS
+13,portal_assisted_fill,ultra,Planned,ultra,403,403,planned,planned,PASS
+11,reusable_preparation_packs,ultra,Limited Preview,ultra,200,200,open,open,PASS
+11,editable_pdf_drafts,ultra,Limited Preview,ultra,200,200,open,open,PASS
+13,paired_application_companion,ultra,Limited Preview,ultra,200,200,open,open,PASS
+11,comparison_pack,ultra,Limited Preview,ultra,200,200,open,open,PASS
+12,shared_study_plan,ultra,Limited Preview,ultra,200,200,open,open,PASS
+11,application_readiness_check,ultra,Limited Preview,ultra,200,200,open,open,PASS
+13,mobile_application_companion,ultra,Limited Preview,ultra,200,200,open,open,PASS
+04,resource_library,free,Available,ultra,200,200,open,open,PASS
+04,study_pack,free,Available,ultra,200,200,open,open,PASS
+03,course_catalogue,free,Available,inspection,200,200,open,open,PASS
+03,institution_directory,free,Available,inspection,200,200,open,open,PASS
+03,career_explorer,free,Available,inspection,200,200,open,open,PASS
+03,career_interest_match,free,Available,inspection,200,200,open,open,PASS
+03,learner_guides,free,Available,inspection,200,200,open,open,PASS
+06,aps_calculator,free,Available,inspection,200,200,open,open,PASS
+06,individual_course_fit,free,Available,inspection,200,200,open,open,PASS
+06,indicative_course_matches,free,Available,inspection,200,200,open,open,PASS
+06,academic_profile,free,Available,inspection,200,200,open,open,PASS
+08,funding_directory,free,Available,inspection,200,200,open,open,PASS
+08,individual_funding_fit,free,Available,inspection,200,200,open,open,PASS
+08,published_fee_estimates,free,Available,inspection,200,200,open,open,PASS
+08,funding_gap_estimate,free,Available,inspection,200,200,open,open,PASS
+05,official_deadlines,free,Available,inspection,200,200,open,open,PASS
+05,official_apply,free,Available,inspection,200,200,open,open,PASS
+06,saved_choices,free,Available,inspection,200,200,open,open,PASS
+09,private_application_profile,free,Available,inspection,200,200,open,open,PASS
+09,guided_application,free,Available,inspection,200,200,open,open,PASS
+09,manual_application_tracker,free,Available,inspection,200,200,open,open,PASS
+05,funding_watch,free,Available,inspection,200,200,open,open,PASS
+09,practice_application,free,Available,inspection,200,200,open,open,PASS
+12,account_data_controls,free,Available,inspection,200,200,open,open,PASS
+05,source_corrections,free,Available,inspection,200,200,open,open,PASS
+06,course_comparison,plus,Available,inspection,200,200,open,open,PASS
+07,subject_scenarios,plus,Available,inspection,200,200,open,open,PASS
+07,pathway_alternatives,plus,Available,inspection,200,200,open,open,PASS
+06,intake_comparison,plus,Available,inspection,200,200,open,open,PASS
+08,funding_comparison,plus,Available,inspection,200,200,open,open,PASS
+08,total_cost_comparison,plus,Available,inspection,200,200,open,open,PASS
+08,residence_comparison,plus,Available,inspection,200,200,open,open,PASS
+07,planning_scenarios,plus,Available,inspection,200,200,open,open,PASS
+10,shortlist_change_monitor,pro,Limited Preview,inspection,200,200,open,open,PASS
+10,personalised_reminders,pro,Limited Preview,inspection,200,200,open,open,PASS
+10,saved_search_updates,pro,Limited Preview,inspection,200,200,open,open,PASS
+10,change_digest,pro,Limited Preview,inspection,200,200,open,open,PASS
+09,personal_deadline_calendar,pro,Available,inspection,200,200,open,open,PASS
+09,provider_document_checklists,pro,Available,inspection,200,200,open,open,PASS
+09,application_timeline,pro,Available,inspection,200,200,open,open,PASS
+09,calendar_export,pro,Available,inspection,200,200,open,open,PASS
+13,portal_assisted_fill,ultra,Planned,inspection,403,403,planned,planned,PASS
+11,reusable_preparation_packs,ultra,Limited Preview,inspection,200,200,open,open,PASS
+11,editable_pdf_drafts,ultra,Limited Preview,inspection,200,200,open,open,PASS
+13,paired_application_companion,ultra,Limited Preview,inspection,200,200,open,open,PASS
+11,comparison_pack,ultra,Limited Preview,inspection,200,200,open,open,PASS
+12,shared_study_plan,ultra,Limited Preview,inspection,200,200,open,open,PASS
+11,application_readiness_check,ultra,Limited Preview,inspection,200,200,open,open,PASS
+13,mobile_application_companion,ultra,Limited Preview,inspection,200,200,open,open,PASS
+04,resource_library,free,Available,inspection,200,200,open,open,PASS
+04,study_pack,free,Available,inspection,200,200,open,open,PASS
