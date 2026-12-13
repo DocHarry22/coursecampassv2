@@ -1,4 +1,5 @@
 "use client";
+import {learnerStorage} from "@/lib/access/storage";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -17,7 +18,9 @@ const groups: Array<{ label: string; items: Array<{ label: string; icon: LucideI
   { label: "Plan", items: [
     { label: "Applications", icon: FileText, href: "/dashboard" },
     { label: "Opportunities", icon: BriefcaseBusiness, href: "/bursaries" },
-    { label: "Calendar", icon: CalendarDays, href: "/application-deadlines" },
+    { label: "Application dates", icon: CalendarDays, href: "/application-deadlines" },
+    { label: "Manage alerts", icon: Bell, href: "/alerts" },
+    { label: "Calendar", icon: CalendarDays, href: "/calendar" },
   ] },
   { label: "Connect", items: [
     { label: "Career guidance", icon: HeartHandshake, href: "/career-matcher" },
@@ -49,11 +52,11 @@ export function StudentSearchShell({ signedInUser, children, activeHref = "/sear
   const firstName = signedInUser.displayName.split(" ")[0] || "Student";
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setDark(window.localStorage.getItem("cc-theme") === "dark"), 0);
+    const timer = window.setTimeout(() => setDark(learnerStorage().getItem("cc-theme") === "dark"), 0);
     return () => window.clearTimeout(timer);
   }, []);
 
-  function toggleTheme() { setDark((current) => { window.localStorage.setItem("cc-theme", current ? "light" : "dark"); return !current; }); }
+  function toggleTheme() { setDark((current) => { learnerStorage().setItem("cc-theme", current ? "light" : "dark"); return !current; }); }
 
   return <div className={`cc-dashboard search-dashboard ${dark ? "cc-dark" : ""} ${sidebarCollapsed ? "cc-sidebar-collapsed" : ""}`}>
     {mobileOpen ? <button className="cc-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} /> : null}
@@ -73,7 +76,7 @@ export function StudentSearchShell({ signedInUser, children, activeHref = "/sear
     <div className="cc-main-shell">
       <header className={`cc-topbar ${showGlobalSearch ? "courses-topbar" : "search-topbar"}`}>
         <div className="cc-greeting"><Button variant="ghost" className="cc-mobile-menu" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu size={22} /></Button><div><h1>{greetingTitle}</h1><p>{greetingDescription ?? `Welcome, ${firstName}. Find courses and compare institutions, APS requirements and opportunities.`}</p></div></div>
-        {showGlobalSearch ? <form className="cc-global-search" role="search" onSubmit={(event) => { event.preventDefault(); router.push(globalQuery.trim() ? `/search?q=${encodeURIComponent(globalQuery.trim())}` : "/search"); }}><Search size={18} /><Input aria-label="Search Course Compass" placeholder="Search courses, schools, topics..." value={globalQuery} onChange={(event) => setGlobalQuery(event.target.value)} />{globalQuery ? <button type="button" aria-label="Clear global search" onClick={() => setGlobalQuery("")}><X size={16} /></button> : null}</form> : null}
+        {showGlobalSearch ? <form className="cc-global-search" action="/courses" method="get" role="search" onSubmit={(event) => { if(!signedInUser.email) return; event.preventDefault(); router.push(globalQuery.trim() ? `/search?q=${encodeURIComponent(globalQuery.trim())}` : "/search"); }}><Search size={18} /><Input name="q" aria-label="Search Course Compass" placeholder="Search courses, schools, topics..." value={globalQuery} onChange={(event) => setGlobalQuery(event.target.value)} />{globalQuery ? <button type="button" aria-label="Clear global search" onClick={() => setGlobalQuery("")}><X size={16} /></button> : null}</form> : null}
         <div className="cc-header-actions"><Tooltip label={dark ? "Use light mode" : "Use dark mode"}><Button variant="ghost" aria-label="Toggle dark mode" onClick={toggleTheme}>{dark ? <Sun size={19} /> : <Moon size={19} />}</Button></Tooltip><details className="search-profile-menu"><summary className="cc-profile"><span>{firstName.charAt(0)}{signedInUser.displayName.split(" ")[1]?.charAt(0) ?? ""}</span><div><strong>{signedInUser.displayName}</strong><small>{signedInUser.email ? "Student" : "Guest student"}</small></div><ChevronDown size={15} /></summary><div><Link href="/dashboard">My dashboard</Link>{signedInUser.email ? <Link href="/signout-with-chatgpt?return_to=%2F">Sign out</Link> : <Link href="/signin-with-chatgpt?return_to=%2Fcourses">Sign in to save</Link>}</div></details></div>
       </header>
       <div className="cc-content search-content">{children}</div>

@@ -30,10 +30,10 @@ interface PublishedContentRow {
 
 const supportedRecordTypes = new Set(["institution", "programme", "aps_rule", "career", "bursary", "scholarship", "learnership", "deadline", "guide"]);
 
-export async function getPublishedContent(recordType: string): Promise<PublishedContentRecord[]> {
+export async function getPublishedContent(recordType: string, strict = false, database?: D1Database): Promise<PublishedContentRecord[]> {
   if (!supportedRecordTypes.has(recordType)) return [];
   try {
-    const rows = await getD1().prepare(
+    const rows = await (database ?? getD1()).prepare(
       `SELECT c.id, c.record_type AS recordType, c.slug, c.title,
         c.payload_json AS payloadJson, c.updated_at AS updatedAt,
         v.source_title AS sourceTitle, v.source_url AS sourceUrl,
@@ -43,13 +43,15 @@ export async function getPublishedContent(recordType: string): Promise<Published
        JOIN verification_records v ON v.record_type = c.record_type AND v.record_id = c.id
        WHERE c.record_type = ? AND c.status = 'verified' AND c.is_active = 'true'
          AND v.status = 'verified'
-       ORDER BY c.title ASC LIMIT 500`,
+       ORDER BY c.title ASC LIMIT 501`,
     ).bind(recordType).all<PublishedContentRow>();
-    return rows.results.map(({ payloadJson, ...row }) => ({
+    if (strict && rows.results.length > 500) throw new Error("Publication review limit exceeded");
+    return rows.results.slice(0,500).map(({ payloadJson, ...row }) => ({
       ...row,
       payload: parseJson<Record<string, unknown>>(payloadJson, {}),
     }));
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     // Public static research remains available if a local preview has no D1 binding.
     return [];
   }

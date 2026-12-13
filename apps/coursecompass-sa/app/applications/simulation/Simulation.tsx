@@ -18,7 +18,7 @@ export function Simulation(){
  const summary=<dl className="guided-copy-list">{adapter.fields.map(f=><div key={f.key}><dt>{fieldLabels[f.key as FillKey]}</dt><dd>{answers[f.key as FillKey]||"No answer yet — complete manually if needed"}</dd></div>)}</dl>;
  return <div className="section-shell content-section companion">
   <p className="eyebrow">FICTIONAL PRACTICE ONLY</p><h1>Kalahari Demonstration {kind==="course"?"Institute":"Bursary"}</h1>
-  <p>No real institution receives this form. Use fictional details only. Entered values remain in this page's memory; reloading clears them. This exercise does not establish support for a real portal.</p>
+  <p>No real institution receives this form. Use fictional details only. Entered values remain in this page’s memory; reloading clears them. This exercise does not establish support for a real portal.</p>
   <Link href="/applications/assistant">Return to my companion</Link><p role="status" aria-live="polite">{message}</p>
   {receipt?<section className="guided-panel"><h2>Practice completed</h2><p>Fictional reference: DEMO-ONLY-001. No real application was submitted.</p><h3>Your practice answers</h3>{summary}<button onClick={()=>location.reload()}>Start another practice</button></section>:<>
    <button className="button button-secondary" type="button" onClick={()=>{clearApproval();setAssistance(v=>!v);}}>{assistance?"Continue manually":"Show filling assistance"}</button>

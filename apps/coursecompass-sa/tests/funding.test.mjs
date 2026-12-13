@@ -39,3 +39,37 @@ test('admin/MCP reject learners, validate staged payloads and expose no public w
 test('published funding pagination exceeds 500 and invalid verified data fails closed',async()=>{
  const f=catalogueFixture(),s=f.load('lib/funding/server.ts');const [base]=await s.getFundingRecords(f.db,at);const insert=f.sqlite.prepare("INSERT INTO content_records(id,record_type,slug,title,payload_json,status,is_active,created_by_email,updated_by_email,created_at,updated_at) VALUES(?,'bursary',?,?,?,'verified','true','test','test','2026-12-04','2026-12-04')");const evidence=f.sqlite.prepare("INSERT INTO verification_records(id,record_type,record_id,status,source_title,source_url,source_organisation,academic_year,created_at,updated_at) VALUES(?,'bursary',?,'verified','test','https://example.test','test','2027','2026-12-04','2026-12-04')");f.sqlite.exec('BEGIN');for(let i=0;i<501;i++){const row={...base,id:`cc-funding-fixture-${i}`};insert.run(row.id,row.id,row.name,JSON.stringify(row));evidence.run(`e-${row.id}`,row.id);}f.sqlite.exec('COMMIT');assert.equal((await s.getFundingRecords(f.db,at)).length,521);f.sqlite.prepare("UPDATE content_records SET payload_json=json_set(payload_json,'$.windows[0].closesOn','2026-02-30') WHERE id=?").run(base.id);await assert.rejects(()=>s.getFundingRecords(f.db,at),/needs review/);
 });
+
+test('funding web discovery persists only pending candidates once per local day', async () => {
+ const fixture = catalogueFixture();
+ const monitor = fixture.load('lib/funding/monitor.ts');
+ await fixture.load('lib/funding/server.ts').getFundingRecords(fixture.db, at);
+ fixture.sqlite.prepare("UPDATE funding_source_checks SET next_check_at='2099-01-01'").run();
+ fixture.setSetting('FUNDING_SEARCH_API_KEY', 'test-token');
+ let requests = 0;
+ const fetcher = async (url, options) => {
+  requests++;
+  assert.equal(url.origin, 'https://api.search.brave.com');
+  assert.equal(options.headers['X-Subscription-Token'], 'test-token');
+  return Response.json({ web: { results: [
+   { title: 'Engineering bursary', url: 'https://provider.example.org/bursary?id=5&utm_source=search' },
+   { title: 'Duplicate bursary', url: 'https://provider.example.org/bursary?id=5#apply' },
+   { title: 'Private bursary', url: 'https://localhost/bursary' },
+  ] } });
+ };
+ const probe = await monitor.runFundingMonitor(fixture.db, fetcher, at);
+ assert.deepEqual(probe.discovery, { status: "connection_verified", queued: 0 });
+ assert.equal(fixture.sqlite.prepare("SELECT COUNT(*) AS n FROM funding_discoveries").get().n, 0);
+ fixture.setSetting("FUNDING_SEARCH_STORE_RESULTS", "true");
+ const result = await monitor.runFundingMonitor(fixture.db, fetcher, at);
+ assert.deepEqual(result.discovery, { status: 'completed', queued: 1 });
+ assert.deepEqual(fixture.sqlite.prepare(
+  "SELECT source_id, url, status FROM funding_discoveries",
+ ).all().map(row => ({ ...row })), [
+  { source_id: 'web-search', url: 'https://provider.example.org/bursary?id=5', status: 'pending' },
+ ]);
+ assert.equal(result.notifications, 0);
+ const second = await monitor.runFundingMonitor(fixture.db, fetcher, at);
+ assert.equal(second.discovery.status, 'already_checked_today');
+ assert.equal(requests, 2);
+});

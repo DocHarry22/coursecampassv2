@@ -1,0 +1,10 @@
+.cp-links,.cp-choice {display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;min-width:0}
+.cp-links {background:#f0f7ff;padding:.6rem 1rem;border:1px solid #c6dcf6;border-radius:1rem;margin:1rem 0;color:#102e59}
+.cp-links span,.cp-links a,.cp-choice a,.cp-add {display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-weight:650;font-size:.91rem;min-height:44px;line-height:1.35;white-space:normal}
+.cp-add {cursor:pointer;padding:.5rem .7rem;border:1px solid #9ab8df;color:#12489c;background:#fff;border-radius:.65rem}
+.cp-choice {margin:.45rem 0}
+.cp-choice a,.cp-links a {color:#0a4da8;text-decoration:underline;text-underline-offset:.2em}
+.cp-add[aria-pressed=true] {background:#e5f7f2;color:#075851;border-color:#51a396}
+.cp-links :focus-visible,.cp-choice :focus-visible,.cp-add:focus-visible {outline:3px solid #bb5b00;outline-offset:3px}
+.cc-course-hero .cp-choice a {background:#fff;border-radius:.5rem;padding:.4rem .75rem}
+.course-list-item .cp-choice {flex-direction:column;align-items:start}

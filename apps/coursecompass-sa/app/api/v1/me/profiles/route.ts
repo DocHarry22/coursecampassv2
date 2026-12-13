@@ -58,9 +58,9 @@ export async function PATCH(request: Request): Promise<Response> {
   try {
     const result = await getD1().prepare(
       `UPDATE academic_profiles SET label = ?, grade = ?, exam_stage = ?, subjects_json = ?,
-        interests_json = ?, preferences_json = ?, updated_at = ?
+        interests_json = COALESCE(?,interests_json), preferences_json = COALESCE(?,preferences_json), updated_at = ?
        WHERE id = ? AND user_email = ? AND archived_at IS NULL`,
-    ).bind(label, grade, examStage, JSON.stringify(subjects), JSON.stringify(interests), JSON.stringify(preferences), now, id, user.email).run();
+    ).bind(label, grade, examStage, JSON.stringify(subjects), body.value.interests===undefined?null:JSON.stringify(interests), body.value.preferences===undefined?null:JSON.stringify(preferences), now, id, user.email).run();
     if (!result.meta.changes) return apiError(404, "PROFILE_NOT_FOUND", "That profile was not found.");
   } catch {
     return apiError(409, "PROFILE_EXISTS", "You already have another profile with this label.");

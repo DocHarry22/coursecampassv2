@@ -1,3 +1,5 @@
+import { readPreview } from "@/lib/access/preview";
+import type {Mode} from "@/lib/access/policy";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -5,6 +7,7 @@ export type ChatGPTUser = {
   displayName: string;
   email: string;
   fullName: string | null;
+  preview?: {id:string; mode:Mode};
 };
 
 const USER_EMAIL_HEADER = "oai-authenticated-user-email";
@@ -18,6 +21,9 @@ const CALLBACK_PATH = "/callback";
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const requestHeaders = await headers();
+  const preview=await readPreview(requestHeaders);
+  if(preview==="expired" || preview?.mode==="guest") return null;
+  if(preview) return {preview,displayName:"Demo Learner",fullName:"Demo Learner",email:preview.id+"@example.invalid"};
   const email = requestHeaders.get(USER_EMAIL_HEADER);
   if (!email) return null;
 
@@ -41,6 +47,7 @@ export async function requireChatGPTUser(
   const user = await getChatGPTUser();
   if (user) return user;
 
+  if(await readPreview(await headers())) redirect("/login");
   redirect(chatGPTSignInPath(returnTo));
 }
 

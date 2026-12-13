@@ -5,8 +5,12 @@ export type SearchSort = "relevance" | "aps" | "fees" | "deadline" | "institutio
 export interface SearchFilters {
   contentType: SearchContentType;
   online: boolean;
-  qualificationLevel: "" | "Undergraduate" | "Postgraduate";
-  aps: "" | "20" | "25" | "30" | "35" | "40";
+  qualificationLevel: "" | "Undergraduate" | "Postgraduate" | "Vocational";
+  aps: string;
+  institution?: string;
+  campus?: string;
+  intake?: string;
+  qualification?: string;
   province: string;
   field: string;
   studyMode: string;
@@ -25,10 +29,10 @@ export interface Course {
   location: string;
   province: string;
   duration: string;
-  studyMode: "Full-time" | "Part-time" | "Online" | "Hybrid";
-  qualificationLevel: "Undergraduate" | "Postgraduate";
+  studyMode: "Full-time" | "Part-time" | "Online" | "Apprenticeship" | "Hybrid";
+  qualificationLevel: "Undergraduate" | "Postgraduate" | "Vocational";
   qualificationType: string;
-  apsRequired: number;
+  apsRequired: number | null;
   annualFees: number | null;
   deadline: string;
   matchPercentage: number;
@@ -80,6 +84,7 @@ export interface SearchRequest {
 }
 
 export interface SearchResponse {
+  coverage:import("../catalogue/discovery").DiscoveryRow[];
   courses: Course[];
   total: number;
 }

@@ -1,0 +1,128 @@
+{
+  "1": {
+    "Literacy": {
+      "Afrikaans": "57.97",
+      "English": "61.12",
+      "English FAL": "16.63",
+      "isiNdebele": "66.03",
+      "isiXhosa": "62.86",
+      "isiZulu": "57.82",
+      "Sepedi": "66.24",
+      "Sesotho": "65.64",
+      "Setswana": "64.16",
+      "siSwati": "65.22",
+      "Tshivenda": "67.83",
+      "Xitsonga": "64.92"
+    },
+    "Life Skills": {
+      "Afrikaans": "44.88",
+      "English": "44.97",
+      "isiNdebele": "92.53",
+      "isiXhosa": "44.92",
+      "isiZulu": "91.01",
+      "Sepedi": "93.19",
+      "Sesotho": "93.87",
+      "Setswana": "87.84",
+      "siSwati": "90.95",
+      "Tshivenda": "92.83",
+      "Xitsonga": "33.72"
+    },
+    "Numeracy": {
+      "Afrikaans": "27.03",
+      "English": "28.67",
+      "isiNdebele": "27.99",
+      "isiXhosa": "28.80",
+      "isiZulu": "57.82",
+      "Sepedi": "27.03",
+      "Sesotho": "28.40",
+      "Setswana": "28.69",
+      "siSwati": "28.52",
+      "Tshivenda": "29.57",
+      "Xitsonga": "28.11"
+    }
+  },
+  "2": {
+    "Literacy": {
+      "Afrikaans": "61.29",
+      "English": "61.57",
+      "English FAL": "63.65",
+      "isiNdebele": "78.77",
+      "isiXhosa": "75.43",
+      "isiZulu": "73.40",
+      "Sepedi": "79.39",
+      "Sesotho": "60.91",
+      "Setswana": "78.41",
+      "siSwati": "79.90",
+      "Tshivenda": "79.78",
+      "Xitsonga": "77.90"
+    },
+    "Life Skills": {
+      "Afrikaans": "43.98",
+      "English": "211.27",
+      "isiNdebele": "199.93",
+      "isiXhosa": "88.03",
+      "isiZulu": "207.01",
+      "Sepedi": "198.80",
+      "Sesotho": "195.43",
+      "Setswana": "43.98",
+      "siSwati": "204.45",
+      "Tshivenda": "185.80",
+      "Xitsonga": "198.34"
+    },
+    "Numeracy": {
+      "Afrikaans": "26.56",
+      "English": "48.19",
+      "isiNdebele": "27.33",
+      "isiXhosa": "26.59",
+      "isiZulu": "26.96",
+      "Sepedi": "26.56",
+      "Sesotho": "26.67",
+      "Setswana": "26.49",
+      "siSwati": "26.54",
+      "Tshivenda": "29.01",
+      "Xitsonga": "198.34"
+    }
+  },
+  "3": {
+    "Literacy": {
+      "Afrikaans": "94.76",
+      "English": "96.46",
+      "English FAL": "16.63",
+      "isiNdebele": "90.97",
+      "isiXhosa": "60.26",
+      "isiZulu": "59.85",
+      "Sepedi": "92.20",
+      "Sesotho": "63.46",
+      "Setswana": "59.47",
+      "siSwati": "30.15",
+      "Tshivenda": "62.63",
+      "Xitsonga": "63.03"
+    },
+    "Life Skills": {
+      "Afrikaans": "26.44",
+      "English": "36.79",
+      "isiNdebele": "38.13",
+      "isiXhosa": "38.83",
+      "isiZulu": "29.39",
+      "Sepedi": "38.41",
+      "Sesotho": "36.68",
+      "Setswana": "38.36",
+      "siSwati": "39.42",
+      "Tshivenda": "29.13",
+      "Xitsonga": "29.14"
+    },
+    "Numeracy": {
+      "Afrikaans": "29.12",
+      "English": "36.79",
+      "isiNdebele": "38.13",
+      "isiXhosa": "38.83",
+      "isiZulu": "30.20",
+      "Sepedi": "32.23",
+      "Sesotho": "29.40",
+      "Setswana": "29.41",
+      "siSwati": "39.42",
+      "Tshivenda": "63.45",
+      "Xitsonga": "29.14"
+    }
+  }
+}

@@ -26,7 +26,10 @@ function withSecurityHeaders(response: Response, request?: Request): Response {
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "DENY");
-  if (request && (request.headers.has("oai-authenticated-user-email") || /^\/(?:application-profile|apply|applications|dashboard|account|funding\/tracker|api\/v1\/me)(?:\/|$)/.test(new URL(request.url).pathname))) {
+  const pathname = request ? new URL(request.url).pathname.replace(/\.rsc$/, "") : "";
+  if (/^\/(?:pricing|product|application-deadlines|deadlines|courses|bursaries|aps-calculator|funding\/plan)(?:\/|$)/.test(pathname)) headers.set("Cache-Control","no-store, max-age=0");
+  if (/^\/(?:resources(?:\/|$)|sitemap\.xml$)/.test(pathname)) headers.set("Cache-Control", "no-store, max-age=0");
+  if (request && (request.headers.has("oai-authenticated-user-email") || request.headers.get("cookie")?.includes("__Host-cc-preview=") || /^\/(?:(?:api\/)?admin\/plans|application-profile|apply|applications|sharing|dashboard|alerts|calendar|account|compare|scenarios|api\/v1\/(?:compare|scenarios|application-companion)|funding\/tracker|resources\/(?:saved|contribute|contributions)|(?:api\/)?admin\/(?:resource-contributions|resource-library)|api\/v1\/me)(?:\/|$)/.test(pathname))) {
     headers.set("Cache-Control", "private, no-store, max-age=0");
     headers.set("Referrer-Policy", "no-referrer");
     headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -44,6 +47,24 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Preserve only a public dashboard tab through the pre-render redirect check.
+    // Never trust a caller-supplied header or carry arbitrary query fields.
+    if (url.pathname === "/dashboard" || url.pathname === "/dashboard.rsc") {
+      const headers = new Headers(request.headers);
+      const view = url.searchParams.get("view");
+      headers.delete("x-cc-dashboard-view");
+      if (view && ["profiles", "applications", "account", "saved"].includes(view)) {
+        headers.set("x-cc-dashboard-view", view);
+      }
+      request = new Request(request, { headers });
+    }
+
+    // Even stale preview tabs cannot initiate production writes.
+    if (/(?:^|;\s*)__Host-cc-preview=/.test(request.headers.get("cookie")??"") &&
+        !["GET","HEAD","OPTIONS"].includes(request.method) &&
+        !["/api/plan-preview","/api/v1/aps/calculate","/api/v1/eligibility/check","/api/v1/matches/programmes","/api/v1/matches/careers","/api/v1/funding/matches"].includes(url.pathname)) {
+      return withSecurityHeaders(Response.json({ok:false,error:{code:"PREVIEW_READ_ONLY",message:"Read-only preview. No changes were saved."}},{status:403}),request);
+    }
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       const imageResponse = await handleImageOptimization(request, {

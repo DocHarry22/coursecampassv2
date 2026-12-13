@@ -15,9 +15,27 @@ export async function fundingAdminAction(input:Record<string,unknown>,user:AppUs
  if(action==="monitor"){if(!can(role,"content.write")&&!can(role,"data.verify"))throw new Error("PERMISSION_DENIED");return runFundingMonitor();}
  if(action==="review_source"){
   if(!can(role,"data.verify"))throw new Error("PERMISSION_DENIED");if(typeof input.reason!=="string"||input.reason.trim().length<20)throw new Error("Explain which source fields and dates you reviewed (at least 20 characters).");
-  const source=await db.prepare("SELECT source_id,excerpt FROM funding_source_checks WHERE source_id=? AND status='changed'").bind(String(input.sourceId??"")).first<{source_id:string;excerpt:string}>();if(!source)throw new Error("Choose a changed source.");const observed=parseJson<{observedFingerprint?:string}>(source.excerpt,{}).observedFingerprint;if(!observed)throw new Error("The observed source fingerprint is unavailable.");
+  const source=await db.prepare("SELECT source_id,checked_at,excerpt,error FROM funding_source_checks WHERE source_id=? AND status='changed'")
+    .bind(String(input.sourceId??"")).first<{source_id:string;checked_at:string|null;excerpt:string;error:string}>();
+  if(!source) throw new Error("Choose a changed source.");
+  // A failed fetch retains the last good excerpt. Never approve that stale copy.
+  if(source.error || !source.checked_at) throw new Error("Wait for a successful source check before reviewing this change.");
+  if(input.checkedAt!==source.checked_at) throw new Error("The source check changed. Reload and review the latest notice.");
+  const observed=parseJson<{observedFingerprint?:string}>(source.excerpt,{}).observedFingerprint;
+  if(!observed) throw new Error("The observed source fingerprint is unavailable.");
   // Acknowledge source comparison only; record-level eligibility and checked dates are reviewed separately.
-  await db.batch([db.prepare("UPDATE funding_source_checks SET fingerprint=?,status='checked',error='' WHERE source_id=?").bind(observed,source.source_id),db.prepare("UPDATE approval_requests SET workflow_status='approved',reviewed_at=?,updated_at=? WHERE queue_type='funding_source_change' AND record_id=? AND workflow_status='submitted'").bind(now,now,source.source_id)]);await writeAuditLog(user.email,"funding.source.review","funding_source",source.source_id,{reason:input.reason});return{reviewed:true};
+  const [updated]=await db.batch([
+    db.prepare(`UPDATE funding_source_checks SET fingerprint=?,status='checked'
+      WHERE source_id=? AND status='changed' AND error='' AND checked_at=? AND excerpt=?`)
+      .bind(observed,source.source_id,source.checked_at,source.excerpt),
+    db.prepare(`UPDATE approval_requests SET workflow_status='approved',reviewed_at=?,updated_at=?
+      WHERE queue_type='funding_source_change' AND record_id=? AND workflow_status='submitted'
+      AND json_extract(proposed_json,'$.observedFingerprint')=?
+      AND EXISTS (SELECT 1 FROM funding_source_checks WHERE source_id=? AND status='checked' AND fingerprint=? AND checked_at=?)`)
+      .bind(now,now,source.source_id,observed,source.source_id,observed,source.checked_at)
+  ]);
+  if(!updated.meta.changes) throw new Error("The source check changed. Reload and review the latest notice.");
+  await writeAuditLog(user.email,"funding.source.review","funding_source",source.source_id,{reason:input.reason});return{reviewed:true};
  }
  if(action==="dismiss_discovery"){if(!can(role,"content.write")&&!can(role,"data.verify"))throw new Error("PERMISSION_DENIED");await db.prepare("UPDATE funding_discoveries SET status='dismissed',reviewed_by=?,notes=? WHERE id=? AND status='pending'").bind(user.email,String(input.reason??"").slice(0,2000),String(input.id??"")).run();return{dismissed:true};}
  if(action==="save"||action==="publish"||action==="archive"){

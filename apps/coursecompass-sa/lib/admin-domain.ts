@@ -1,4 +1,4 @@
-import { offeringSchema } from "./catalogue/model";
+import { offeringKeys, offeringSchema } from "./catalogue/model";
 import { fundingSchema } from "./funding/model";
 import type { AdminPermission } from "@/lib/admin-permissions";
 
@@ -35,7 +35,7 @@ export const adminResourceConfig: Record<AdminResourceName, AdminResourceConfig>
   courses: {
     recordType: "programme", singular: "course", label: "Courses", readPermission: "content.read", writePermission: "content.write",
     requiredFields: ["name", "institutionId", "qualificationType", "academicYear", "officialCourseUrl"],
-    fields: ["description", "catalogueVersion", "id", "programmeId", "institutionName", "campus", "city", "province", "durationYears", "intakeYear", "studyField", "reviewedOn", "officialProgrammeCode", "historicalIdentifiers", "requirements", "fees", "application", "sources", "seedRelease", "institutionId", "campusId", "facultyId", "department", "name", "qualificationType", "qualificationCode", "nqfLevel", "credits", "duration", "studyMode", "attendanceMode", "intakeYear", "tuitionFee", "estimatedTotalCost", "applicationFee", "apsRequirement", "subjectRequirements", "minimumPercentages", "additionalRequirements", "careerOutcomes", "accreditation", "openingDate", "closingDate", "officialCourseUrl", "feesSourceUrl", "admissionsSourceUrl", "prospectusSourceUrl", "academicYear", "verificationStatus", "lastVerifiedAt", "publishedStatus", "archivedStatus"],
+    fields: ["description", "catalogueVersion", "confidence", "id", "programmeId", "institutionName", "campus", "city", "province", "durationYears", "intakeYear", "studyField", "reviewedOn", "officialProgrammeCode", "historicalIdentifiers", "requirements", "fees", "application", "sources", "seedRelease", "institutionId", "campusId", "facultyId", "department", "name", "qualificationType", "qualificationCode", "nqfLevel", "credits", "duration", "studyMode", "attendanceMode", "intakeYear", "tuitionFee", "estimatedTotalCost", "applicationFee", "apsRequirement", "subjectRequirements", "minimumPercentages", "additionalRequirements", "careerOutcomes", "accreditation", "openingDate", "closingDate", "officialCourseUrl", "feesSourceUrl", "admissionsSourceUrl", "prospectusSourceUrl", "academicYear", "verificationStatus", "lastVerifiedAt", "publishedStatus", "archivedStatus"],
   },
   qualifications: { recordType: "qualification", singular: "qualification", label: "Qualifications", readPermission: "content.read", writePermission: "content.write", requiredFields: ["name", "qualificationType", "nqfLevel"], fields: ["name", "qualificationType", "qualificationCode", "nqfLevel", "credits", "duration", ...sharedContentFields] },
   careers: { recordType: "career", singular: "career", label: "Careers", readPermission: "content.read", writePermission: "content.write", requiredFields: ["name"], fields: ["name", "industry", "description", "qualifications", "skills", "salaryRange", ...sharedContentFields] },
@@ -136,6 +136,14 @@ export function validateImportRows(resource: AdminResourceName, rows: Array<Reco
     const slug = String(row.slug ?? name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""));
     const key = `${resource}:${slug}`;
     const issues = validateAdminRecord(resource, { ...row, name });
+    if (resource==="courses" && row.catalogueVersion===1) {
+      const candidate = offeringSchema.safeParse(row);
+      if (candidate.success) {
+        const keys = [`ID:${candidate.data.id}`,...offeringKeys(candidate.data)];
+        if (keys.some(k=>seen.has(k))) issues.push({field:"programmeId", message:"Duplicate programme offering in this import."});
+        keys.forEach(k=>seen.add(k));
+      }
+    }
     if (seen.has(key)) issues.push({ row: index + 2, field: "slug", message: "Duplicate row in this import." });
     seen.add(key);
     return { index, slug, name, payload: { ...row, name }, issues: issues.map((issue) => ({ ...issue, row: index + 2 })) };

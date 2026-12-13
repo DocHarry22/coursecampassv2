@@ -464,7 +464,7 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const offerings = await getPublishedOfferings();
-    const matches = offerings.filter((item) => (!input.preferences?.institutionIds?.length || input.preferences.institutionIds.includes(item.institutionId)) && (!input.preferences?.studyRoutes?.length || input.preferences.studyRoutes.includes("university")) && (!input.preferences?.provinces?.length || input.preferences.willingToRelocate || input.preferences.provinces.includes(item.province as typeof provinces[number]))).map((item) => assessOffering(item, input.subjects));
+    const matches = offerings.filter((item) => (!input.preferences?.institutionIds?.length || input.preferences.institutionIds.includes(item.institutionId)) && (!input.preferences?.studyRoutes?.length || (item.studyMode==="Apprenticeship" ? input.preferences.studyRoutes.some(route => route==="tvet" || route==="apprenticeship") : input.preferences.studyRoutes.includes("university"))) && (!input.preferences?.provinces?.length || input.preferences.willingToRelocate || input.preferences.provinces.includes(item.province as typeof provinces[number]))).map((item) => assessOffering(item, input.subjects));
     return success(matches, matches.length);
   } catch {
     return failure(

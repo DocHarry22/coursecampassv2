@@ -1,0 +1,74 @@
+.cp {background:#f4f8fe; color:#102e59;line-height:1.5;font-size:1rem;overflow-wrap:anywhere;container-type:inline-size}
+.cp-shell {width:min(92%,80rem);margin:auto;padding:1rem 0 4rem}
+.cp h1,.cp h2,.cp h3,.cp h4,.cp p {margin:0;line-height:1.35;color:inherit}
+.cp h1 {font-size:clamp(1.8rem,4.5cqi,2.6rem);letter-spacing:-.035em;margin:.45rem 0}
+.cp h2 {font-size:1.38rem}.cp h3 {font-size:1.12rem}.cp h4 {font-size:1.05rem;margin:.35rem 0}
+.cp p,.cp li {line-height:1.55;margin:.42rem 0;color:#324b6a}
+.cp ul {padding-inline-start:1.2rem;margin:.5rem 0}
+.cp nav,.cp-heading,.cp-actions,.cp-pin,.cp-more,.cp-sticky,.cp-filters,.cp-line {display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.cp nav {justify-content:flex-start;gap:.25rem 1.25rem;margin:0 0 .75rem}
+.cp header {padding:clamp(1.15rem,3.5cqi,2.2rem);background:linear-gradient(110deg,#08225a,#104a99);color:white;border-radius:1.25rem}
+.cp header p {color:#edf6ff;max-width:68ch}
+.cp-kicker,.cp-identifier,.cp-heading span,.cp-pin {font-weight:700;font-size:.9rem}
+.cp-kicker {color:#9befe7}
+.cp a,.cp button,.cp summary {font-size:.95rem;font-weight:650;cursor:pointer;min-height:44px;color:#124ea6;line-height:1.35}
+.cp a {text-decoration:underline;text-underline-offset:.22em;display:inline-flex;align-items:center;gap:.4rem}
+.cp a svg,.cp button svg,.cp-sticky svg {flex:none}
+.cp button {background:white;border:1px solid #acc2df;border-radius:.6rem;padding:.5rem .8rem}
+.cp button:hover:not(:disabled){background:#eef6ff;color:#103b81;border-color:#3576b8}
+.cp button:disabled {cursor:default;color:#506c81}
+.cp button[aria-pressed=true],.cp button.cp-primary {background:#124fa6;color:white;border-color:#124fa6}
+.cp button.cp-primary:hover:not(:disabled){background:#0b367d;color:white}
+.cp :focus-visible {outline:3px solid #b55000;outline-offset:3px}
+.cp :is(button,input,summary,select,a,[tabindex]){scroll-margin-block:9rem 3rem}
+.cp-panel,.cp-grid article,.cp-selection article {border-radius:1rem;background:white;border:1px solid #cfdded;min-width:0}
+.cp-panel {padding:clamp(1rem,2.4cqi,1.75rem);margin-top:1.15rem}
+.cp-heading,.cp-line {justify-content:space-between}
+.cp-heading span,.cp-identifier,.cp-pin,.cp p.cp-difference {color:#00665f}
+.cp-selection,.cp-grid,.cp-fields,.cp-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.cp-selection,.cp-fields {margin:1rem 0}
+.cp-selection article,.cp-grid article {padding:1rem;align-content:start}
+.cp article[data-pinned=true] {background:#effaf8;border-color:#7ebeb2}
+.cp-selection article button,.cp-picker .cp-heading button {padding:.3rem 0;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.cp-actions {gap:.3rem .85rem}
+.cp-picker {margin-top:1rem}
+.cp-filters {grid-template-columns:1fr auto;margin:.8rem 0}
+.cp-filters label {display:flex;align-items:center;position:relative}
+.cp-filters svg {position:absolute;left:.75rem;color:#425879}
+.cp-filters input[type=search] {padding-left:2.4rem}
+.cp input,.cp select {font:inherit;color:#132e53;background-color:#fff;border-radius:.55rem;padding:.6rem;border:1px solid #8299b7;min-height:46px;width:100%;min-width:0;box-sizing:border-box}
+.cp select {appearance:none;padding-right:2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23103159' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .7rem center;text-overflow:ellipsis}
+.cp-options {display:grid;grid-template-columns:1fr 1fr;max-height:23rem;overflow:auto;overscroll-behavior:contain;gap:.65rem;padding:.4rem;margin:-.4rem}
+.cp-options button {display:flex;align-items:center;justify-content:space-between;gap:.6rem;text-align:left;padding:1rem;border-color:#d6e2f0;color:#0c336e;min-width:0}
+.cp-options button span span {font-weight:450;font-size:.91rem;display:block;color:#425979;margin-top:.3rem}
+.cp-options button:disabled {background:#eff9f6;color:#09695f}
+.cp summary {align-content:center}
+.cp-marks summary {font-size:1.1rem}
+.cp-marks label {font-weight:650;min-width:0}
+.cp-marks select {margin-top:.3rem;font-weight:400}
+.cp-subject {display:grid;grid-template-columns:minmax(0,1fr) 5.25rem;align-items:end;gap:.7rem;font-size:1rem;border-top:1px solid #d6e3f4;padding-top:.5rem}
+.cp-subject label span {font-size:.875rem;display:block;margin-bottom:.2rem}
+.cp-results {margin-top:2rem}
+.cp-results h2[tabindex] {scroll-margin-top:5.75rem}
+.cp-picker input[type=search] {scroll-margin-top:10rem}
+.cp-sticky {position:sticky;top:5rem;z-index:3;background:#10346f;color:white;gap:.65rem;flex-wrap:nowrap;padding:.75rem 1rem;border-radius:.85rem;box-shadow:0 4px 10px #09214b14;margin-top:1rem}
+.cp-sticky span {display:block;font-size:.9rem;color:#e4effe}
+.cp-group h3 {margin:1.25rem 0 .65rem}
+.cp-grid article a {display:flex;width:fit-content}
+.cp-line {font-size:.93rem;padding:.45rem 0;border-bottom:1px solid #d1dce8;gap:.25rem .5rem}
+.cp-line strong {white-space:nowrap}
+.cp-verdict {display:block;margin:.6rem 0;padding:.6rem;background:#fff2cc;color:#704600;border-radius:.5rem}
+.cp-verdict[data-state=minimums_appear_met] {background:#d5f5e9;color:#075f4c}
+.cp-verdict[data-state=minimums_not_met],.cp [role=alert] {background:#ffefeb;color:#8d2b21}
+.cp [role=alert] {padding:1rem}.cp .cp-gaps li {color:#912e15;font-weight:600}
+@container(max-width:68rem){.cp-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container(max-width:47rem){
+ .cp-options,.cp-grid,.cp-selection,.cp-fields,.cp-filters {grid-template-columns:minmax(0,1fr)!important}
+ .cp-options {max-height:20rem}.cp-sticky {top:4.6rem;line-height:1.35;font-size:.88rem}
+ .cp-sticky span {font-size:.875rem}.cp nav {gap:0 1rem}
+ .cp-actions {gap:.4rem .7rem}.cp-grid article {padding:1rem}
+ .cp-panel {padding:.9rem}.cp h2 {font-size:1.22rem}
+ .cp-filters input[type=search] {font-size:1rem}
+}
+@media (max-height:480px){.cp-sticky {position:static}}
+@media (prefers-reduced-motion:reduce){.cp *,.cp-add,.cp-choice * {animation:none!important;transition:none!important;scroll-behavior:auto!important}}

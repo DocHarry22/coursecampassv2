@@ -22,6 +22,11 @@ export async function unsealProfile(payload: string, ownerId: string): Promise<A
   return applicationProfileSchema.parse(JSON.parse(new TextDecoder().decode(raw)));
 }
 export async function getApplicationProfile(ownerId: string) {
-  const row = await getD1().prepare("SELECT encrypted_payload AS payload, completed_at AS completedAt, updated_at AS updatedAt FROM learner_application_profiles WHERE owner_id=?").bind(ownerId).first<{payload:string;completedAt:string|null;updatedAt:string}>();
-  return row ? { profile: await unsealProfile(row.payload, ownerId), completedAt: row.completedAt, updatedAt: row.updatedAt } : null;
+  if(ownerId.startsWith("preview-"))return {profile:applicationProfileSchema.parse({
+    givenNames:"Demo",surname:"Learner",dateOfBirth:"1998-04-12",ageGroup:"adult",citizenship:"South African",
+    identityType:"provide_at_source",contactEmail:"demo@example.test",mobile:"+27820000000",addressLine:"Example Road",
+    city:"Test City",country:"South Africa",qualificationSystem:"NSC",schoolYear:"2016",currentStage:"completed_school",
+    previousStudy:"none",consentToStore:true}),consentVersion:"",completedAt:"2026-12-12",updatedAt:"2026-12-12"};
+  const row = await getD1().prepare("SELECT encrypted_payload AS payload, consent_version AS consentVersion, completed_at AS completedAt, updated_at AS updatedAt FROM learner_application_profiles WHERE owner_id=?").bind(ownerId).first<{payload:string;consentVersion:string;completedAt:string|null;updatedAt:string}>();
+  return row ? { profile: await unsealProfile(row.payload, ownerId), completedAt: row.completedAt, consentVersion:row.consentVersion, updatedAt: row.updatedAt } : null;
 }

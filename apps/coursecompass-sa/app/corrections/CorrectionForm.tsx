@@ -8,11 +8,11 @@ interface Envelope {
   error?: { message?: string };
 }
 
-export function CorrectionForm() {
-  const [recordType, setRecordType] = useState("aps_rule");
-  const [recordId, setRecordId] = useState("");
+export function CorrectionForm({deadline}:{deadline?:{id:string;source:string}}) {
+  const [recordType, setRecordType] = useState(deadline?"deadline":"aps_rule");
+  const [recordId, setRecordId] = useState(deadline?.id ?? "");
   const [message, setMessage] = useState("");
-  const [sourceUrl, setSourceUrl] = useState("");
+  const [sourceUrl, setSourceUrl] = useState(deadline?.source ?? "");
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [error, setError] = useState("");
 

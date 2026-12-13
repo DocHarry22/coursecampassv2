@@ -14,6 +14,7 @@ import {
 } from "@/lib/admin-permissions";
 
 export interface AppUser {
+  preview?: import("./access/policy").Mode;
   id: string;
   email: string;
   displayName: string;
@@ -62,12 +63,8 @@ function isUserRole(value: string): value is UserRole {
   return ["learner", "parent", "counsellor", "editor", "admin"].includes(value);
 }
 
-async function ensureAccount(identity: ChatGPTUser): Promise<AppUser> {
-  await ensureDatabaseSchema();
-  const database = getD1();
-  const now = new Date().toISOString();
-  const email = identity.email.toLowerCase();
-  const existing = await database
+function findAccount(email: string) {
+  return getD1()
     .prepare(
       `SELECT id, email, display_name AS displayName, role, status,
         created_at AS createdAt, last_login_at AS lastLoginAt
@@ -75,6 +72,17 @@ async function ensureAccount(identity: ChatGPTUser): Promise<AppUser> {
     )
     .bind(email)
     .first<Record<string, string>>();
+}
+
+async function ensureAccount(identity: ChatGPTUser): Promise<AppUser> {
+  if(identity.preview) return {id:identity.preview.id,preview:identity.preview.mode,email:identity.email,
+    displayName:identity.displayName,role:"learner",status:"active",adminRole:null,institutionId:null,
+    createdAt:"2026-12-12",lastLoginAt:"2026-12-12"};
+  await ensureDatabaseSchema();
+  const database = getD1();
+  const now = new Date().toISOString();
+  const email = identity.email.toLowerCase();
+  const existing = await findAccount(email);
   const forcedRole = configuredRole(email);
 
   if (!existing) {
@@ -146,6 +154,32 @@ export async function getApiUser(): Promise<AppUser | null> {
   return user?.status === "active" ? user : null;
 }
 
+// Read paths that need the active account and its identity can skip login
+// bookkeeping and administrator permission checks.
+export async function getApiAccountForRead(create = true): Promise<Pick<AppUser, "id" | "email" | "displayName" | "role" | "createdAt" | "preview"> | null> {
+  const identity = await getChatGPTUser();
+  if (!identity) return null;
+  if(identity.preview) return ensureAccount(identity);
+
+  await ensureDatabaseSchema();
+  const email = identity.email.toLowerCase();
+  const account = await findAccount(email);
+  if (!account) {
+    if(!create) return null;
+    const created = await ensureAccount(identity);
+    return created.status === "active" ? created : null;
+  }
+  if (account.status === "suspended") return null;
+
+  return {
+    id: account.id,
+    email,
+    displayName: identity.displayName,
+    role: configuredRole(email) ?? (isUserRole(account.role) ? account.role : "learner"),
+    createdAt: account.createdAt,
+  };
+}
+
 function legacyAdminRole(role: UserRole | AdminRole | string | null | undefined): AdminRole | null {
   if (role === "editor") return "content_admin";
   if (role === "admin") return "super_admin";
@@ -165,6 +199,8 @@ export function canManageUsers(role: UserRole | AdminRole | string): boolean {
 }
 
 export function can(role: UserRole | AdminRole | string | null | undefined, permission: AdminPermission): boolean {
+  // An explicit staff role named admin is not the legacy account bootstrap role.
+  if (permission.startsWith("plans.")) return isAdminRole(role) && hasAdminPermission(role,permission);
   return hasAdminPermission(legacyAdminRole(role), permission);
 }
 

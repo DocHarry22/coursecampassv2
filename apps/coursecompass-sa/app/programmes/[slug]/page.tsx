@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplyLink } from "@/app/components/applications/ApplyLink";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { institutions, programmes } from "@/lib/coursecompass";
 
 interface ProgrammePageProps { params: Promise<{ slug: string }> }
@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: ProgrammePageProps): Promise<
 }
 
 export default async function ProgrammeDetailPage({ params }: ProgrammePageProps) {
+  const {slug}=await params;
+  if(slug.startsWith("cc-")) redirect("/courses/"+encodeURIComponent(slug));
   const programme = findProgramme((await params).slug);
   if (!programme) notFound();
   const institution = institutions.find((item) => item.id === programme.institutionId);
@@ -65,7 +67,7 @@ export default async function ProgrammeDetailPage({ params }: ProgrammePageProps
         <article className="article-body">
           <div className="preview-notice">
             <strong>Illustrative example</strong>
-            <span>Not an official admission rule. Every threshold and programme detail below is pending current-year verification with the named institution or provider.</span>
+            <span>Not an official admission rule. Every threshold and programme detail below is pending current-year verification with the named institution or provider. <Link href="/courses">Search published intakes</Link></span>
           </div>
 
           <h2>Pathway snapshot</h2>

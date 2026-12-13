@@ -1,9 +1,6 @@
 import type { MetadataRoute } from "next";
 
-// Replace the fallback by setting NEXT_PUBLIC_SITE_URL when the custom domain is live.
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://coursecompass.co.za"
-).replace(/\/+$/, "");
+import {publicOrigin as SITE_URL} from "@/lib/public-site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -15,6 +12,15 @@ export default function robots(): MetadataRoute.Robots {
         "/account",
         "/admin",
         "/dashboard",
+        "/sharing/",
+        "/applications",
+        "/application-profile",
+        "/apply",
+        "/calendar",
+        "/alerts",
+        "/scenarios/",
+        "/compare/",
+        "/resources/saved",
         "/login",
         "/register",
         "/report",

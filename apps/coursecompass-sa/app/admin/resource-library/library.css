@@ -1,0 +1,57 @@
+.library-ops > section {
+  scroll-margin-top: 6rem;
+  margin: 1.4rem 0;
+}
+.library-ops a {
+  color: var(--cc-public-blue-dark);
+  text-underline-offset: .22em;
+  text-decoration: underline;
+}
+.library-ops nav a, .library-ops summary, .library-rows .resource-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+.library-ops summary {
+  display: list-item;
+  cursor: pointer;
+  padding-block: .7rem;
+}
+.library-stat-grid, .library-tools, .library-coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.library-tools { align-items: end; }
+.library-stat-grid > div {
+  display: grid;
+  gap: .25rem;
+  background: var(--cc-public-navy);
+  color: white;
+  padding: 1rem;
+  border-radius: .75rem;
+}
+.library-stat-grid strong { font-size: 2rem; line-height: 1.2; }
+.library-rows { margin: 1rem 0; list-style: none; padding: 0; }
+.library-rows li {
+  display: grid;
+  gap: .45rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 1rem 0;
+}
+.library-coverage details {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.library-coverage dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  padding-block: .25rem;
+}
+.library-coverage dd { margin: 0; font-variant-numeric: tabular-nums; }
+.library-ops pre, .library-ops details p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.library-ops button:disabled { opacity: .62; cursor: default; }

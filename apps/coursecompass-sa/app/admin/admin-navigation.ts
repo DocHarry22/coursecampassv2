@@ -15,6 +15,9 @@ export interface AdminNavGroup { label: string; items: AdminNavItem[] }
 
 export const adminNavigation: AdminNavGroup[] = [
   { label: "", items: [{ label: "Dashboard", href: "/admin", icon: LayoutDashboard, permission: "dashboard.read" }] },
+  { label: "Plans & feature access", items: [
+    {label:"Plans & features",href:"/admin/plans",icon:ShieldCheck,permission:"plans.view"},
+  ] },
   { label: "Content", items: [
     { label: "Institutions", href: "/admin/content/institutions", icon: Building2, permission: "content.read" },
     { label: "Courses", href: "/admin/content/courses", icon: BookOpen, permission: "content.read" },
@@ -23,6 +26,8 @@ export const adminNavigation: AdminNavGroup[] = [
     { label: "Campuses", href: "/admin/content/campuses", icon: MapPin, permission: "content.read" },
     { label: "Careers", href: "/admin/content/careers", icon: BriefcaseBusiness, permission: "content.read" },
     { label: "Resources", href: "/admin/content/resources", icon: FileText, permission: "content.read" },
+    { label: "Library operations", href: "/admin/resource-library", icon: BookOpen, permission: "content.approve" },
+    { label: "Resource submissions", href: "/admin/resource-contributions", icon: ClipboardList, permission: "content.approve" },
   ] },
   { label: "Opportunities", items: [
     { label: "Funding source review", href: "/admin/funding", icon: SearchCheck, permission: "content.read" },

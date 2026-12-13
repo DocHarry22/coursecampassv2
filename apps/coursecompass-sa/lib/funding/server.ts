@@ -29,8 +29,8 @@ export async function ensureFundingRelease(database = getD1()) {
     database.prepare("INSERT OR IGNORE INTO platform_settings (key,value_json,updated_by_email,updated_at) VALUES (?,?,?,?)").bind(`funding:${FUNDING_RELEASE}`,JSON.stringify({reviewedOn:"2026-12-04",published:20,staged:30}),actor,now),
   ]);
 }
-export async function getFundingRecords(database = getD1(), now = new Date()) {
-  await ensureFundingRelease(database);
+export async function getFundingRecords(database = getD1(), now = new Date(), bootstrap=true) {
+  if(bootstrap)await ensureFundingRelease(database);
   const checks = await database.prepare("SELECT source_id AS id FROM funding_source_checks WHERE status='changed'").all<{id:string}>();
   const changed = new Set(checks.results.map(x=>x.id)); const items = [];
   for (let offset=0;offset<=10000;offset+=200) {

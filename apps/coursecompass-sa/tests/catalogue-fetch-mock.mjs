@@ -1,5 +1,6 @@
+import {studyRoutes} from "../lib/catalogue/study-routes.ts";
 import fs from 'node:fs';
-const offerings=['pilot','gauteng-engineering'].flatMap(name=>JSON.parse(fs.readFileSync(new URL(`../lib/catalogue/${name}.json`,import.meta.url),'utf8'))).sort((a,b)=>a.name.localeCompare(b.name));
+const offerings=['pilot','gauteng-engineering'].flatMap(name=>JSON.parse(fs.readFileSync(new URL(`../lib/catalogue/${name}.json`,import.meta.url),'utf8'))).concat(studyRoutes).sort((a,b)=>a.name.localeCompare(b.name));
 let fail=false;
 export function failNextCatalogueRequest(){fail=true;}
 globalThis.fetch=async(input)=>{

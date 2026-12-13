@@ -6,6 +6,7 @@ import { BriefcaseBusiness, Building2, GraduationCap, Search, Star, Wifi, X } fr
 import type { SearchFilters, SearchSuggestion } from "@/lib/search/search-types";
 
 interface SearchHeroProps {
+  hasOnline:boolean;
   query: string;
   filters: SearchFilters;
   suggestions: SearchSuggestion[];
@@ -25,7 +26,7 @@ function Highlight({ value, query }: { value: string; query: string }) {
   return <>{value.slice(0, index)}<mark>{value.slice(index, index + query.length)}</mark>{value.slice(index + query.length)}</>;
 }
 
-export function SearchHero({ query, filters, suggestions, suggestionsOpen, activeSuggestion, onQueryChange, onFiltersChange, onSubmit, onSuggestionSelect, onSuggestionMove, onDismissSuggestions }: SearchHeroProps) {
+export function SearchHero({ hasOnline,query, filters, suggestions, suggestionsOpen, activeSuggestion, onQueryChange, onFiltersChange, onSubmit, onSuggestionSelect, onSuggestionMove, onDismissSuggestions }: SearchHeroProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     function onPointerDown(event: PointerEvent) { if (!wrapperRef.current?.contains(event.target as Node)) onDismissSuggestions(); }
@@ -57,8 +58,8 @@ export function SearchHero({ query, filters, suggestions, suggestionsOpen, activ
       {suggestionsOpen && suggestions.length ? <div className="search-suggestions" id="search-suggestions" role="listbox">{suggestions.map((suggestion, index) => <button aria-selected={activeSuggestion === index} className={activeSuggestion === index ? "is-active" : ""} id={`search-suggestion-${index}`} key={suggestion.id} onMouseEnter={() => onSuggestionMove(index)} onClick={() => onSuggestionSelect(suggestion)} role="option" type="button"><span>{suggestion.group}</span><strong><Highlight query={query} value={suggestion.label} /></strong></button>)}</div> : null}
     </div>
     <div className="search-category-row" aria-label="Course search and directories"><button aria-pressed="true" className="is-active" type="button"><GraduationCap size={16} />Courses</button>{directories.map((item) => <Link href={item.href} key={item.href}><item.icon size={16} />{item.label}</Link>)}<span className="search-chip-divider" />
-      <button aria-pressed={filters.online} className={filters.online ? "is-active is-secondary" : "is-secondary"} onClick={() => onFiltersChange({ ...filters, online: !filters.online })} type="button"><Wifi size={15} />Online</button>
-      {(["Undergraduate", "Postgraduate"] as const).map((level) => <button aria-pressed={filters.qualificationLevel === level} className={filters.qualificationLevel === level ? "is-active is-secondary" : "is-secondary"} key={level} onClick={() => onFiltersChange({ ...filters, qualificationLevel: filters.qualificationLevel === level ? "" : level })} type="button"><GraduationCap size={15} />{level}</button>)}
+      {(hasOnline || filters.online) && <button aria-pressed={filters.online} className={filters.online ? "is-active is-secondary" : "is-secondary"} onClick={() => onFiltersChange({ ...filters, online: !filters.online })} type="button"><Wifi size={15} />Online</button>}
+      {(["Undergraduate", "Vocational"] as const).map((level) => <button aria-pressed={filters.qualificationLevel === level} className={filters.qualificationLevel === level ? "is-active is-secondary" : "is-secondary"} key={level} onClick={() => onFiltersChange({ ...filters, qualificationLevel: filters.qualificationLevel === level ? "" : level })} type="button"><GraduationCap size={15} />{level}</button>)}
     </div>
   </section>;
 }

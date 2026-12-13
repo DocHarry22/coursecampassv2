@@ -12,6 +12,7 @@ export const adminRoleValues = [
 export type AdminRole = (typeof adminRoleValues)[number];
 
 export const adminPermissionValues = [
+  "plans.view", "plans.preview", "plans.edit", "plans.publish", "plans.restore",
   "dashboard.read",
   "content.read",
   "content.write",
@@ -43,7 +44,7 @@ const allPermissions = [...adminPermissionValues];
 
 export const adminRolePermissions: Record<AdminRole, readonly AdminPermission[]> = {
   super_admin: allPermissions,
-  admin: allPermissions.filter((permission) => permission !== "system.write" && permission !== "roles.write"),
+  admin: allPermissions.filter((permission) => permission !== "plans.publish" && permission !== "plans.restore" && permission !== "system.write" && permission !== "roles.write"),
   content_admin: [
     "dashboard.read", "content.read", "content.write", "content.approve", "content.publish",
     "data.import", "data.export", "applications.read", "applications.write", "analytics.read", "audit.read",
@@ -57,6 +58,7 @@ export const adminRolePermissions: Record<AdminRole, readonly AdminPermission[]>
     "communications.read", "support.read", "audit.read",
   ],
   support_admin: [
+    "plans.view", "plans.preview",
     "dashboard.read", "users.read", "applications.read", "communications.read",
     "communications.write", "support.read", "support.write", "audit.read",
   ],
@@ -64,7 +66,7 @@ export const adminRolePermissions: Record<AdminRole, readonly AdminPermission[]>
     "dashboard.read", "content.read", "content.write", "applications.read",
     "applications.write", "analytics.read", "data.export", "audit.read",
   ],
-  analyst: ["dashboard.read", "content.read", "data.export", "analytics.read", "system.read", "audit.read"],
+  analyst: ["plans.view", "dashboard.read", "content.read", "data.export", "analytics.read", "system.read", "audit.read"],
 };
 
 export const adminRoleLabels: Record<AdminRole, string> = {

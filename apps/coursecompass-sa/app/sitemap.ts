@@ -1,16 +1,17 @@
 import type { MetadataRoute } from "next";
 import { admissionRuleInstitutions } from "@/lib/admission-rules";
 import { getPublishedContent } from "@/lib/managed-content";
+import { getPublishedResources } from "@/lib/resources/published";
 
-// Replace the fallback by setting NEXT_PUBLIC_SITE_URL when the custom domain is live.
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://coursecompass.co.za"
-).replace(/\/+$/, "");
+import {publicOrigin as SITE_URL} from "@/lib/public-site";
 
-const LAST_CONTENT_REVIEW = new Date("2026-07-12T00:00:00.000Z");
+export const dynamic = "force-dynamic";
 
 const publicRoutes = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/product/affordability", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/product/devices", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/funding/plan", changeFrequency: "monthly", priority: 0.8 },
   { path: "/product", changeFrequency: "monthly", priority: 0.9 },
   { path: "/product/how-it-works", changeFrequency: "monthly", priority: 0.85 },
   { path: "/product/course-matching", changeFrequency: "monthly", priority: 0.85 },
@@ -19,10 +20,11 @@ const publicRoutes = [
   { path: "/product/career-guidance", changeFrequency: "monthly", priority: 0.8 },
   { path: "/explore", changeFrequency: "weekly", priority: 0.9 },
   { path: "/courses", changeFrequency: "weekly", priority: 0.95 },
-  { path: "/scholarships", changeFrequency: "weekly", priority: 0.85 },
-  { path: "/deadlines", changeFrequency: "weekly", priority: 0.85 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.75 },
   { path: "/resources", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/resources/study-pack", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/resources/sources", changeFrequency: "weekly", priority: 0.75 },
+  { path: "/resources/methodology", changeFrequency: "monthly", priority: 0.75 },
   { path: "/guides", changeFrequency: "weekly", priority: 0.85 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/blog/build-a-balanced-course-shortlist", changeFrequency: "monthly", priority: 0.7 },
@@ -33,9 +35,6 @@ const publicRoutes = [
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/partners", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.65 },
-  { path: "/login", changeFrequency: "yearly", priority: 0.4 },
-  { path: "/signup", changeFrequency: "yearly", priority: 0.5 },
-  { path: "/forgot-password", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/cookies", changeFrequency: "yearly", priority: 0.3 },
@@ -43,7 +42,6 @@ const publicRoutes = [
   { path: "/aps-calculator", changeFrequency: "monthly", priority: 0.95 },
   { path: "/aps-methods", changeFrequency: "monthly", priority: 0.95 },
   { path: "/career-matcher", changeFrequency: "monthly", priority: 0.95 },
-  { path: "/programmes", changeFrequency: "weekly", priority: 0.9 },
   {
     path: "/programmes/bsc-chemical-engineering",
     changeFrequency: "monthly",
@@ -66,7 +64,6 @@ const publicRoutes = [
     priority: 0.8,
   },
   { path: "/institutions", changeFrequency: "weekly", priority: 0.85 },
-  { path: "/corrections", changeFrequency: "yearly", priority: 0.4 },
   {
     path: "/institutions/university-of-the-witwatersrand",
     changeFrequency: "monthly",
@@ -104,6 +101,7 @@ const publicRoutes = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const resources = await getPublishedResources().catch(() => []);
   const researchedInstitutionRoutes = admissionRuleInstitutions.map((institution) => ({
     path: `/institutions/${institution.slug}`,
     changeFrequency: "monthly" as const,
@@ -121,10 +119,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     new Map([...publicRoutes, ...researchedInstitutionRoutes, ...managedRoutes].map((route) => [route.path, route])).values(),
   );
 
-  return deduplicatedRoutes.map(({ path, changeFrequency, priority }) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: LAST_CONTENT_REVIEW,
-    changeFrequency,
-    priority,
-  }));
+  return [
+    ...deduplicatedRoutes.map(({ path, changeFrequency, priority }) => ({
+      url: `${SITE_URL}${path}`,
+      changeFrequency,
+      priority,
+    })),
+    ...resources.map((resource) => ({
+      url: `${SITE_URL}/resources/${resource.id}`,
+      lastModified: resource.checkedOn,
+      changeFrequency: "monthly" as const,
+    })),
+  ];
 }

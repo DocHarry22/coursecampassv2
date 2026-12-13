@@ -1,4 +1,5 @@
 "use client";
+import {learnerStorage} from "@/lib/access/storage";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -24,13 +25,13 @@ const storageKeys = {
 
 function readStoredArray<T>(key: string): T[] {
   try {
-    const value = window.localStorage.getItem(key);
+    const value = learnerStorage().getItem(key);
     return value ? JSON.parse(value) as T[] : [];
   } catch { return []; }
 }
 
 function writeStoredArray<T>(key: string, items: readonly T[]): void {
-  window.localStorage.setItem(key, JSON.stringify(items));
+  learnerStorage().setItem(key, JSON.stringify(items));
 }
 
 function validSort(value: string | null): SearchSort {
@@ -118,7 +119,7 @@ function SearchExperience({ signedInUser }: { signedInUser: { displayName: strin
 
   function chooseSuggestion(suggestion: SearchSuggestion) { submitSearch(suggestion.query); }
   function runQuickSearch(value: string) { setQuery(value); submitSearch(value); }
-  function clearFilters() { const next = { ...defaultSearchFilters, contentType: filters.contentType }; changeFilters(next); }
+  function clearFilters() { setQuery("");setSubmittedQuery("");setFilters(defaultSearchFilters);setVisibleCount(5);syncUrl("",defaultSearchFilters,sort); }
   function clearRecent() { setRecentSearches([]); writeStoredArray(storageKeys.recent, []); setToast({ message: "Recent searches cleared", tone: "success" }); }
 
   function toggleBookmark(kind: "course" | "institution" | "opportunity", id: string, title: string) {
@@ -159,10 +160,10 @@ function SearchExperience({ signedInUser }: { signedInUser: { displayName: strin
   const resultCourses = useMemo(() => resultsQuery.data?.courses ?? [], [resultsQuery.data]);
 
   return <StudentSearchShell signedInUser={signedInUser}>
-    <SearchHero activeSuggestion={activeSuggestion} filters={filters} onDismissSuggestions={() => setSuggestionsOpen(false)} onFiltersChange={changeFilters} onQueryChange={(value) => { setQuery(value); setSuggestionsOpen(value.length >= 2); setActiveSuggestion(-1); }} onSubmit={() => submitSearch()} onSuggestionMove={setActiveSuggestion} onSuggestionSelect={chooseSuggestion} query={query} suggestions={suggestions} suggestionsOpen={suggestionsOpen && !suggestionsQuery.isFetching} />
+    <SearchHero hasOnline={!!resultsQuery.data?.coverage.some(r=>["online","hybrid"].includes(r.studyMode))} activeSuggestion={activeSuggestion} filters={filters} onDismissSuggestions={() => setSuggestionsOpen(false)} onFiltersChange={changeFilters} onQueryChange={(value) => { setQuery(value); setSuggestionsOpen(value.length >= 2); setActiveSuggestion(-1); }} onSubmit={() => submitSearch()} onSuggestionMove={setActiveSuggestion} onSuggestionSelect={chooseSuggestion} query={query} suggestions={suggestions} suggestionsOpen={suggestionsOpen && !suggestionsQuery.isFetching} />
     <div className="search-page-grid">
       <aside className="search-left-column"><RecentSearches items={recentSearches} onClear={clearRecent} onSearch={runQuickSearch} /><TrendingSearches items={trendingQuery.data ?? []} onSearch={runQuickSearch} onViewAll={() => setToast({ message: "Showing the five fastest-growing South African education searches", tone: "success" })} /><SavedSearchesCard items={savedSearches} onCreate={() => setSaveModalOpen(true)} onOpen={openSavedSearch} onRemove={removeSavedSearch} /></aside>
-      <div className="search-centre-column"><SearchFilterBar filters={filters} mobileOpen={filtersMobileOpen} moreOpen={moreFiltersOpen} onChange={changeFilters} onMobileOpenChange={setFiltersMobileOpen} onMoreOpenChange={setMoreFiltersOpen} /><CourseResults bookmarks={courseBookmarks} courses={resultCourses} error={errorMessage} loading={resultsQuery.isPending || resultsQuery.isFetching} onBookmark={(id, title) => toggleBookmark("course", id, title)} onClear={clearFilters} onLoadMore={() => setVisibleCount((count) => count + 5)} onRetry={() => void resultsQuery.refetch()} onShowAll={() => setVisibleCount(resultCourses.length)} onSortChange={changeSort} sort={sort} total={resultsQuery.data?.total ?? 0} visibleCount={visibleCount} /></div>
+      <div className="search-centre-column"><SearchFilterBar coverage={resultsQuery.data?.coverage??[]} filters={filters} mobileOpen={filtersMobileOpen} moreOpen={moreFiltersOpen} onChange={changeFilters} onMobileOpenChange={setFiltersMobileOpen} onMoreOpenChange={setMoreFiltersOpen} /><CourseResults bookmarks={courseBookmarks} courses={resultCourses} error={errorMessage} loading={resultsQuery.isPending || resultsQuery.isFetching} onBookmark={(id, title) => toggleBookmark("course", id, title)} onClear={clearFilters} onLoadMore={() => setVisibleCount((count) => count + 5)} onRetry={() => void resultsQuery.refetch()} onShowAll={() => setVisibleCount(resultCourses.length)} onSortChange={changeSort} sort={sort} total={resultsQuery.data?.total ?? 0} visibleCount={visibleCount} /></div>
       <aside className="search-right-column"><TopInstitutionsCard bookmarks={institutionBookmarks} institutions={institutionsQuery.data ?? []} onBookmark={(id, title) => toggleBookmark("institution", id, title)} /><FeaturedBursariesCard bookmarks={opportunityBookmarks} onBookmark={(id, title) => toggleBookmark("opportunity", id, title)} opportunities={opportunitiesQuery.data ?? []} /></aside>
     </div>
     <SaveSearchModal filters={filters} onClose={() => setSaveModalOpen(false)} onSave={saveSearch} open={saveModalOpen} query={submittedQuery || query} />
